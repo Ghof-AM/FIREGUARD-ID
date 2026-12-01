@@ -179,5 +179,5 @@ Kebakaran hutan dan lahan (*Karhutla*) berulang di Provinsi Riau—khususnya pad
 ## 9–10. REPRODUCIBILITY & ARTEFAK SISTEM
 
 - **Dashboard Terpadu (`11` Halaman):** `streamlit run src/application/app.py` (mencakup *Model Comparison*, *DEC Epoch Telemetry*, *Error Analysis*, *8 Peta Leaflet*, *Environment Diagnostics*, dan *Report Evidence Center*).
-- **Google Colab Launcher:** `notebooks/00_colab_quickstart.ipynb` + `requirements-colab.txt` + `docs/COLAB_SETUP.md` *(eksekusi live pada VM Colab menunggu otentikasi browser pengguna)*.
+- **Google Colab Launcher:** `notebooks/00_colab_quickstart.ipynb` + `requirements-colab.txt` + `docs/COLAB_SETUP.md` *(Sel 1–5 terverifikasi live pada Google Colab CPU fallback, commit `7cbdf04`, `2026-12-01T14:59Z`: `Python 3.13.18`, `2` core, `12.67 GB` RAM, `torch 2.14.1+cpu`, pipeline `cached` 6-tahap `12.91 s` / ~`30 s` total tanpa error; alokasi GPU T4 `TIMED_OUT / NOT_VERIFIED` >3m dan Cell 6 `stages=['all']` / `cloudflared` `NOT_RUN`)*.
 - **Notebook Reproducible:** `notebooks/01` s.d. `07` (`10` notebook analitik tereksekusi penuh + `00_colab_quickstart.ipynb`); random seed ditetapkan (`seed=42`); test otomatis berjalan via `python -m pytest -v --tb=short` (`74 passed`).
