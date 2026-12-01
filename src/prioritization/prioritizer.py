@@ -6,7 +6,8 @@ Keeps vulnerability and operational priority conceptually distinct by combining:
 2. Multi-year persistence / chronic recurrence ratio (active_years_count / 5)
 3. Spatial corridor spillover (mean vulnerability of queen-adjacent cells)
 4. Geographic remoteness / peripheral accessibility proxy (haversine distance from
-   Pekanbaru regional hub [0.5071N, 101.4478E], explicitly marked as proxy pending OSM roads)
+   Pekanbaru regional hub [0.5071N, 101.4478E], explicitly marked as a simple baseline proxy;
+   SRC-09 OSM road network & fire stations are acquired separately in data/external/riau_osm_roads_grid.parquet)
 """
 from __future__ import annotations
 
@@ -182,7 +183,7 @@ def run_phase7_prioritization(repo_root: Path | None = None) -> dict[str, Any]:
         "- `factor_vulnerability` (`w=0.45`): Phase 6 empirical relative vulnerability score",
         "- `factor_persistence` (`w=0.25`): Multi-year chronic recurrence (`active_years_count / 5`)",
         "- `factor_spatial_corridor` (`w=0.20`): Mean vulnerability across queen-adjacent Riau cells",
-        "- `factor_remoteness_proxy` (`w=0.10`): Geodesic distance from Pekanbaru regional hub (proxy for response travel burden; real OSM road network unacquired)",
+        "- `factor_remoteness_proxy` (`w=0.10`): Geodesic distance from Pekanbaru regional hub (baseline remoteness proxy; `SRC-09` OSM road network is acquired separately in `data/external/riau_osm_roads_grid.parquet` with rural under-mapping caveats)",
         "",
         f"- **Spearman Correlation (Vulnerability vs Priority Score):** `{summary['vulnerability_vs_priority_spearman']}` (correlated, yet distinct due to persistence, corridor spillover, and remoteness).",
         "",

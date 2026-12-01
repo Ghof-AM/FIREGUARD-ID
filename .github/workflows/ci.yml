@@ -2,9 +2,9 @@ name: FIREGUARD-ID CI
 
 on:
   push:
-    branches: ["main", "master"]
+    branches: ["main", "master", "prototype-v2"]
   pull_request:
-    branches: ["main", "master"]
+    branches: ["main", "master", "prototype-v2"]
 
 jobs:
   pytest:

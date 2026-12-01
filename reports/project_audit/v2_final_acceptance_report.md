@@ -1,7 +1,27 @@
 # FIREGUARD ID v2 — Final Acceptance Gates Report (Section 15)
 
+## 1. Current Reconciled Acceptance Gates (`Finalization v2.1` — `2026-12-01`)
+
+**Evaluation Date:** `2026-12-01`  
+**Branch:** `prototype-v2` (branched from `prototype` @ `45b1627`)
+
+| Gate | Requirement Summary | Status | Verified Evidence |
+|---|---|---|---|
+| **Gate A — Methodological Integrity** | Approved K-Means/HDBSCAN/DEC preserved; no supervised hotspot forecasting; clustering, vulnerability, prioritization, and OR optimization separated | **PASS** | `config/features_baseline.yaml` (`v2.0.0-baseline`) & `src/models/{kmeans,hdbscan,dec}_model.py` execute unsupervised clustering only; `src/vulnerability/`, `src/prioritization/`, and `src/optimization/` remain distinct stages; 7 unimported root `src/` v1 scripts preserved as superseded. |
+| **Gate B — Data Integrity** | Traceable provenance, partial/synthetic sources explicitly identified, actual/derived/proxy/synthetic distinguished, spatial/temporal consistency verified | **PASS** | `reports/data_acquisition/v2_source_status.csv` & `reports/data_quality/v2_dataset_inventory.csv` (`19/19` files verified) track `SRC-01..SRC-10`: `SRC-01/02/03/04/05/07 AVAILABLE`, `SRC-06/08/09 PARTIAL` (with `51,854 B` combined OSM note), `SRC-10 SYNTHETIC`; `riau_grid_extended.parquet` (`853 × 125`) preserves conditional/coastal NaNs (`0` silent NaN-to-0 imputations). |
+| **Gate C — ML Evidence** | Three models executable; real DEC training evidence; appropriate evaluation; reproducible experiment tracking | **PASS** | `dec_model.py` (`1,524` params, `120` pretrain + `200` finetune epochs, 3 optimizer configs, `dec_training_history.png`, `dec_optimization_comparison.png`); `compare_models.py` & `validation_v2.py` re-executed in Main Repo Clean Run (`2026-12-01T02:09:58Z`, `549.748s`) with `11-feature v2.1.0-extended` ablation (`K-Means Sil 0.5442 -> 0.2219`, `DBI 0.7144 -> 1.4428`; `HDBSCAN Sil 0.6433 -> 0.4184`, noise `22.39% -> 75.15%`) and DEC Multi-Seed ARI=`0.6877` (`0.687657`, CUDA variance `0.6858–0.6877`). |
+| **Gate D — Integrated Dashboard** | One Streamlit app; all 11 sections accessible; model comparison; all 8 maps embedded; dataset & env diagnostics; missing-artifact warnings | **PASS** | `src/application/app.py` integrates Pages 1–11 (`p01_overview.py`..`p11_report_evidence.py`) with dynamic `v2_source_status.csv` summary, `11-feature v2.1.0-extended` header, `v2_validation_report.md` / `v2_spatial_alignment_report.md` exports, and `AppTest` verification (0 exceptions). |
+| **Gate E — Colab Compatibility** | Colab-safe dependencies, cross-platform paths, CPU/GPU detection, persistence overrides, documented Streamlit tunnel | **PASS (Offline) / PENDING LIVE AUTH** | `requirements-colab.txt`, `notebooks/00_colab_quickstart.ipynb` (`nbformat.validate` passed; kept unexecuted for live Colab), `docs/COLAB_SETUP.md`, cross-platform `tempfile.gettempdir()`, `FIREGUARD_DATA_DIR`/`FIREGUARD_OUTPUT_DIR` overrides, and `get_hardware_diagnostics()` verified by `tests/unit/test_v2_colab_and_dec.py`. *Live cloud execution on Google Colab VM awaits user Google auth/browser session.* |
+| **Gate F — Academic Report Readiness** | L-M-O-P chapters mapped, figures/tables available, DEC training & evaluation/iteration evidence available, missing/user-input fields listed | **PASS (Pending User Placeholders)** | `reports/academic/FINAL_REPORT_LMOP.md`, `lmop_evidence_matrix.md`, `lmop_completeness_report.md`, `reports/finalization_v2/EVIDENCE_REGISTRY.csv`, and Page 11 Export Center. `[Isi NIM]`, Course/Lecturer/Term, and Video URL remain flagged `pending user input` while preserving Author `Ghofur Akbar M.` / Prodi `Teknologi Informasi`. |
+| **Gate G — Software Quality** | Full tests pass, raw data untouched, no committed secrets, documentation matches actual implementation | **PASS** | `python -m pytest -v --tb=short` exited `0` (**74 passed, 0 failed, 0 skipped** across 14 test files in `47.41s`); `.github/workflows/ci.yml` covers `prototype-v2`; `data/raw/` untouched; `.env` gitignored; `README.md`, `docs/*.md`, & `reports/**/*.md` reconciled (`01_DOCUMENTATION_RECONCILIATION.md`). |
+
+---
+
+## 2. Historical Snapshot — Phase J (`2026-11-27`) *(Superseded by Finalization v2.1 above)*
+
 **Evaluation Date:** 2026-11-27  
 **Branch:** `prototype-v2` (branched from untouched `prototype` @ `45b1627`)
+*(Preserved verbatim below as historical pre-reconciliation record.)*
 
 | Gate | Requirement Summary | Status | Verified Evidence |
 |---|---|---|---|

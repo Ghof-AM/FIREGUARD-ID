@@ -1,6 +1,6 @@
 # FIREGUARD ID — Optimization Report: Modules 5 & 6
 
-> **Synthetic Scenario Notice (`is_synthetic_scenario=True`):** Real BPBD/Manggala Agni facility, fleet, personnel, communications, and budget inventories are absent locally (`SRC-08`). All costs, radii, and resource limits below represent synthetic planning scenarios anchored to Riau's verified 853-cell Phase 7 spatial priority grid.
+> **Synthetic Scenario Notice (`is_synthetic_scenario=True`):** Real BPBD/Manggala Agni facility, fleet, personnel, communications, and budget inventories are absent locally (`SRC-10`). All costs, radii, and resource limits below represent synthetic planning scenarios anchored to Riau's verified 853-cell Phase 7 spatial priority grid.
 
 ## Module 5: Communication & Coordination Optimization
 

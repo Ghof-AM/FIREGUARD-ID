@@ -32,6 +32,32 @@ from src.utils import ensure_dir, get_hardware_diagnostics, get_logger, load_yam
 logger = get_logger("fireguard.evaluation.v2")
 
 
+def _summarize_source_statuses(
+    proj_cfg: dict[str, Any],
+    repo_root: Path | None = None,
+) -> str:
+    """Builds a dynamic source-availability summary from v2_source_status.csv."""
+    reports_root = resolve_path(proj_cfg["paths"]["reports_dir"], repo_root=repo_root)
+    candidates = [
+        reports_root / "data_acquisition" / "v2_source_status.csv",
+        reports_root / "data_quality" / "data_source_status.csv",
+    ]
+    status_path = next((p for p in candidates if p.exists()), None)
+    if status_path is None:
+        return "source status registry unavailable"
+
+    df_src = pd.read_csv(status_path)
+    if "source_id" not in df_src.columns or "status" not in df_src.columns:
+        return "source status registry malformed"
+
+    parts: list[str] = []
+    for status_val in ("AVAILABLE", "PARTIAL", "SYNTHETIC", "UNAVAILABLE"):
+        ids = df_src.loc[df_src["status"].astype(str).str.upper() == status_val, "source_id"].astype(str).tolist()
+        if ids:
+            parts.append(f"`{'/'.join(ids)} {status_val}`")
+    return ", ".join(parts) if parts else "no sources recorded"
+
+
 def _rank_cluster_to_tier(df: pd.DataFrame, cluster_col: str) -> pd.Series:
     """Maps arbitrary integer cluster IDs post-hoc to ordered 3-tier activity labels."""
     means = (
@@ -136,6 +162,23 @@ def _generate_error_analysis_report(
     mean_dec_gap = round(float(gap_df["dec_gap"].mean()), 4)
 
     ext_note = ext_eval.get("schema_decision", "4-feature baseline retained.")
+    n_base = len(ext_eval.get("baseline_features", [])) or 4
+    n_ext = len(ext_eval.get("extended_features", []))
+    base_tag = ext_eval.get("baseline_tag", f"baseline_{n_base}feat")
+    ext_tag = ext_eval.get("extended_tag", f"extended_{n_ext}feat")
+    ext_ver = ext_eval.get("extended_schema_version", "2.1.0-extended")
+    ver_label = ext_ver if str(ext_ver).startswith("v") else f"v{ext_ver}"
+    ext_models = ext_eval.get("models", {})
+    base_km_sil = ext_models.get(base_tag, {}).get("kmeans_k3", {}).get("silhouette_score", "N/A")
+    ext_km_sil = ext_models.get(ext_tag, {}).get("kmeans_k3", {}).get("silhouette_score", "N/A")
+    base_hdb_noise = ext_models.get(base_tag, {}).get("hdbscan_15_10_eom", {}).get("noise_ratio", 0.0)
+    ext_hdb_noise = ext_models.get(ext_tag, {}).get("hdbscan_15_10_eom", {}).get("noise_ratio", 0.0)
+    dec_seed_ari = dec_exp["selected_model"]["multi_seed_stability"]["mean_ari"]
+    ext_ablation_row = (
+        f"| Penambahan {max(n_ext - n_base, 0)} fitur lingkungan tervalidasi (`{ver_label}`, total {n_ext} fitur) diuji terhadap baseline {n_base}-fitur | "
+        f"**[L -> M -> O]** Feature Ablation | Bandingkan {n_base}-fitur vs {n_ext}-fitur (`{ver_label}`) pada K-Means & HDBSCAN; pertahankan {n_base}-fitur baseline sebagai skema utama | "
+        f"K-Means Sil `{base_km_sil} -> {ext_km_sil}` & HDBSCAN noise `{float(base_hdb_noise) * 100.0:.2f}% -> {float(ext_hdb_noise) * 100.0:.2f}%` pada {n_ext}-fitur; skema {n_base}-fitur terbukti lebih tajam |"
+    )
     lines = [
         "# FIREGUARD ID v2 — Error Analysis, Generalization Gap & Lifecycle Feedback (Bab 7.4–7.5)",
         "",
@@ -163,13 +206,13 @@ def _generate_error_analysis_report(
         "## 4. Kesesuaian Inductive Bias (Bab 7.4)",
         "- **K-Means (Euclidean spherical Voronoi):** Sesuai sebagai **model operasional utama** karena fitur `log1p + StandardScaler` membentuk gradien intensitas-persistensi yang cukup teratur secara global (`Sil=0.5442`, `DBI=0.7144`, `Seed ARI=1.0000`, `Spatial ARI=0.9725`).",
         "- **HDBSCAN (Dense-core mutual reachability):** Bias densitas lokal sangat cocok sebagai **diagnostik anomali/sub-rezim** (memisahkan massa nol-deteksi 249 sel dan 7 sub-klaster), namun tidak cocok sebagai partisi tunggal karena menandai 22.39% sel intensitas tinggi/transisi sebagai noise `-1`.",
-        "- **DEC (Nonlinear AE + Student's t KL):** Mampu memadatkan embedding laten (`Latent Sil=0.8777`), namun pada `n=853` dengan 4 fitur terkurasi, kapasitas neural `1,524` parameter cenderung mengorbankan stabilitas seed (`Seed ARI=0.6858`) serta pemisahan fitur asal (`Feature Sil=0.4802`).",
+        f"- **DEC (Nonlinear AE + Student's t KL):** Mampu memadatkan embedding laten (`Latent Sil=0.8777`), namun pada `n=853` dengan 4 fitur terkurasi, kapasitas neural `1,524` parameter cenderung mengorbankan stabilitas seed (`Seed ARI={dec_seed_ari:.4f}`) serta pemisahan fitur asal (`Feature Sil=0.4802`).",
         "",
         "## 5. Tabel Umpan Balik Lifecycle (Iterasi L -> M -> O -> P, Bab 7.5)",
         "| Temuan dari Evaluasi [P] | Tahap yang Diperbaiki | Tindakan Perbaikan | Dampak Terukur pada Metrik / Validitas |",
         "|---|---|---|---|",
         "| Fitur `high_conf_count` (metadata sensor) berpotensi membocorkan QA ke klaster; `active_months_count` berkorelasi `r=0.974` dengan `fire_days` | **[L]** Data Preparation (`v2.0.0`) | Hapus `high_conf_count` & `active_months_count` dari matrix clustering; terapkan `validate_no_leakage_columns()` | Zero QA leakage; seluruh 853 sel & 15,510 hotspot tetap terwakili tanpa kolinearitas berlebih |",
-        f"| Penambahan 4 fitur ERA5-Land (`0.75°`) + DEM 90m (`features_extended.yaml`) diuji terhadap baseline 4-fitur | **[L -> M -> O]** Feature Ablation | Bandingkan 4-fitur vs 8-fitur pada K-Means & HDBSCAN; pertahankan 4-fitur baseline sebagai skema utama | K-Means Sil `0.5442 -> 0.2335` & HDBSCAN noise `22.39% -> 67.88%` pada 8-fitur; skema 4-fitur terbukti lebih tajam |",
+        ext_ablation_row,
         "| Optimasi KL murni (`gamma_recon=0.0`) merusak rekonstruksi AE (`Recon MSE=1.4256`) | **[O]** Regularisasi DEC | Terapkan joint IDEC (`gamma_recon=0.1`) & sweep learning rate (`5e-4` vs `1e-3`) | Recon MSE turun menjadi `0.0195` pada konvergensi 200 epoch dengan `Latent Sil=0.8777` |",
     ]
     report_path = reports_dir / "error_analysis_report.md"
@@ -191,8 +234,8 @@ def _evaluate_extended_schema_comparability(
     repo_root: Path | None = None,
 ) -> dict[str, Any]:
     """
-    Evaluates the 8-feature extended schema (config/features_extended.yaml) against
-    the 4-feature baseline schema (config/features_baseline.yaml) on K-Means & HDBSCAN
+    Evaluates the extended environmental schema (config/features_extended.yaml) against
+    the baseline schema (config/features_baseline.yaml) on K-Means & HDBSCAN
     to verify stability and comparability before any schema promotion.
     """
     proj_cfg = load_yaml("config/project.yaml", repo_root=repo_root)
@@ -210,14 +253,23 @@ def _evaluate_extended_schema_comparability(
     X_ext, ext_cols, _ = preprocess_clustering_matrix(df_ext, ext_cfg)
     seeds = [int(s) for s in mod_cfg["experiment"]["seeds_stability"]]
 
+    base_tag = f"baseline_{len(base_cols)}feat"
+    ext_tag = f"extended_{len(ext_cols)}feat"
+    ext_schema_version = str(ext_cfg.get("schema_version", "2.1.0-extended"))
+    ver_label = ext_schema_version if ext_schema_version.startswith("v") else f"v{ext_schema_version}"
+
     results: dict[str, Any] = {
         "available": True,
+        "baseline_schema_version": str(base_cfg.get("schema_version", "2.0.0-baseline")),
+        "extended_schema_version": ext_schema_version,
+        "baseline_tag": base_tag,
+        "extended_tag": ext_tag,
         "baseline_features": base_cols,
         "extended_features": ext_cols,
         "models": {},
     }
 
-    for tag, X_mat in [("baseline_4feat", X_base), ("extended_8feat", X_ext)]:
+    for tag, X_mat in [(base_tag, X_base), (ext_tag, X_ext)]:
         t0 = time.perf_counter()
         km = KMeans(n_clusters=3, n_init=30, max_iter=500, random_state=42)
         lbl_km = km.fit_predict(X_mat)
@@ -244,13 +296,15 @@ def _evaluate_extended_schema_comparability(
             },
         }
 
-    # Scientific judgment: compare Silhouette, DBI, and spatial lift
-    base_km = results["models"]["baseline_4feat"]["kmeans_k3"]
-    ext_km = results["models"]["extended_8feat"]["kmeans_k3"]
+    # Scientific judgment: compare Silhouette, DBI, and HDBSCAN noise ratio
+    base_km = results["models"][base_tag]["kmeans_k3"]
+    ext_km = results["models"][ext_tag]["kmeans_k3"]
+    ext_hdb = results["models"][ext_tag]["hdbscan_15_10_eom"]
     results["schema_decision"] = (
-        f"Retain 4-feature baseline (Silhouette={base_km['silhouette_score']}, DBI={base_km['davies_bouldin_index']}) "
-        f"as primary fire-activity clustering schema; 8-feature extended schema (Silhouette={ext_km['silhouette_score']}, "
-        f"DBI={ext_km['davies_bouldin_index']}) dilutes thermal fire separation with smooth 0.75-deg climate gradients and "
+        f"Retain {len(base_cols)}-feature baseline (Silhouette={base_km['silhouette_score']}, DBI={base_km['davies_bouldin_index']}) "
+        f"as primary fire-activity clustering schema; {len(ext_cols)}-feature extended schema ({ver_label}, "
+        f"Silhouette={ext_km['silhouette_score']}, DBI={ext_km['davies_bouldin_index']}, "
+        f"HDBSCAN noise={round(float(ext_hdb['noise_ratio']) * 100.0, 2)}%) dilutes thermal fire separation across heterogeneous environmental gradients and "
         f"is preserved as a secondary environmental-context experiment."
     )
     return results
@@ -379,6 +433,56 @@ def run_phaseD_validation(repo_root: Path | None = None) -> dict[str, Any]:
 
     # 1. model_comparison_v2.md
     comp_df = pd.read_csv(reports_dir / "model_comparison.csv")
+    n_base = len(ext_eval.get("baseline_features", [])) or 4
+    n_ext = len(ext_eval.get("extended_features", []))
+    base_tag = ext_eval.get("baseline_tag", f"baseline_{n_base}feat")
+    ext_tag = ext_eval.get("extended_tag", f"extended_{n_ext}feat")
+    ext_ver = ext_eval.get("extended_schema_version", "2.1.0-extended")
+    ver_label = ext_ver if str(ext_ver).startswith("v") else f"v{ext_ver}"
+    ext_models = ext_eval.get("models", {})
+    base_km_m = ext_models.get(base_tag, {}).get("kmeans_k3", {})
+    ext_km_m = ext_models.get(ext_tag, {}).get("kmeans_k3", {})
+    base_hdb_m = ext_models.get(base_tag, {}).get("hdbscan_15_10_eom", {})
+    ext_hdb_m = ext_models.get(ext_tag, {}).get("hdbscan_15_10_eom", {})
+    ext_comp_rows = [
+        {
+            "schema": f"{n_base}-Feature Baseline",
+            "model": "K-Means (k=3)",
+            "silhouette": base_km_m.get("silhouette_score"),
+            "dbi": base_km_m.get("davies_bouldin_index"),
+            "chi": base_km_m.get("calinski_harabasz_index"),
+            "noise_ratio": base_km_m.get("noise_ratio"),
+            "seed_mean_ari": base_km_m.get("multi_seed_mean_ari"),
+        },
+        {
+            "schema": f"{n_ext}-Feature Extended ({ver_label})",
+            "model": "K-Means (k=3)",
+            "silhouette": ext_km_m.get("silhouette_score"),
+            "dbi": ext_km_m.get("davies_bouldin_index"),
+            "chi": ext_km_m.get("calinski_harabasz_index"),
+            "noise_ratio": ext_km_m.get("noise_ratio"),
+            "seed_mean_ari": ext_km_m.get("multi_seed_mean_ari"),
+        },
+        {
+            "schema": f"{n_base}-Feature Baseline",
+            "model": "HDBSCAN (15, 10, eom)*",
+            "silhouette": base_hdb_m.get("silhouette_score"),
+            "dbi": base_hdb_m.get("davies_bouldin_index"),
+            "chi": base_hdb_m.get("calinski_harabasz_index"),
+            "noise_ratio": base_hdb_m.get("noise_ratio"),
+            "seed_mean_ari": None,
+        },
+        {
+            "schema": f"{n_ext}-Feature Extended ({ver_label})",
+            "model": "HDBSCAN (15, 10, eom)*",
+            "silhouette": ext_hdb_m.get("silhouette_score"),
+            "dbi": ext_hdb_m.get("davies_bouldin_index"),
+            "chi": ext_hdb_m.get("calinski_harabasz_index"),
+            "noise_ratio": ext_hdb_m.get("noise_ratio"),
+            "seed_mean_ari": None,
+        },
+    ]
+    source_status_summary = _summarize_source_statuses(proj_cfg=proj_cfg, repo_root=repo_root)
     md_comp = [
         "# FIREGUARD ID v2 — Unified Model Comparison Report",
         "",
@@ -390,7 +494,9 @@ def run_phaseD_validation(repo_root: Path | None = None) -> dict[str, Any]:
         "- **HDBSCAN Noise Scope:** HDBSCAN excludes 191 noise cells (`-1`, 22.39%) when computing internal metrics (`Sil=0.6433`), making direct numerical comparison with full-coverage partitions invalid without noting coverage.",
         "- **DEC Dual Space:** Feature-space Silhouette (`0.4802`) evaluates cluster separation on the shared 4D scaled inputs; latent-space Silhouette (`0.8777`) evaluates compactness in the learned 4D autoencoder embedding.",
         "",
-        "## 3. Baseline (4-Feature) vs Extended Environmental (8-Feature) Comparability",
+        f"## 3. Baseline ({n_base}-Feature) vs Extended Environmental ({n_ext}-Feature, `{ver_label}`) Comparability",
+        pd.DataFrame(ext_comp_rows).to_markdown(index=False),
+        "",
         f"- **Decision:** {ext_eval.get('schema_decision', 'N/A')}",
         "",
         "## 4. Model Selection, Error Analysis & Inductive Bias Summary (Bab 7.4)",
@@ -400,8 +506,8 @@ def run_phaseD_validation(repo_root: Path | None = None) -> dict[str, Any]:
         f"- **Error & Generalization Summary:** K-Means vs DEC concordance = `{err_summary.get('concordance_pct')}%` (`{err_summary.get('n_divergent')}` divergent boundary cells); HDBSCAN noise `-1` contains `{err_summary.get('noise_hotspots_pct')}%` of hotspots; mean spatial holdout gap = `{err_summary.get('mean_kmeans_gap')}` (K-Means) vs `{err_summary.get('mean_dec_gap')}` (DEC). Full breakdown: `reports/clustering/error_analysis_report.md`.",
         "",
         "## 5. Lifecycle Iteration & Goal Achievement Summary (Bab 7.5 & Bab 8.1)",
-        "- **Iterasi L->M->O:** Penghapusan `high_conf_count` & `active_months_count` (`r=0.974`), ablasion 4-fitur vs 8-fitur (`Sil=0.5442` vs `0.2335`), dan joint IDEC regularization (`gamma_recon=0.1`, Recon MSE `0.0195`).",
-        "- **Goal Check (Bab 3.3 / SDG 13.1):** Seluruh 5 target teknis tercapai (pipeline 853 sel tanpa leakage, perbandingan K-Means/HDBSCAN/DEC adil, profil kerentanan & prioritas transparan, 6 modul MILP + dashboard terintegrasi), dengan limitasi ketersediaan data eksternal (`SRC-03/05/06/08/09 UNAVAILABLE`, `SRC-10 SYNTHETIC`).",
+        f"- **Iterasi L->M->O:** Penghapusan `high_conf_count` & `active_months_count` (`r=0.974`), ablasion {n_base}-fitur vs {n_ext}-fitur (`{ver_label}`, Sil=`{base_km_m.get('silhouette_score')}` vs `{ext_km_m.get('silhouette_score')}`), dan joint IDEC regularization (`gamma_recon=0.1`, Recon MSE `0.0195`).",
+        f"- **Goal Check (Bab 3.3 / SDG 13.1):** Seluruh 5 target teknis tercapai (pipeline 853 sel tanpa leakage, perbandingan K-Means/HDBSCAN/DEC adil, profil kerentanan & prioritas transparan, 6 modul MILP + dashboard terintegrasi), dengan status sumber data eksternal terverifikasi ({source_status_summary}).",
     ]
     (reports_dir / "model_comparison_v2.md").write_text("\n".join(md_comp) + "\n", encoding="utf-8")
 

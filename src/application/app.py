@@ -21,11 +21,14 @@ from src.utils import load_yaml, resolve_path
 
 
 def _load_decision_data(repo_root: Path | None = None) -> tuple[pd.DataFrame, dict[str, Any]]:
-    proj_cfg = load_yaml("config/project.yaml", repo_root=repo_root)
+    try:
+        proj_cfg = load_yaml("config/project.yaml", repo_root=repo_root)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=f"Project configuration unavailable: {exc}") from exc
     processed_dir = resolve_path(proj_cfg["paths"]["processed_dir"], repo_root=repo_root)
     prio_path = processed_dir / "riau_spatial_priorities.parquet"
     if not prio_path.exists():
-        raise FileNotFoundError(f"Priority dataset not generated yet: {prio_path}")
+        raise HTTPException(status_code=503, detail=f"Priority dataset not generated yet: {prio_path}")
     df = pd.read_parquet(prio_path)
     return df, proj_cfg
 
@@ -46,7 +49,9 @@ def create_api(repo_root: Path | None = None) -> FastAPI:
     def summary() -> dict[str, Any]:
         df, proj_cfg = _load_decision_data(repo_root=repo_root)
         reports_dir = resolve_path(proj_cfg["paths"]["reports_dir"], repo_root=repo_root)
-        comp_path = reports_dir / "clustering" / "experiment_registry.json"
+        comp_v2_path = reports_dir / "clustering" / "model_comparison_v2.json"
+        reg_path = reports_dir / "clustering" / "experiment_registry.json"
+        comp_path = comp_v2_path if comp_v2_path.exists() else reg_path
         comp = json.loads(comp_path.read_text(encoding="utf-8")) if comp_path.exists() else {}
         return {
             "n_grid_cells": int(len(df)),

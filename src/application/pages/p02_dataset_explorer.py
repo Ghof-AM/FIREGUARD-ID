@@ -17,8 +17,14 @@ from src.application.services.artifact_loader import (
 def render() -> None:
     st.header("2. Dataset Explorer & Data Quality")
 
-    tab1, tab2, tab3, tab4 = st.tabs(
-        ["Source Provenance & Inventory", "QA, Duplicates & Outliers", "Feature Dictionary", "Table Inspector"]
+    tab1, tab2, tab3, tab4, tab5 = st.tabs(
+        [
+            "Source Provenance & Inventory",
+            "QA, Duplicates & Outliers",
+            "Feature Dictionary",
+            "v2 Eligibility & Spatial Alignment",
+            "Table Inspector",
+        ]
     )
 
     with tab1:
@@ -93,6 +99,28 @@ def render() -> None:
                 st.markdown(dd_res.data)
 
     with tab4:
+        st.subheader("v2 Feature Eligibility Matrix (`v2_feature_eligibility.csv`)")
+        elig_res = load_csv_safe("reports/data_quality/v2_feature_eligibility.csv")
+        if elig_res.available and elig_res.data is not None:
+            st.dataframe(elig_res.data, use_container_width=True, hide_index=True)
+        else:
+            render_missing_artifact(elig_res, hint="python -m src.data.environmental")
+
+        st.subheader("v2 Spatial Alignment Report (`v2_spatial_alignment_report.md`)")
+        align_res = load_text_safe("reports/data_quality/v2_spatial_alignment_report.md")
+        if align_res.available and align_res.data is not None:
+            st.markdown(align_res.data)
+        else:
+            render_missing_artifact(align_res, hint="python -m src.data.environmental")
+
+        st.subheader("v2 Data Validation & Quality Report (`v2_validation_report.md`)")
+        val_res = load_text_safe("reports/data_quality/v2_validation_report.md")
+        if val_res.available and val_res.data is not None:
+            st.markdown(val_res.data)
+        else:
+            render_missing_artifact(val_res, hint="python -m src.data.environmental")
+
+    with tab5:
         choice = st.selectbox(
             "Select dataset to inspect:",
             [

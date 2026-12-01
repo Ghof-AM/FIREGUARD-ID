@@ -5,7 +5,7 @@ Operational priority is kept distinct from raw cluster membership and from vulne
 - `factor_vulnerability` (`w=0.45`): Phase 6 empirical relative vulnerability score
 - `factor_persistence` (`w=0.25`): Multi-year chronic recurrence (`active_years_count / 5`)
 - `factor_spatial_corridor` (`w=0.20`): Mean vulnerability across queen-adjacent Riau cells
-- `factor_remoteness_proxy` (`w=0.10`): Geodesic distance from Pekanbaru regional hub (proxy for response travel burden; real OSM road network unacquired)
+- `factor_remoteness_proxy` (`w=0.10`): Geodesic distance from Pekanbaru regional hub (baseline remoteness proxy; `SRC-09` OSM road network is acquired separately in `data/external/riau_osm_roads_grid.parquet` with rural under-mapping caveats)
 
 - **Spearman Correlation (Vulnerability vs Priority Score):** `0.973754` (correlated, yet distinct due to persistence, corridor spillover, and remoteness).
 

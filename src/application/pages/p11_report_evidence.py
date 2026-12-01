@@ -24,8 +24,8 @@ from src.application.services.export_service import (
 def render() -> None:
     st.header("11. EAS L-M-O-P Report Evidence Center")
     st.caption(
-        "Direct mapping of verified FIREGUARD ID v2 artifacts to EAS_Laporan_Proyek_ML_LMOP.md chapters "
-        "with one-click CSV, JSON, PNG, and Markdown downloads."
+        "Direct mapping of verified FIREGUARD ID v2 artifacts to `reports/academic/FINAL_REPORT_LMOP.md` "
+        "(main EAS L-M-O-P academic report) with one-click CSV, JSON, PNG, and Markdown downloads."
     )
 
     matrix_res = load_text_safe("reports/academic/lmop_evidence_matrix.md")
@@ -87,6 +87,8 @@ def render() -> None:
             for label, rel_path, fname, mime in [
                 ("Final L-M-O-P Academic Report (MD)", "reports/academic/FINAL_REPORT_LMOP.md", "FINAL_REPORT_LMOP.md", "text/markdown"),
                 ("Error Analysis & Lifecycle Feedback (MD)", "reports/clustering/error_analysis_report.md", "error_analysis_report.md", "text/markdown"),
+                ("Data Validation Report v2 (MD)", "reports/data_quality/v2_validation_report.md", "v2_validation_report.md", "text/markdown"),
+                ("Spatial Alignment Report v2 (MD)", "reports/data_quality/v2_spatial_alignment_report.md", "v2_spatial_alignment_report.md", "text/markdown"),
                 ("DEC Training History Plot (PNG)", "reports/clustering/dec_training_history.png", "dec_training_history.png", "image/png"),
                 ("Model Comparison Plot (PNG)", "reports/clustering/model_comparison_plots.png", "model_comparison_plots.png", "image/png"),
                 ("EDA Annual Trend Plot (PNG)", "reports/eda/eda_1_annual_trend_qa.png", "eda_1_annual_trend_qa.png", "image/png"),

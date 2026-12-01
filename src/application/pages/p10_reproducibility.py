@@ -42,15 +42,20 @@ def render() -> None:
 
     st.subheader("Latest End-to-End Pipeline Manifest")
     if manifest:
-        st.success(f"Executed at `{manifest.get('executed_at_utc')}` | Version `{manifest.get('version')}`")
+        exec_mode = manifest.get("execution_mode", "cached")
+        st.success(
+            f"Executed at `{manifest.get('executed_at_utc')}` | Version `{manifest.get('version')}` | Mode `{exec_mode}`"
+        )
         st.json(manifest)
     else:
         st.warning("No `outputs/system_run_manifest.json` recorded yet.")
 
     st.subheader("Reproduction Instructions (Local & Google Colab)")
     st.code(
-        "# Local Full Pipeline\n"
-        "python -m src.application.pipeline --stages all\n\n"
+        "# Local Full Pipeline (Mode A: cached, Mode B: full_acquisition, Mode C: offline)\n"
+        "python -m src.application.pipeline --stages all --mode cached\n"
+        "python -m src.application.pipeline --stages all --mode full_acquisition\n"
+        "python -m src.application.pipeline --stages all --mode offline\n\n"
         "# Unified 11-Page Streamlit Dashboard\n"
         "streamlit run src/application/app.py\n\n"
         "# Full Automated QA Suite\n"

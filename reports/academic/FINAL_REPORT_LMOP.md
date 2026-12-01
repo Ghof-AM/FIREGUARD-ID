@@ -7,15 +7,15 @@
 FIREGUARD ID — *Forest & Land Fire Intelligence, Response, and Resource Optimization System* (Karakterisasi Kerentanan Spasial Kebakaran Hutan dan Lahan Provinsi Riau via *Unsupervised Clustering* & Optimasi Infrastruktur Tanggap Darurat)
 
 **Nama Mahasiswa:** Ghofur Akbar M.  
-**NIM:** `[Isi NIM]`  
+**NIM:** `[Isi NIM]` *(pending user input)*  
 **Program Studi:** Teknologi Informasi  
-**Mata Kuliah / Dosen / Semester:** `[Isi Mata Kuliah]` / `[Isi Dosen Pengampu]` / `[Isi Tahun Akademik]`  
+**Mata Kuliah / Dosen / Semester:** `[Isi Mata Kuliah]` / `[Isi Dosen Pengampu]` / `[Isi Tahun Akademik]` *(pending user input)*  
 **Link GitHub Repository:** https://github.com/Ghof-AM/FIREGUARD-ID/tree/prototype-v2  
-**Link Video Pembahasan:** `[Tambahkan URL Video Pembahasan (YouTube/Drive) sebelum pengumpulan final]`  
+**Link Video Pembahasan:** `[Tambahkan URL Video Pembahasan (YouTube/Drive) sebelum pengumpulan final]` *(pending user input)*  
 **SDG yang Dipilih:** SDG 13 – *Climate Action* (Penanganan Perubahan Iklim)  
 **Target SDG yang Relevan:** Target 13.1 – Memperkuat ketahanan dan kapasitas adaptif terhadap bahaya terkait iklim dan bencana alam di semua negara  
 
-*(Catatan: Lengkapi placeholder NIM, Mata Kuliah, Dosen Pengampu, Tahun Akademik, dan URL Video Pembahasan sebelum pengumpulan.)*
+*(Catatan: Placeholder NIM, Mata Kuliah, Dosen Pengampu, Tahun Akademik, dan URL Video Pembahasan sengaja dipertahankan sebagai `pending user input` agar dilengkapi oleh penulis sebelum pengumpulan.)*
 
 ---
 
@@ -142,14 +142,14 @@ Kebakaran hutan dan lahan (*Karhutla*) berulang di Provinsi Riau—khususnya pad
 ### 7.1–7.3 Perbandingan Ketiga Model (`reports/clustering/model_comparison.csv`)
 | Model | Scope Evaluasi | Silhouette (Feat) $\uparrow$ | DBI $\downarrow$ | CHI $\uparrow$ | Multi-Seed / Subsample ARI $\uparrow$ | Spatial-Fold ARI $\uparrow$ | Coherence Lift | Train Time (s) | Infer Time (s) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **K-Means (`k=3`)** | Seluruh `853` sel (`0%` noise) | 0.5442 | **0.7144** | 1261.72 | **1.0000** | **0.9725** | 1.2880x | 0.3147 | 0.00254 |
-| **HDBSCAN (`k=8`)** | Sub-himpunan non-noise (`662/853`; `191` noise `-1`) | 0.6433\* | 0.8829 | 1656.86\* | 0.9714 | 0.9498 | **1.4778x** | **0.0121** | **0.00102** |
-| **DEC (`k=3`)** | Seluruh `853` sel (*Latent Sil = `0.8777`*) | 0.4802 | 0.8478 | 969.65 | 0.6858 | 0.8807 | 1.3212x | 11.0475 | 0.00422 |
+| **K-Means (`k=3`)** | Seluruh `853` sel (`0%` noise) | 0.5442 | **0.7144** | 1261.72 | **1.0000** | **0.9725** | 1.2880x | 0.2929 | 0.00388 |
+| **HDBSCAN (`k=8`)** | Sub-himpunan non-noise (`662/853`; `191` noise `-1`) | 0.6433\* | 0.8829 | 1656.86\* | 0.9714 | 0.9498 | **1.4778x** | **0.0150** | **0.00123** |
+| **DEC (`k=3`)** | Seluruh `853` sel (*Latent Sil = `0.8777`*) | 0.4802 | 0.8478 | 969.65 | 0.6877\*\* | 0.8807 | 1.3212x | 25.8602 | 0.00157 |
 
-*\*Catatan metodologis: Silhouette `0.6433` milik HDBSCAN dihitung hanya atas `662` sel core non-noise dan tidak dapat dibandingkan secara naif tanpa memperhitungkan `22.39%` sel noise yang dikeluarkan.*
+*\*Catatan metodologis: Silhouette `0.6433` milik HDBSCAN dihitung hanya atas `662` sel core non-noise dan tidak dapat dibandingkan secara naif tanpa memperhitungkan `22.39%` sel noise yang dikeluarkan. \*\*DEC Multi-Seed ARI = `0.687657` (`0.6877`) pada eksekusi bersih terbaru (`outputs/system_run_manifest.json` `2026-12-01T02:09:58.610918+00:00`, durasi total `549.748 s`), dengan rentang varians float CUDA `0.6858–0.6877` (`0.685752` pada replikasi terisolasi).*
 
 ### 7.4 Analisis Hasil, Error Analysis, Generalization Gap & Inductive Bias (`error_analysis_report.md`)
-1. **Model Terbaik & Trade-Off:** **K-Means (`k=3`)** dipilih sebagai partisi operasional utama karena menjaga 100% cakupan provinsi, DBI terendah (`0.7144`), stabilitas seed sempurna (`ARI=1.0000`), dan transfer kuadran tertinggi (`ARI=0.9725`) hanya dalam `0.31s` training. **HDBSCAN** unggul sebagai diagnostik kepadatan, sementara **DEC** menghasilkan embedding laten paling terpisah (`Latent Sil=0.8777`) namun memiliki biaya training `11.05s` dan stabilitas seed lebih rendah (`ARI=0.6858`).
+1. **Model Terbaik & Trade-Off:** **K-Means (`k=3`)** dipilih sebagai partisi operasional utama karena menjaga 100% cakupan provinsi, DBI terendah (`0.7144`), stabilitas seed sempurna (`ARI=1.0000`), dan transfer kuadran tertinggi (`ARI=0.9725`) hanya dalam `0.29s` training. **HDBSCAN** unggul sebagai diagnostik kepadatan, sementara **DEC** menghasilkan embedding laten paling terpisah (`Latent Sil=0.8777`) namun memiliki biaya training `25.86s` dan stabilitas seed lebih rendah (`ARI=0.6877`, rentang CUDA `0.6858–0.6877`).
 2. **Error / Disagreement Analysis:** K-Means dan DEC sepakat pada **`745/853` sel (`87.34%`)** dan berbeda pada **`108` sel (`12.66%`)** yang terkonsentrasi di zona transisi `Moderate / Recurrent` (K-Means) vs `High / Chronic-Intense` (DEC) seperti `GRID_0249` (`73` hotspot, `69` hari api) dan `GRID_0586` (`68` hotspot, FRP `2.2886`). Sementara itu, `191` sel noise `-1` HDBSCAN justru menampung **`12,262/15,510` hotspot (`79.06%`)** karena kejadian kebakaran kronis berada pada ekor sebaran 4D yang renggang.
 3. **Generalization Gap (Leave-One-Quadrant-Out):** Selisih *test minus train Silhouette* rata-rata sangat kecil: **`-0.0062`** pada K-Means dan **`-0.0135`** pada DEC di empat kuadran (`NE, NW, SE, SW`), menunjukkan ketiadaan overfitting spasial yang parah (penurunan terbesar terjadi di kuadran `NW` karena konsentrasi lahan gambut kronis).
 4. **Kesesuaian Inductive Bias:** Bias Voronoi sferis K-Means selaras dengan gradien global fitur `log1p + StandardScaler`; bias kepadatan lokal HDBSCAN tepat untuk menyaring titik nol & anomali ekstrem; kapasitas neural DEC pada dataset tabular ringkas (`853 x 4`) memperlihatkan trade-off antara separasi laten non-linear dan varians inisialisasi bobot.
@@ -158,7 +158,7 @@ Kebakaran hutan dan lahan (*Karhutla*) berulang di Provinsi Riau—khususnya pad
 | Temuan dari Evaluasi [P] | Tahap yang Diperbaiki | Tindakan Perbaikan | Dampak Terukur |
 |---|---|---|---|
 | Fitur `high_conf_count` & `active_months_count` (`r=0.974`) memicu potensi QA leakage & kolinearitas | **[L]** Data Preparation | Menghapus kedua fitur dari matriks klasterisasi dan menerapkan guard `validate_no_leakage_columns()` | Zero QA leakage dengan seluruh `853` sel & `15,510` deteksi dipertahankan |
-| Uji penambahan 4 fitur iklim ERA5-Land (`0.75°`) + DEM (`features_extended.yaml`) | **[L → M → O]** Ablation Fitur | Bandingkan 4-fitur vs 8-fitur pada K-Means & HDBSCAN | K-Means Silhouette turun (`0.5442 -> 0.2335`), noise HDBSCAN naik (`22.39% -> 67.88%`); skema 4-fitur dipertahankan |
+| Uji penambahan 7 fitur lingkungan tervalidasi (`features_extended.yaml`, `v2.1.0-extended`, total 11 fitur) | **[L → M → O]** Ablation Fitur | Bandingkan 4-fitur vs 11-fitur (`v2.1.0-extended`) pada K-Means & HDBSCAN | K-Means Sil turun (`0.5442 -> 0.2219`), DBI naik (`0.7144 -> 1.4428`); HDBSCAN Sil turun (`0.6433 -> 0.4184`), noise naik (`22.39% -> 75.15%`); skema 4-fitur dipertahankan |
 | Optimasi KL murni DEC ($\gamma_{recon}=0.0$) merusak rekonstruksi autoencoder (`MSE=1.4256`) | **[O]** Regularisasi DEC | Aktifkan joint IDEC ($\gamma_{recon}=0.1$) dan tuning learning rate | Recon MSE turun menjadi `0.0195` pada 200 epoch dengan `Latent Sil=0.8777` |
 
 ---
@@ -166,17 +166,18 @@ Kebakaran hutan dan lahan (*Karhutla*) berulang di Provinsi Riau—khususnya pad
 ## 8. CONCLUSION & FUTURE WORK
 
 ### 8.1 Pencapaian Goals (Bab 3.3)
-- **G1–G5 Tercapai Penuh dalam Lingkup Data Terbuka:** Pipeline 853-sel tervalidasi bersih, seluruh eksperimen K-Means/HDBSCAN/DEC terekam dan lolos audit *dual-space*, analisis pasca-klaster menghasilkan **85 zona kritis Tier-1** dan **6 modul MILP HiGHS optimal**, antarmuka menyatu dalam **11 halaman Streamlit**, serta `pytest` lulus seluruh kasus uji.
-- **Dampak & Batasan SDG 13.1:** Memberikan landasan objektif pemetaan zona prioritas Karhutla di Riau sambil memisahkan secara tegas antara observasi historis (`SRC-01/02/04/07`), data yang tidak tersedia (`SRC-03/05/06/08/09`), dan skenario operasional sintetis (`SRC-10`, `is_synthetic_scenario=True`).
+- **G1–G5 Tercapai Penuh dalam Lingkup Data Terbuka:** Pipeline 853-sel tervalidasi bersih, seluruh eksperimen K-Means/HDBSCAN/DEC terekam dan lolos audit *dual-space*, analisis pasca-klaster menghasilkan **85 zona kritis Tier-1** dan **6 modul MILP HiGHS optimal**, antarmuka menyatu dalam **11 halaman Streamlit**, serta `pytest` lulus seluruh 74 kasus uji.
+- **Dampak & Batasan SDG 13.1:** Memberikan landasan objektif pemetaan zona prioritas Karhutla di Riau sambil memisahkan secara tegas sumber terverifikasi penuh (`SRC-01/02/03/04/05/07 AVAILABLE`, mencakup `14,531` deteksi S-NPP `2021–2025`, `60` bulan CHIRPS `v3.0`, dan `15`-tile DEM GLO-90), sumber berstatus parsial terintegrasi (`SRC-06/08/09 PARTIAL`: `6` sliver air NDVI `NaN`, absennya KHG utara `14.07/14.08/14.72` pada snapshot publik BIG `2024-08-08`, serta *rural under-mapping* OSM), dan skenario operasional sintetis (`SRC-10 SYNTHETIC`, `is_synthetic_scenario=True`).
 
 ### 8.2 Future Work
-- Integrasi `FIRMS_MAP_KEY` (VIIRS S-NPP `2012–2025`), raster kekeringan CHIRPS, peta lahan gambut, dan data inventori resmi pos/armada BPBD & Manggala Agni untuk mengganti parameter sintetis Fase 8.
-- Penyetaraan resolusi iklim mikro serta pemodelan propagasi RF berbasis DEM untuk Modul 5 komunikasi.
+- Akuisisi data inventori resmi pos pemadam, armada, personel, dan anggaran BPBD / Manggala Agni melalui MOU instansi (`SRC-10`) untuk menggantikan parameter sintetis Fase 8.
+- Perluasan histori `VIIRS S-NPP` (`SRC-03`) untuk rentang `2012–2020` serta penarikan raster `reanalysis-era5-land` `0.1°` langsung via CDS API v2 (`SRC-04`) dan pembaruan KHG utara Riau apabila tersedia dari BIG/KLHK (`SRC-08`).
+- Pemodelan propagasi RF berbasis DEM (`SRC-07` GLO-90) dan tutupan tajuk untuk menyempurnakan Modul 5 komunikasi.
 
 ---
 
 ## 9–10. REPRODUCIBILITY & ARTEFAK SISTEM
 
 - **Dashboard Terpadu (`11` Halaman):** `streamlit run src/application/app.py` (mencakup *Model Comparison*, *DEC Epoch Telemetry*, *Error Analysis*, *8 Peta Leaflet*, *Environment Diagnostics*, dan *Report Evidence Center*).
-- **Google Colab Launcher:** `notebooks/00_colab_quickstart.ipynb` + `requirements-colab.txt` + `docs/COLAB_SETUP.md`.
-- **Notebook Reproducible:** `notebooks/01` s.d. `07` tereksekusi dengan output lengkap; random seed ditetapkan (`seed=42`); test otomatis berjalan via `python -m pytest -v --tb=short`.
+- **Google Colab Launcher:** `notebooks/00_colab_quickstart.ipynb` + `requirements-colab.txt` + `docs/COLAB_SETUP.md` *(eksekusi live pada VM Colab menunggu otentikasi browser pengguna)*.
+- **Notebook Reproducible:** `notebooks/01` s.d. `07` (`10` notebook analitik tereksekusi penuh + `00_colab_quickstart.ipynb`); random seed ditetapkan (`seed=42`); test otomatis berjalan via `python -m pytest -v --tb=short` (`74 passed`).

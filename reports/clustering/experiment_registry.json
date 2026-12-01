@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-27T03:35:51.895774+00:00",
+  "generated_at_utc": "2026-12-01T02:08:27.114871+00:00",
   "feature_schema_version": "2.0.0",
   "n_cells": 853,
   "comparison_table": [
@@ -18,8 +18,8 @@
       "coherence_lift": 1.288,
       "min_cluster_share": 0.091442,
       "max_cluster_share": 0.52286,
-      "training_time_seconds": 0.3147,
-      "inference_time_seconds": 0.00254
+      "training_time_seconds": 0.2929,
+      "inference_time_seconds": 0.003883
     },
     {
       "model": "HDBSCAN (Density-Based)",
@@ -36,8 +36,8 @@
       "coherence_lift": 1.4778,
       "min_cluster_share": 0.045317,
       "max_cluster_share": 0.376133,
-      "training_time_seconds": 0.0121,
-      "inference_time_seconds": 0.00102
+      "training_time_seconds": 0.015,
+      "inference_time_seconds": 0.001233
     },
     {
       "model": "DEC (Deep Embedded Clustering)",
@@ -48,30 +48,30 @@
       "silhouette_feature": 0.48023,
       "davies_bouldin_feature": 0.847784,
       "calinski_harabasz_feature": 969.6476,
-      "multi_seed_mean_ari": 0.685752,
+      "multi_seed_mean_ari": 0.687657,
       "spatial_fold_mean_ari": 0.880687,
       "neighbor_concordance": 0.514402,
       "coherence_lift": 1.3212,
       "min_cluster_share": 0.198124,
       "max_cluster_share": 0.520516,
-      "training_time_seconds": 11.0475,
-      "inference_time_seconds": 0.004217
+      "training_time_seconds": 25.8602,
+      "inference_time_seconds": 0.001566
     }
   ],
   "timing_benchmarks": {
     "kmeans": {
-      "training_time_seconds": 0.3147,
-      "inference_time_seconds": 0.00254,
+      "training_time_seconds": 0.2929,
+      "inference_time_seconds": 0.003883,
       "timing_note": "Full n_init=30 fit and predict() over 853 cells"
     },
     "hdbscan": {
-      "training_time_seconds": 0.0121,
-      "inference_time_seconds": 0.00102,
+      "training_time_seconds": 0.015,
+      "inference_time_seconds": 0.001233,
       "timing_note": "Single HDBSCAN fit_predict + nearest-centroid proxy inference over 853 cells"
     },
     "dec": {
-      "training_time_seconds": 11.0475,
-      "inference_time_seconds": 0.004217,
+      "training_time_seconds": 25.8602,
+      "inference_time_seconds": 0.001566,
       "timing_note": "Full 120 pretrain + 200 finetune epochs + batched checkpoint forward pass"
     }
   },

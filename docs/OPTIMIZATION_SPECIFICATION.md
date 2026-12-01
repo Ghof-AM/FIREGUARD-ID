@@ -4,7 +4,7 @@
 - All six modules are formulated mathematically (sets, parameters, decision variables, objective function, constraints) and solved via `scipy.optimize.milp` (HiGHS MILP solver).
 - Inputs come from Phase 7 **Spatial Prioritization** (`priority_score`, `priority_class`, grid centroids, boundary accessibility) rather than raw arbitrary cluster IDs.
 - Distance/travel proxies use **haversine geodesic distance (km)** and an explicit **effective road-detour factor + travel-speed assumption** — never misrepresenting straight-line Euclidean degree distance as actual road travel time.
-- Because real BPBD/Manggala Agni facility, fleet, personnel, communications, and budget inventories are absent in the repository (`SRC-08`), operational resource parameters are implemented as **clearly labeled synthetic planning scenarios (`is_synthetic_scenario=True`)**.
+- Because real BPBD/Manggala Agni facility, fleet, personnel, communications, and budget inventories are absent in public feeds (`SRC-10`, verified across 14 portals with 0 operational asset records), operational resource parameters are implemented as **clearly labeled synthetic planning scenarios (`is_synthetic_scenario=True`)**.
 
 ## 2. Six Operational Modules
 1. **Module 1 — Base Location Optimization (MCLP):** Maximize priority-weighted demand covered within response radius `R` (or travel-time threshold `T_max`) by selecting at most `p` base locations from candidate sites.

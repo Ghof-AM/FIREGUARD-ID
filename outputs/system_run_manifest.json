@@ -1,7 +1,11 @@
 {
   "project": "FIREGUARD-ID",
   "version": "2.0.0",
-  "executed_at_utc": "2026-11-26T17:52:21.003931+00:00",
+  "execution_mode": "cached",
+  "pipeline_start_utc": "2026-12-01T02:00:48.863186+00:00",
+  "pipeline_end_utc": "2026-12-01T02:09:58.610918+00:00",
+  "executed_at_utc": "2026-12-01T02:09:58.610918+00:00",
+  "total_duration_seconds": 549.748,
   "stages_executed": [
     "data",
     "features",
@@ -13,18 +17,185 @@
     "visualization"
   ],
   "timings_seconds": {
-    "data": 1.248,
-    "features": 0.665,
-    "eda": 1.85,
-    "clustering": 328.988,
-    "vulnerability": 0.674,
-    "prioritization": 0.114,
-    "optimization": 65.321,
-    "visualization": 2.2
+    "data": 2.293,
+    "features": 1.819,
+    "eda": 3.887,
+    "clustering": 456.746,
+    "vulnerability": 0.766,
+    "prioritization": 0.11,
+    "optimization": 81.804,
+    "visualization": 2.205
+  },
+  "stage_details": {
+    "data": {
+      "start_utc": "2026-12-01T02:00:48.863186+00:00",
+      "end_utc": "2026-12-01T02:00:51.156449+00:00",
+      "duration_seconds": 2.293,
+      "input_checksums_sha256": {
+        "config/project.yaml": "286942a087c2cc8ded36c63de392b9cacc76eab4e366b32fcf606dfbf3dd61c8",
+        "config/data_sources.yaml": "8b4d00f5af1e2e6998085058d194553e586bdb68c876436b0480340768870674"
+      },
+      "output_checksums_sha256": {
+        "data/processed/riau_boundary.geojson": "2d611924e24d249c0e8a13860d379a056ed84355e36479d590aa6c87c83b4ae2",
+        "data/processed/firms_viirs_riau_polygon_clipped.parquet": "827ad1f231aa142700c5fcf68b85f1d27e1f9c756879a63102237dd7c61890fa",
+        "reports/data_quality/data_quality_summary.json": "5fa9f0e67f42d3bbfb954239aa30f9b6b48a09efab2f8b8e43502af626b7a085"
+      }
+    },
+    "features": {
+      "start_utc": "2026-12-01T02:00:51.175450+00:00",
+      "end_utc": "2026-12-01T02:00:52.994829+00:00",
+      "duration_seconds": 1.819,
+      "input_checksums_sha256": {
+        "data/processed/riau_boundary.geojson": "2d611924e24d249c0e8a13860d379a056ed84355e36479d590aa6c87c83b4ae2",
+        "data/processed/firms_viirs_riau_polygon_clipped.parquet": "827ad1f231aa142700c5fcf68b85f1d27e1f9c756879a63102237dd7c61890fa",
+        "config/features_baseline.yaml": "d74a7dc594c07914e0a130d71dfdebbea818facbc2bd762cd599f70af1f7f41a",
+        "config/features_extended.yaml": "e6f66284bfdcd97e0b9ad29e073b34c97e31d686fe38b80f6bc207ea0676de64",
+        "data/external/riau_copernicus_dem_glo90_zonal.parquet": "7e9ee47228fa35140e5954fb67830bcc5b23665dc6ce4e314bb5ea81aba38f3a",
+        "data/external/riau_copernicus_dem_90m.parquet": "26b27fe1f2bba28a5c3fc9e842a4e0abf0e49cec9ccd303d001144b460242d41",
+        "data/external/riau_era5_openmeteo_2021_2025.parquet": "121568b7afeefbe020a928251eede8be4bcc5c4f93f10f06db7c6d2614e7050f",
+        "data/external/riau_chirps_grid.parquet": "d990545ed87fd12c172fadef38592f918e0bf768275dc34f801c429e9245832d",
+        "data/external/riau_modis_vegetation_landcover_grid.parquet": "a99e0b4546c63b16fe9af5822460ca860e2cddfa30473f220661cdd96069f4c5",
+        "data/external/riau_peatland_khg_grid.parquet": "08d1ff45861d61c4f257e46f4cc432440c8662af96e141d048069e0b2c9f2a02",
+        "data/external/riau_osm_roads_grid.parquet": "4131c9b471ef8213c8b59cdf0fdb6166c84dad3e0f5bc29c3a109663b9585196",
+        "data/external/riau_viirs_snpp_grid_features.parquet": "03cdb61d894d5c084303836a2ba205e407b5918ff7c46083d5ddc045899a66b6"
+      },
+      "output_checksums_sha256": {
+        "data/processed/riau_grid_analytical.parquet": "a3f58bc23c54a3553ef5c6ba8d672a00a0ba22327c94afffd6ac479e34dbc998",
+        "data/processed/clustering_matrix_scaled.parquet": "ddaee5c419369958253b2797efcede5fd40091bd4ca9bc2cc2a14287f4285de6",
+        "data/processed/riau_grid_extended.parquet": "9ed177d3ba3ac6d0452b7e743f3b304aa9bfbf2db8bc8bc6c7e22b1c11c7b1eb"
+      }
+    },
+    "eda": {
+      "start_utc": "2026-12-01T02:00:52.998822+00:00",
+      "end_utc": "2026-12-01T02:00:56.885245+00:00",
+      "duration_seconds": 3.887,
+      "input_checksums_sha256": {
+        "data/processed/firms_viirs_riau_polygon_clipped.parquet": "827ad1f231aa142700c5fcf68b85f1d27e1f9c756879a63102237dd7c61890fa",
+        "data/processed/riau_grid_analytical.parquet": "a3f58bc23c54a3553ef5c6ba8d672a00a0ba22327c94afffd6ac479e34dbc998"
+      },
+      "output_checksums_sha256": {
+        "reports/eda/eda_summary.md": "c6169cb2a43869095102d3ac5a5f15f5eaf1c25c248f0c6af3d2dcfffad45bdc",
+        "reports/eda/eda_metrics.json": null
+      }
+    },
+    "clustering": {
+      "start_utc": "2026-12-01T02:00:56.889244+00:00",
+      "end_utc": "2026-12-01T02:08:33.634927+00:00",
+      "duration_seconds": 456.746,
+      "input_checksums_sha256": {
+        "data/processed/clustering_matrix_scaled.parquet": "ddaee5c419369958253b2797efcede5fd40091bd4ca9bc2cc2a14287f4285de6",
+        "data/processed/riau_grid_extended.parquet": "9ed177d3ba3ac6d0452b7e743f3b304aa9bfbf2db8bc8bc6c7e22b1c11c7b1eb",
+        "config/models.yaml": "79b83af27f9f0e9086c93d477957feb921b73a4db6f16487698220b03370f3b9"
+      },
+      "output_checksums_sha256": {
+        "outputs/models/kmeans/kmeans_model.joblib": "61fa84fb24b4ae6a2a90d841954fd016647f8ab451bce7d16c2988cdb906f121",
+        "outputs/models/hdbscan/hdbscan_model.joblib": "113a1b61d512bfe175530cc5bdf965078ec1107195d3390e85f20e9c61a27980",
+        "outputs/models/dec/dec_model.pt": "ad6f9026d167f02491c9a6a1040f75b39344a2c27b255c9b88e3153321c46552",
+        "data/processed/riau_grid_clustered.parquet": "efcafa5473d4fd3895602c4d9d91d5ff30d659ba283ceec7e0f9f55b613da8a8",
+        "reports/clustering/model_comparison.csv": "3d4918c402031af82c4b755f686d66268b84547f25542fb902b74ed3e874d65f",
+        "reports/clustering/model_comparison_v2.json": "4898e044ae8937e9dcceeb2a23b670813e19a9f6a76cbcacf87b49f5bf520240"
+      }
+    },
+    "vulnerability": {
+      "start_utc": "2026-12-01T02:08:33.662931+00:00",
+      "end_utc": "2026-12-01T02:08:34.428602+00:00",
+      "duration_seconds": 0.766,
+      "input_checksums_sha256": {
+        "data/processed/riau_grid_clustered.parquet": "efcafa5473d4fd3895602c4d9d91d5ff30d659ba283ceec7e0f9f55b613da8a8"
+      },
+      "output_checksums_sha256": {
+        "data/processed/riau_vulnerability_profile.parquet": "2c0b852d75c2e02ba97973e1f507b7758e8ac5a5bceedf5cf72b99cce780f21e",
+        "reports/vulnerability/vulnerability_summary.json": "cf44e5f17462871903187a2961611d460bd3ce1d43ba9b8a89ece9580ea3b059"
+      }
+    },
+    "prioritization": {
+      "start_utc": "2026-12-01T02:08:34.448196+00:00",
+      "end_utc": "2026-12-01T02:08:34.558171+00:00",
+      "duration_seconds": 0.11,
+      "input_checksums_sha256": {
+        "data/processed/riau_vulnerability_profile.parquet": "2c0b852d75c2e02ba97973e1f507b7758e8ac5a5bceedf5cf72b99cce780f21e"
+      },
+      "output_checksums_sha256": {
+        "data/processed/riau_spatial_priorities.parquet": "78168bdb5a64829c2a2b5c346d2ecaa63c436af0a80f1b15e6b859a7ceda5251",
+        "reports/prioritization/prioritization_summary.json": "6cbfa647a03be8615e53e3b175dab4bfdc33a9e0ccbe615ce06dc651a96649ca"
+      }
+    },
+    "optimization": {
+      "start_utc": "2026-12-01T02:08:34.575180+00:00",
+      "end_utc": "2026-12-01T02:09:56.379754+00:00",
+      "duration_seconds": 81.804,
+      "input_checksums_sha256": {
+        "data/processed/riau_spatial_priorities.parquet": "78168bdb5a64829c2a2b5c346d2ecaa63c436af0a80f1b15e6b859a7ceda5251",
+        "config/optimization.yaml": "ed093118f3b38cd725a033686ea7198c201f8d6374d717d3c8eecc8627b6b66a"
+      },
+      "output_checksums_sha256": {
+        "outputs/optimization/m1_m2/selected_bases_m1.parquet": "14415f328dad620c52064ce0a5614fc93d7cb76064463486550b2eda4d337fa2",
+        "outputs/optimization/m1_m2/m1_summary.json": "5cec325c5683c3ece9cf50023e5645d49cb42c5edcd0d96a50f96a51f374c5c8",
+        "outputs/optimization/m1_m2/m2_summary.json": "43ddfb7fadf615eb3fda43df0cfcb5d45059cc5bc2d7956d45a935010d865665",
+        "outputs/optimization/m3_m4/m3_summary.json": null,
+        "outputs/optimization/m3_m4/m4_summary.json": null,
+        "outputs/optimization/m5_m6/m5_summary.json": "73a6e28689bf2648ed1c153db5e0ea83c592bc99caeb6d9bf2e34b0ae34b1dd2",
+        "outputs/optimization/m5_m6/m6_summary.json": "832765cf2ca3920399553cc2a7ea2939ca909fdec289b888349b39f83ed92b69"
+      }
+    },
+    "visualization": {
+      "start_utc": "2026-12-01T02:09:56.389766+00:00",
+      "end_utc": "2026-12-01T02:09:58.594898+00:00",
+      "duration_seconds": 2.205,
+      "input_checksums_sha256": {
+        "data/processed/riau_spatial_priorities.parquet": "78168bdb5a64829c2a2b5c346d2ecaa63c436af0a80f1b15e6b859a7ceda5251",
+        "outputs/optimization/m1_m2/selected_bases_m1.parquet": "14415f328dad620c52064ce0a5614fc93d7cb76064463486550b2eda4d337fa2"
+      },
+      "output_checksums_sha256": {
+        "outputs/maps/01_historical_hotspots.html": "4fd1026b79e2274f90b656473452523ec81b42466c94208a48cf66a9755b6d69",
+        "outputs/maps/08_coverage_comparison.html": "49196f54d600da430eb08b7cd6cccf9cfcc7acffab38d2c9c197af5126998544",
+        "reports/visualization_manifest.json": "4f2c701544ab236d586b4603a241c37721eb7dbed39082b5707e8287b807db0a"
+      }
+    }
+  },
+  "source_availability_summary": {
+    "execution_mode": "cached",
+    "live_download_attempted": false,
+    "offline_local_only": false,
+    "status_counts": {
+      "AVAILABLE": 6,
+      "PARTIAL": 3,
+      "SYNTHETIC": 1,
+      "UNAVAILABLE": 0
+    },
+    "sources_by_status": {
+      "AVAILABLE": [
+        "SRC-01",
+        "SRC-02",
+        "SRC-03",
+        "SRC-04",
+        "SRC-05",
+        "SRC-07"
+      ],
+      "PARTIAL": [
+        "SRC-06",
+        "SRC-08",
+        "SRC-09"
+      ],
+      "SYNTHETIC": [
+        "SRC-10"
+      ],
+      "UNAVAILABLE": []
+    },
+    "missing_local_artifacts": []
   },
   "stage_summaries": {
     "data": {
-      "clipped_records": 15510
+      "clipped_records": 15510,
+      "execution_mode": "cached",
+      "live_acquisition_invoked": false,
+      "local_source_status_counts": {
+        "AVAILABLE": 6,
+        "PARTIAL": 3,
+        "SYNTHETIC": 1,
+        "UNAVAILABLE": 0
+      },
+      "missing_local_artifacts": []
     },
     "features": {
       "n_grid_cells": 853,
@@ -33,7 +204,8 @@
         "fire_days",
         "active_years_count",
         "frp_total_density_mw_km2"
-      ]
+      ],
+      "environmental_integrated": true
     },
     "eda": {
       "n_hotspots": 15510,

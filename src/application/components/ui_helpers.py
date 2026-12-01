@@ -23,8 +23,9 @@ def render_guardrail_banner() -> None:
 
 def render_synthetic_warning() -> None:
     st.warning(
-        "**Synthetic Operational Scenario (`is_synthetic_scenario=True`):** Real BPBD / Manggala Agni "
-        "facility, fleet, personnel, and OSM road inventories are unavailable locally. Optimization outputs "
+        "**Synthetic Operational Scenario (`is_synthetic_scenario=True`):** `SRC-09` OSM roads and fire stations "
+        "are `PARTIAL` crowd-sourced accessibility proxies (with rural under-mapping), while `SRC-10` BPBD / "
+        "Manggala Agni facility, fleet, and personnel inventories remain `SYNTHETIC`. Optimization outputs "
         "below are demonstrative planning scenarios, NOT validated field deployment orders."
     )
 

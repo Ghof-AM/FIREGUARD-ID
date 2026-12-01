@@ -117,10 +117,28 @@ def render() -> None:
             st.subheader("CAPEX + OPEX Budget Pareto Trade-Off Curve")
             df_p = par_res.data
             st.dataframe(df_p, use_container_width=True, hide_index=True)
-            if "budget_limit_million_idr" in df_p.columns:
-                y_col = "optimized_regional_coverage_pct" if "optimized_regional_coverage_pct" in df_p.columns else df_p.select_dtypes("number").columns[-1]
-                fig = px.line(df_p, x="budget_limit_million_idr", y=y_col, markers=True, title="Budget vs. Regional Priority Coverage (%)")
-                st.plotly_chart(fig, use_container_width=True)
+            x_col = (
+                "budget_million_idr"
+                if "budget_million_idr" in df_p.columns
+                else ("budget_limit_million_idr" if "budget_limit_million_idr" in df_p.columns else None)
+            )
+            if x_col is not None and not df_p.empty:
+                if "regional_demand_served_pct" in df_p.columns:
+                    y_col = "regional_demand_served_pct"
+                elif "optimized_regional_coverage_pct" in df_p.columns:
+                    y_col = "optimized_regional_coverage_pct"
+                else:
+                    num_cols = df_p.select_dtypes("number").columns
+                    y_col = num_cols[-1] if len(num_cols) > 0 else None
+                if y_col is not None:
+                    fig = px.line(
+                        df_p.sort_values(x_col),
+                        x=x_col,
+                        y=y_col,
+                        markers=True,
+                        title="Budget vs. Regional Priority Coverage (%)",
+                    )
+                    st.plotly_chart(fig, use_container_width=True)
         else:
             render_missing_artifact(par_res)
 

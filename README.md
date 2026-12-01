@@ -10,11 +10,11 @@
 |---|---|
 | **Judul Proyek** | **FIREGUARD ID v2:** Karakterisasi Kerentanan Spasial *Karhutla* via *Unsupervised Clustering* (`K-Means`, `HDBSCAN`, `DEC`) & Optimasi Infrastruktur Tanggap Darurat di Provinsi Riau |
 | **Nama Mahasiswa** | Ghofur Akbar M. |
-| **NIM** | `[Isi NIM]` |
+| **NIM** | `[Isi NIM]` *(pending user input)* |
 | **Program Studi** | Teknologi Informasi |
-| **Mata Kuliah / Dosen / Semester** | `[Isi Mata Kuliah]` / `[Isi Dosen Pengampu]` / `[Isi Tahun Akademik]` |
+| **Mata Kuliah / Dosen / Semester** | `[Isi Mata Kuliah]` / `[Isi Dosen Pengampu]` / `[Isi Tahun Akademik]` *(pending user input)* |
 | **Link GitHub Repository** | https://github.com/Ghof-AM/FIREGUARD-ID/tree/prototype-v2 |
-| **Link Video Pembahasan** | `[Tambahkan URL Video Pembahasan (YouTube/Drive) sebelum pengumpulan]` *(juga tersedia di Halaman 1 Dashboard Streamlit)* |
+| **Link Video Pembahasan** | `[Tambahkan URL Video Pembahasan (YouTube/Drive) sebelum pengumpulan]` *(pending user input — juga tersedia di Halaman 1 Dashboard Streamlit)* |
 | **SDG & Target Relevan** | **SDG 13 — Climate Action**, **Target 13.1** (*memperkuat ketahanan dan kapasitas adaptif terhadap bahaya terkait iklim dan bencana alam*) |
 
 ---
@@ -89,7 +89,7 @@ Seluruh sumber diaudit, dipulihkan via `src/data/providers/` dengan kredensial b
 | `SRC-06` | MODIS `MOD13Q1` (NDVI) & `MCD12Q1` (IGBP) | `PARTIAL` | `2021`–`2025` | ORNL TESViS (`verify=True`): `MCD12Q1` `853/853` (`0%` NaN); `MOD13Q1` `847/853` (`6` air `NaN`) |
 | `SRC-07` | Copernicus DEM `GLO-90` Zonal + Point Cache | `AVAILABLE` | Static | **15** tile COG AWS → statistik zonal `853/853` sel; *point sample* Open-Meteo disimpan terpisah |
 | `SRC-08` | BIG Satu Peta Peatland (`KHG` & `FEG`) | `PARTIAL` | Snapshot `2024-08-08` | `66` KHG & `9,116` poligon FEG terklip (`Fungsi Lindung` `7,708.43 km²`, `Budidaya` `7,279.90 km²`) |
-| `SRC-09` | OpenStreetMap Fire Stations & Roads | `PARTIAL` | Snapshot `2026-11` | `15/15` tile (`maps.mail.ru`): `13` pos pemadam & `10,026.56 km` jalan (`500/853` sel berjalan) |
+| `SRC-09` | OpenStreetMap Fire Stations & Roads | `PARTIAL` | Snapshot `2026-11` | `15/15` tile (`maps.mail.ru`): `13` pos pemadam (`5,420 B`) & `10,026.56 km` jalan (`46,434 B`; total `51,854 B`, `500/853` sel berjalan) |
 | `SRC-10` | Inventori BPBD / BNPB / Manggala Agni | `SYNTHETIC` | Audit `2026-11` | `14` portal publik hanya memuat `12` kontak BPBD kab/kota; aset operasional tetap `SYNTHETIC` |
 
 ### 3.2 Fitur Utama, Preparasi Data & Pembagian Spasial
@@ -101,9 +101,9 @@ Seluruh sumber diaudit, dipulihkan via `src/data/providers/` dengan kredensial b
 
 ## 4. MODELING: DESIGN & OPTIMIZATION **[M + O]**
 
-- **K-Means (`k=2..8`):** Skor komposit multi-kriteria memilih **`k=3`** (`inertia=653.81`, `n_init=30`) dengan keseimbangan ukuran klaster `[329, 446, 78]`.
+- **K-Means (`k=2..8`):** Skor komposit multi-kriteria memilih **`k=3`** (`inertia=859.72`, `n_init=30`) dengan keseimbangan ukuran klaster `[329, 446, 78]`.
 - **HDBSCAN (`120` konfigurasi):** `120/120` run valid; **`min_cluster_size=15, min_samples=10, method=eom`** menghasilkan `8` klaster inti + `191` sel *noise* (`22.39%`).
-- **DEC / IDEC:** Pretraining MSE `120` epoch + joint KL/MSE fine-tuning `200` epoch (`lr=5e-4, batch_size=64, gamma_recon=0.1`) pada GPU CUDA (`11.05 s`) menurunkan `KL loss` ke `0.0478` dan `Recon MSE` ke `0.0195` (dibandingkan dengan 3 konfigurasi eksperimen di `reports/clustering/dec_optimization_comparison.png`).
+- **DEC / IDEC:** Pretraining MSE `120` epoch + joint KL/MSE fine-tuning `200` epoch (`lr=5e-4, batch_size=64, gamma_recon=0.1`) pada GPU CUDA (`25.86 s`) menurunkan `KL loss` ke `0.0478` dan `Recon MSE` ke `0.0195` (dibandingkan dengan 3 konfigurasi eksperimen di `reports/clustering/dec_optimization_comparison.png`).
 
 ---
 
@@ -112,16 +112,16 @@ Seluruh sumber diaudit, dipulihkan via `src/data/providers/` dengan kredensial b
 ### 5.1 Tabel Perbandingan Ketiga Model (`853` Sel Grid Baseline 4-Fitur)
 | Model | Konfigurasi | Klaster | Noise | Cakupan Evaluasi | Silhouette (Feat) | DBI $\downarrow$ | Multi-Seed ARI | Spatial-Fold ARI | Train (s) | Infer (s) |
 |---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
-| **K-Means (Utama)** | `k=3, n_init=30` | 3 | 0.00% | Semua 853 sel | 0.5442 | **0.7144** | **1.0000** | **0.9725** | 0.3147 | 0.0025 |
-| **HDBSCAN (Diagnostik)** | `min_cluster_size=15, min_samples=10, eom` | 8 | 22.39% | Non-noise (`662/853`) | 0.6433\* | 0.8829 | 0.9714 | 0.9498 | **0.0121** | **0.0010** |
-| **DEC (Deep Learning)** | `k=3, latent=4, gamma=0.1` | 3 | 0.00% | Semua 853 (`Latent Sil=0.8777`) | 0.4802 | 0.8478 | 0.6858 | 0.8807 | 11.0475 | 0.0042 |
+| **K-Means (Utama)** | `k=3, n_init=30` | 3 | 0.00% | Semua 853 sel | 0.5442 | **0.7144** | **1.0000** | **0.9725** | 0.2929 | 0.0039 |
+| **HDBSCAN (Diagnostik)** | `min_cluster_size=15, min_samples=10, eom` | 8 | 22.39% | Non-noise (`662/853`) | 0.6433\* | 0.8829 | 0.9714 | 0.9498 | **0.0150** | **0.0012** |
+| **DEC (Deep Learning)** | `k=3, latent=4, gamma=0.1` | 3 | 0.00% | Semua 853 (`Latent Sil=0.8777`) | 0.4802 | 0.8478 | 0.6877\*\* | 0.8807 | 25.8602 | 0.0016 |
 
-*\*Catatan: Silhouette HDBSCAN dihitung atas `662` sel core non-noise; `191` sel noise (`-1`) menampung **`79.06%`** total hotspot Riau.*
+*\*Catatan: Silhouette HDBSCAN dihitung atas `662` sel core non-noise; `191` sel noise (`-1`) menampung **`79.06%`** total hotspot Riau. \*\*DEC Multi-Seed ARI = `0.687657` (`0.6877`) pada eksekusi bersih terbaru (`outputs/system_run_manifest.json` `2026-12-01T02:09:58Z`, total `549.75 s`), dengan rentang varians CUDA `0.6858–0.6877` (`0.685752` pada uji terisolasi `%TEMP%`).*
 
 ### 5.2 Error Analysis, Generalization Gap & Umpan Balik Lifecycle (Bab 7.4–7.5)
 - **Disagreement K-Means vs DEC:** Sepakat pada `745/853` sel (**`87.34%`**); `108` sel divergen (`12.66%`) berada di batas `Moderate` vs `High` (contoh: `GRID_0249`, `GRID_0586`, `GRID_0526`).
 - **Generalization Gap (`test - train` Silhouette):** Rata-rata `-0.0062` (K-Means) dan `-0.0135` (DEC) lintas 4 kuadran (`NE/NW/SE/SW`) — menunjukkan tidak ada overfitting spasial berat.
-- **Iterasi Lifecycle (`L -> M -> O -> P`):** (1) Hapus `high_conf_count` & `active_months_count` (`r=0.974`) dari fitur input → bebas *leakage*; (2) Ablation 4-fitur vs 8-fitur (`Sil=0.5442` vs `0.2335`) → pertahankan 4-fitur baseline sebagai skema utama; (3) Regularisasi $\gamma_{recon}=0.1$ pada DEC menjaga rekonstruksi AE tetap stabil (`MSE=0.0195`). Detail lengkap di [`reports/clustering/error_analysis_report.md`](reports/clustering/error_analysis_report.md).
+- **Iterasi Lifecycle (`L -> M -> O -> P`):** (1) Hapus `high_conf_count` & `active_months_count` (`r=0.974`) dari fitur input → bebas *leakage*; (2) Ablation 4-fitur vs 11-fitur (`v2.1.0-extended`: K-Means `Sil=0.5442` vs `0.2219`, `DBI=0.7144` vs `1.4428`; HDBSCAN `Sil=0.6433` vs `0.4184`, noise `22.39%` → `75.15%`) → pertahankan 4-fitur baseline sebagai skema utama; (3) Regularisasi $\gamma_{recon}=0.1$ pada DEC menjaga rekonstruksi AE tetap stabil (`MSE=0.0195`). Detail lengkap di [`reports/clustering/error_analysis_report.md`](reports/clustering/error_analysis_report.md).
 
 ---
 
@@ -152,7 +152,7 @@ FIREGUARD-ID/
 │   ├── processed/   # Baseline grid (853x36) & Extended grid (853x125)
 │   └── split/       # 4 fold spasial Leave-One-Quadrant-Out (NE, NW, SE, SW)
 ├── docs/            # COLAB_SETUP, V2_ARCHITECTURE, DASHBOARD_USER_GUIDE, DATA_ACQUISITION_GUIDE, METHODOLOGY
-├── notebooks/       # 00_colab_quickstart.ipynb + notebook tereksekusi 01–07
+├── notebooks/       # 00_colab_quickstart.ipynb + 10 notebook tereksekusi (01–07)
 ├── outputs/         # Model (.joblib/.pt), hasil optimasi, 8 peta Leaflet, run manifest
 ├── reports/         # data_acquisition, data_quality, eda, clustering, vulnerability, prioritization, optimization, academic
 ├── src/
@@ -162,7 +162,7 @@ FIREGUARD-ID/
 │   ├── features/    # Rekayasa fitur & leakage guard
 │   ├── models/      # kmeans_model.py, hdbscan_model.py, dec_model.py
 │   ├── evaluation/  # metrics.py, compare_models.py, validation_v2.py
-│   └── ...          # vulnerability/, prioritization/, optimization/, visualization/
+│   └── ...          # vulnerability/, prioritization/, optimization/, visualization/ (7 skrip v1 di root src/ dipertahankan sebagai arsip superseded)
 └── tests/           # Suite pytest otomatis (74 kasus uji lulus)
 ```
 

@@ -1,7 +1,7 @@
 # VIIRS NOAA-20 (JPSS-1) & Riau Boundary Data Quality Report
 
 ## 1. Provenance & Scope
-- **Source ID:** `SRC-01` (NASA FIRMS)
+- **Source ID:** `SRC-01` (NASA FIRMS / LANCE)
 - **Satellite / Instrument:** `N20` / `VIIRS` (NOT S-NPP 2012–2025)
 - **Boundary:** `SRC-02` GADM 4.1 `IDN.24_1` (`Riau`), CRS `EPSG:4326`
 - **Boundary Geometry:** 73 MultiPolygon parts, 1 interior hole(s), bounds `[100.0249, -1.1223, 103.8146, 2.9191]`, WGS84 geodesic area **89,874.50 km²**

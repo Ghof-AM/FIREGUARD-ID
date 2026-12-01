@@ -69,7 +69,8 @@ def render() -> None:
     col_a, col_b = st.columns(2)
     with col_a:
         if manifest:
-            st.success(f"Last full pipeline run: `{manifest.get('executed_at_utc', 'unknown')}`")
+            exec_mode = manifest.get("execution_mode", "cached")
+            st.success(f"Last full pipeline run: `{manifest.get('executed_at_utc', 'unknown')}` | Mode: `{exec_mode}`")
             timings = manifest.get("timings_seconds", {})
             if timings:
                 st.dataframe(
@@ -94,11 +95,25 @@ def render() -> None:
     st.subheader("Project Information, Repository & Presentation Video")
     st.info(
         "**Repository (Branch `prototype-v2`):** https://github.com/Ghof-AM/FIREGUARD-ID/tree/prototype-v2  \n"
-        "**Video Pembahasan (YouTube/Drive):** `[Insert Video URL before final submission]`  \n"
+        "**Video Pembahasan (YouTube/Drive):** `[Insert Video URL before final submission]` *(pending user input)*  \n"
         "**Final Academic Report (L-M-O-P):** `reports/academic/FINAL_REPORT_LMOP.md`"
     )
+
+    if src_res.available and src_res.data is not None:
+        df_s = src_res.data
+        status_parts = []
+        for status_val in ("AVAILABLE", "PARTIAL", "SYNTHETIC", "UNAVAILABLE"):
+            ids = df_s.loc[df_s["status"].astype(str).str.upper() == status_val, "source_id"].astype(str).tolist()
+            if ids:
+                status_parts.append(f"{'/'.join(ids)} `{status_val}`")
+        src_summary = ", ".join(status_parts) if status_parts else "No sources recorded"
+    else:
+        src_summary = "Source registry not yet generated (`python -m src.data.acquisition`)"
+
     st.markdown(
-        "**Key Data Limitations:** (1) VIIRS N20 (`2021–2025`) captures thermal anomalies only, not unique fire perimeters; "
-        "(2) MODIS NDVI/land cover, CHIRPS, peatland vectors, S-NPP (`2012–2025`), and OSM fire stations are marked `UNAVAILABLE` where "
-        "auth/TLS/network limits apply; (3) Phase 8 optimization uses explicitly flagged synthetic scenarios (`is_synthetic_scenario=True`)."
+        f"**Key Data Limitations:** (1) VIIRS N20 (`2021–2025`) captures thermal anomalies only, not unique fire perimeters; "
+        f"(2) Verified external source coverage ({src_summary}) carries documented scope caveats: "
+        f"`SRC-03` S-NPP (`2021–2025` overlap kept separate from NOAA-20), `SRC-06` MODIS (`MOD13Q1` 6 water-sliver NaNs), "
+        f"`SRC-08` BIG Peatland (`2024-08-08` omits northern/central KHGs), and `SRC-09` OSM (rural under-mapping); "
+        f"(3) Phase 8 optimization uses explicitly flagged synthetic scenarios (`is_synthetic_scenario=True`)."
     )

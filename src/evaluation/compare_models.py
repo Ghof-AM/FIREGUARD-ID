@@ -329,12 +329,12 @@ def run_phase5_comparison(repo_root: Path | None = None) -> dict[str, Any]:
             "secondary_diagnostic_density_model": "HDBSCAN (min_cluster_size=15, min_samples=10, eom)",
             "deep_embedding_model": "DEC (k=3, latent_dim=4, gamma_recon=0.1)",
             "rationale": (
-                "K-Means (k=3) provides full 100% spatial coverage (0% unassigned noise), lowest Davies-Bouldin Index (0.7144), "
-                "highest Calinski-Harabasz (1261.7), perfect multi-seed reproducibility (ARI=1.000), and strongest spatial-block "
-                "transfer stability (ARI=0.9725). HDBSCAN reveals finer-grained density regimes (8 clusters) and flags 191 boundary/transitional "
-                "cells (22.4%) as density noise, making it valuable as a secondary diagnostic rather than a stand-alone full-province partition. "
-                "DEC achieves crisp latent separation (latent Silhouette=0.8777) and aligns well with K-Means/spatial blocks (spatial ARI=0.8807) "
-                "but exhibits lower seed stability (ARI=0.6877) and higher feature-space DBI (0.8478)."
+                f"K-Means (k=3) provides full 100% spatial coverage (0% unassigned noise), lowest Davies-Bouldin Index ({km_sel['internal_metrics']['davies_bouldin_index']:.4f}), "
+                f"highest Calinski-Harabasz ({km_sel['internal_metrics']['calinski_harabasz_index']:.1f}), perfect multi-seed reproducibility (ARI={km_sel['multi_seed_stability']['mean_ari']:.3f}), and strongest spatial-block "
+                f"transfer stability (ARI={km_sel['spatial_generalization']['mean_transfer_ari']:.4f}). HDBSCAN reveals finer-grained density regimes ({hdb_sel['metrics']['n_clusters']} clusters) and flags {hdb_sel['metrics']['n_noise']} boundary/transitional "
+                f"cells ({hdb_sel['metrics']['noise_ratio'] * 100.0:.1f}%) as density noise, making it valuable as a secondary diagnostic rather than a stand-alone full-province partition. "
+                f"DEC achieves crisp latent separation (latent Silhouette={dec_sel['metrics_latent_space']['silhouette_score']:.4f}) and aligns well with K-Means/spatial blocks (spatial ARI={dec_exp['spatial_block_generalization']['summary']['mean_test_ari_vs_full']:.4f}) "
+                f"but exhibits lower seed stability (ARI={dec_sel['multi_seed_stability']['mean_ari']:.4f}) and higher feature-space DBI ({dec_sel['metrics_feature_space']['davies_bouldin_index']:.4f})."
             ),
         },
     }

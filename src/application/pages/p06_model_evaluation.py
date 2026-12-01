@@ -64,7 +64,13 @@ def render() -> None:
         v2 = v2_json_res.data
         ext = v2.get("extended_feature_experiment", {})
         if ext.get("available"):
-            st.subheader("Baseline (4-Feature) vs. Extended Environmental (8-Feature) Experiment")
+            n_base_feat = len(ext.get("baseline_features", [])) or 4
+            n_ext_feat = len(ext.get("extended_features", []))
+            ext_ver = str(ext.get("extended_schema_version", "2.1.0-extended"))
+            ver_label = ext_ver if ext_ver.startswith("v") else f"v{ext_ver}"
+            st.subheader(
+                f"Baseline ({n_base_feat}-Feature) vs. Extended Environmental ({n_ext_feat}-Feature, `{ver_label}`) Experiment"
+            )
             st.info(ext.get("schema_decision", ""))
             st.json(ext.get("models", {}))
 

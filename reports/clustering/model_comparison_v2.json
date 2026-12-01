@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-27T03:36:03.988253+00:00",
+  "generated_at_utc": "2026-12-01T02:10:17.214787+00:00",
   "hardware": {
     "python_version": "3.10.11",
     "os_platform": "Windows-10-10.0.26300-SP0",
@@ -42,9 +42,9 @@
         "max_iter": 500
       },
       "evaluation_scope": "Full 853 grid cells (0% noise)",
-      "training_time_seconds": 0.3147,
-      "inference_time_seconds": 0.00254,
-      "runtime_seconds": 0.31724,
+      "training_time_seconds": 0.2929,
+      "inference_time_seconds": 0.003883,
+      "runtime_seconds": 0.296783,
       "hardware": "Windows-10-10.0.26300-SP0 | CPU cores=16",
       "metrics": {
         "n_total": 853,
@@ -69,7 +69,7 @@
         "coherence_lift": 1.288
       },
       "checkpoint_location": "outputs/models/kmeans/kmeans_model.joblib",
-      "timestamp_utc": "2026-11-26T17:46:01Z",
+      "timestamp_utc": "2026-12-01T02:01:21Z",
       "execution_status": "EXECUTED"
     },
     {
@@ -86,9 +86,9 @@
         "metric": "euclidean"
       },
       "evaluation_scope": "Non-noise core points (662/853; 191 noise=-1 excluded from internal metrics)",
-      "training_time_seconds": 0.0121,
-      "inference_time_seconds": 0.00102,
-      "runtime_seconds": 0.01312,
+      "training_time_seconds": 0.015,
+      "inference_time_seconds": 0.001233,
+      "runtime_seconds": 0.016233,
       "hardware": "Windows-10-10.0.26300-SP0 | CPU cores=16",
       "metrics": {
         "n_total": 853,
@@ -118,7 +118,7 @@
         "coherence_lift": 1.4778
       },
       "checkpoint_location": "outputs/models/hdbscan/hdbscan_model.joblib",
-      "timestamp_utc": "2026-11-27T03:36:03.988253+00:00",
+      "timestamp_utc": "2026-12-01T02:10:17.214787+00:00",
       "execution_status": "EXECUTED"
     },
     {
@@ -149,9 +149,9 @@
         "gamma_recon": 0.1
       },
       "evaluation_scope": "Full 853 grid cells (feature-space vs latent-space explicitly separated)",
-      "training_time_seconds": 11.0475,
-      "inference_time_seconds": 0.004217,
-      "runtime_seconds": 11.0475,
+      "training_time_seconds": 25.8602,
+      "inference_time_seconds": 0.001566,
+      "runtime_seconds": 25.8602,
       "hardware": "CUDA (NVIDIA GeForce RTX 4050 Laptop GPU)",
       "metrics": {
         "n_total": 853,
@@ -173,7 +173,7 @@
         "max_cluster_share": 0.520516,
         "latent_silhouette_score": 0.877686,
         "latent_davies_bouldin_index": 0.206765,
-        "multi_seed_mean_ari": 0.685752,
+        "multi_seed_mean_ari": 0.687657,
         "spatial_fold_mean_ari": 0.880687,
         "coherence_lift": 1.3212,
         "finetune_epochs_run": 200,
@@ -181,7 +181,7 @@
         "final_recon_mse": 0.019528
       },
       "checkpoint_location": "outputs/models/dec/dec_model.pt",
-      "timestamp_utc": "2026-11-26T17:51:05.784624+00:00",
+      "timestamp_utc": "2026-12-01T02:08:24.944795+00:00",
       "execution_status": "EXECUTED"
     }
   ],
@@ -199,6 +199,10 @@
   },
   "extended_feature_experiment": {
     "available": true,
+    "baseline_schema_version": "2.0.0-baseline",
+    "extended_schema_version": "2.1.0-extended",
+    "baseline_tag": "baseline_4feat",
+    "extended_tag": "extended_11feat",
     "baseline_features": [
       "hotspot_density_km2",
       "fire_days",
@@ -210,10 +214,13 @@
       "fire_days",
       "active_years_count",
       "frp_total_density_mw_km2",
-      "elevation_m",
+      "dem_glo90_mean_m",
+      "dem_glo90_std_m",
       "era5_dry_t2m_mean_c",
       "era5_dry_soil_moisture_mean",
-      "era5_annual_precip_mm"
+      "era5_annual_precip_mm",
+      "mcd12q1_forest_share",
+      "mcd12q1_shrub_savanna_share"
     ],
     "models": {
       "baseline_4feat": {
@@ -242,7 +249,7 @@
             "coherence_lift": 1.288,
             "neighbor_pairs": 6388
           },
-          "runtime_seconds": 0.3827
+          "runtime_seconds": 0.5799
         },
         "hdbscan_15_10_eom": {
           "n_total": 853,
@@ -273,10 +280,10 @@
             "coherence_lift": 1.4778,
             "neighbor_pairs": 4030
           },
-          "runtime_seconds": 0.0136
+          "runtime_seconds": 0.0124
         }
       },
-      "extended_8feat": {
+      "extended_11feat": {
         "kmeans_k3": {
           "n_total": 853,
           "n_valid_clustered": 853,
@@ -285,54 +292,53 @@
           "noise_ratio": 0.0,
           "valid_for_internal_metrics": true,
           "reason": "ok",
-          "silhouette_score": 0.23353,
-          "davies_bouldin_index": 1.351703,
-          "calinski_harabasz_index": 298.0853,
+          "silhouette_score": 0.221947,
+          "davies_bouldin_index": 1.442759,
+          "calinski_harabasz_index": 242.7836,
           "cluster_sizes": {
-            "0": 401,
-            "1": 153,
-            "2": 299
+            "0": 225,
+            "1": 388,
+            "2": 240
           },
-          "min_cluster_share": 0.179367,
-          "max_cluster_share": 0.470106,
-          "multi_seed_mean_ari": 0.968387,
+          "min_cluster_share": 0.263775,
+          "max_cluster_share": 0.454865,
+          "multi_seed_mean_ari": 0.981763,
           "spatial_coherence": {
-            "neighbor_concordance": 0.705072,
-            "random_baseline": 0.376041,
-            "coherence_lift": 1.875,
+            "neighbor_concordance": 0.697245,
+            "random_baseline": 0.355643,
+            "coherence_lift": 1.9605,
             "neighbor_pairs": 6388
           },
-          "runtime_seconds": 0.3291
+          "runtime_seconds": 0.406
         },
         "hdbscan_15_10_eom": {
           "n_total": 853,
-          "n_valid_clustered": 274,
-          "n_clusters": 3,
-          "n_noise": 579,
-          "noise_ratio": 0.678781,
+          "n_valid_clustered": 212,
+          "n_clusters": 2,
+          "n_noise": 641,
+          "noise_ratio": 0.751465,
           "valid_for_internal_metrics": true,
           "reason": "ok",
-          "silhouette_score": 0.253323,
-          "davies_bouldin_index": 1.294812,
-          "calinski_harabasz_index": 80.261,
+          "silhouette_score": 0.418439,
+          "davies_bouldin_index": 0.996288,
+          "calinski_harabasz_index": 181.8177,
           "cluster_sizes": {
-            "0": 157,
-            "1": 101,
-            "2": 16
+            "0": 105,
+            "1": 107
           },
-          "min_cluster_share": 0.058394,
-          "max_cluster_share": 0.572993,
+          "min_cluster_share": 0.495283,
+          "max_cluster_share": 0.504717,
           "spatial_coherence": {
-            "neighbor_concordance": 0.660194,
-            "random_baseline": 0.467606,
-            "coherence_lift": 1.4119,
-            "neighbor_pairs": 1236
+            "neighbor_concordance": 0.97619,
+            "random_baseline": 0.500044,
+            "coherence_lift": 1.9522,
+            "neighbor_pairs": 924
           },
-          "runtime_seconds": 0.0158
+          "runtime_seconds": 0.0182
         }
       }
     },
-    "schema_decision": "Retain 4-feature baseline (Silhouette=0.544178, DBI=0.714354) as primary fire-activity clustering schema; 8-feature extended schema (Silhouette=0.23353, DBI=1.351703) dilutes thermal fire separation with smooth 0.75-deg climate gradients and is preserved as a secondary environmental-context experiment."
+    "schema_decision": "Retain 4-feature baseline (Silhouette=0.544178, DBI=0.714354) as primary fire-activity clustering schema; 11-feature extended schema (v2.1.0-extended, Silhouette=0.221947, DBI=1.442759, HDBSCAN noise=75.15%) dilutes thermal fire separation across heterogeneous environmental gradients and is preserved as a secondary environmental-context experiment."
   },
   "error_analysis_summary": {
     "available": true,
@@ -342,6 +348,6 @@
     "noise_hotspots_pct": 79.06,
     "mean_kmeans_gap": -0.0062,
     "mean_dec_gap": -0.0135,
-    "extended_note": "Retain 4-feature baseline (Silhouette=0.544178, DBI=0.714354) as primary fire-activity clustering schema; 8-feature extended schema (Silhouette=0.23353, DBI=1.351703) dilutes thermal fire separation with smooth 0.75-deg climate gradients and is preserved as a secondary environmental-context experiment."
+    "extended_note": "Retain 4-feature baseline (Silhouette=0.544178, DBI=0.714354) as primary fire-activity clustering schema; 11-feature extended schema (v2.1.0-extended, Silhouette=0.221947, DBI=1.442759, HDBSCAN noise=75.15%) dilutes thermal fire separation across heterogeneous environmental gradients and is preserved as a secondary environmental-context experiment."
   }
 }
