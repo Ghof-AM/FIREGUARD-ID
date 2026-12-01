@@ -30,5 +30,7 @@ config/ (project, data_sources, features_baseline, features_extended, models, op
         └── state/             # Streamlit session state defaults
 ```
 
-## 2. Historical v1 Modules (Preserved as Superseded)
-Seven unimported v1 scripts remain in root `src/` strictly for historical commit traceability (`src/data_loader.py`, `src/data_preparation_pipeline.py`, `src/generate_map.py`, `src/modeling.py`, `src/preprocessing.py`, `src/process_riau_hotspots.py`, and `src/spatial_grid_clustering.py`). They have zero callers in the v2 pipeline or test suite and are **superseded** by the modular `src/data/`, `src/features/`, `src/models/`, and `src/application/` packages above.
+## 2. Top-Level Compatibility Facades
+- `src/eda_pipeline.py`: Generates the 5 standardized EDA figures (`reports/eda/`) and summary statistics invoked by `src/application/pipeline.py`.
+- `src/modeling.py` and `src/evaluation.py`: Lightweight facade modules re-exporting the approved K-Means, HDBSCAN, PyTorch DEC, and guarded evaluation APIs.
+- `src/utils.py`: Shared configuration, logging, path resolution (`FIREGUARD_*_DIR`), and hardware diagnostics (`get_hardware_diagnostics()`).

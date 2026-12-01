@@ -3,7 +3,7 @@
 ## 1. Methodological Paradigm
 FIREGUARD ID uses **unsupervised spatial clustering** over historical satellite fire observations and available spatial-environmental context aggregated to a consistent 0.1° geographic grid (~11.1 km × 11.1 km near the equator).
 
-The earlier 1–3 day binary classification formulation (Logistic Regression, XGBoost, LSTM evaluated by PR-AUC/Recall/F1) documented in historical drafts (`FORMULIR PENGAJUAN IDE`, `EAS_Laporan_Proyek_ML_LMOP.md`) is **superseded and inactive**.
+An earlier exploratory proposal considering 1–3 day binary classification (Logistic Regression, XGBoost, LSTM evaluated by PR-AUC/Recall/F1) was **superseded** prior to v2 implementation in favor of long-term spatial clustering (`K-Means`, `HDBSCAN`, `DEC`) coupled with separated operational resource optimization.
 
 ## 2. Analytical Pipeline Stages
 1. **Data Quality & Geometry-Aware Clipping:** Clip raw VIIRS records using exact Shapely MultiPolygon containment (`covers`) respecting interior holes and full province bounds (`100.0249°–103.8146°E`, `-1.1223°–2.9191°N`).
