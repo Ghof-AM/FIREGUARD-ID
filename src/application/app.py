@@ -120,7 +120,7 @@ app = create_api()
 
 
 def run_streamlit_dashboard() -> None:
-    """Renders the unified 11-page FIREGUARD ID v2 Streamlit application."""
+    """Renders the unified 12-page FIREGUARD ID v3 Streamlit application."""
     import streamlit as st
 
     from src.application.pages import (
@@ -135,18 +135,19 @@ def run_streamlit_dashboard() -> None:
         p09_map_explorer,
         p10_reproducibility,
         p11_report_evidence,
+        p12_3d_deployment_simulator,
     )
     from src.application.state.session_state import PAGE_NAMES, init_session_state
 
     st.set_page_config(
-        page_title="FIREGUARD ID v2 — Riau Decision Support & L-M-O-P Hub",
+        page_title="FIREGUARD ID v3 — Riau Decision Support & 3D Deployment Simulator",
         layout="wide",
         initial_sidebar_state="expanded",
     )
     init_session_state()
 
-    st.sidebar.title("FIREGUARD ID v2")
-    st.sidebar.caption("Riau Province | Unsupervised Clustering & MILP DSS")
+    st.sidebar.title("FIREGUARD ID v3")
+    st.sidebar.caption("Riau Province | Unsupervised Clustering, MILP & 3D Simulator")
     selected_page = st.sidebar.radio("Navigation", PAGE_NAMES, key="active_page")
 
     dispatch = {
@@ -161,6 +162,7 @@ def run_streamlit_dashboard() -> None:
         PAGE_NAMES[8]: p09_map_explorer.render,
         PAGE_NAMES[9]: p10_reproducibility.render,
         PAGE_NAMES[10]: p11_report_evidence.render,
+        PAGE_NAMES[11]: p12_3d_deployment_simulator.render,
     }
     dispatch[selected_page]()
 
