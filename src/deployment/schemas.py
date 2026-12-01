@@ -143,13 +143,15 @@ def build_default_parameters(opt_cfg: dict[str, Any], scenario_name: str = "Scen
     m3_cfg = opt_cfg["module3_fleet"]
     m4_cfg = opt_cfg["module4_personnel"]
     m5_cfg = opt_cfg["module5_comms"]
+    m6_cfg = opt_cfg["module6_budget"]
+    default_budget = float(max(m6_cfg.get("budget_scenarios_million_idr", [m2_cfg["total_capex_limit_million_idr"]])))
     return DeploymentParameters(
         n_bases=int(m1_cfg["default_p_bases"]),
         coverage_radius_km=float(dist_cfg["coverage_radius_km"]),
         response_time_threshold_min=float(dist_cfg["max_response_time_min"]),
         detour_factor=float(dist_cfg["road_detour_factor"]),
         avg_response_speed_kmh=float(dist_cfg["avg_response_speed_kmh"]),
-        budget_limit_million_idr=float(m2_cfg["total_capex_limit_million_idr"]),
+        budget_limit_million_idr=default_budget,
         available_fire_trucks=int(m3_cfg["available_fire_trucks"]),
         available_water_tankers=int(m3_cfg["available_water_tankers"]),
         available_portable_pumps=int(m3_cfg["available_portable_pumps"]),

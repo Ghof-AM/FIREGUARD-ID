@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIREGUARD ID — 3D Tactical Command Map</title>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/deck.gl@8.9.35/dist.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; background: #070b12; color: #e2e8f0; font-family: 'Segoe UI', 'Inter', monospace; overflow: hidden; }
+    #map-container { position: relative; width: 100%; height: 100%; background: radial-gradient(circle at 50% 45%, #111c2d 0%, #070b12 85%); }
+    #map { position: absolute; inset: 0; }
+    .hud-top-left {
+      position: absolute; top: 10px; left: 10px; z-index: 20;
+      background: rgba(9, 14, 23, 0.86); border: 1px solid rgba(34, 211, 238, 0.35);
+      backdrop-filter: blur(8px); padding: 8px 11px; border-radius: 4px; max-width: 410px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55); pointer-events: auto;
+    }
+    .hud-title { font-size: 11px; letter-spacing: 0.12em; color: #22d3ee; font-weight: 700; text-transform: uppercase; }
+    .hud-sub { font-size: 10px; color: #94a3b8; margin-top: 3px; line-height: 1.35; }
+    .hud-badge {
+      display: inline-block; margin-top: 5px; padding: 2px 6px; font-size: 9px; font-weight: 700;
+      border-radius: 2px; border: 1px solid rgba(245, 158, 11, 0.55); color: #fbbf24; background: rgba(245, 158, 11, 0.12);
+    }
+    .hud-controls {
+      position: absolute; top: 10px; right: 10px; z-index: 20;
+      display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; max-width: 390px;
+    }
+    .tac-btn {
+      background: rgba(9, 14, 23, 0.88); color: #cbd5e1; border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 9px; font-size: 10px; font-weight: 600; letter-spacing: 0.04em;
+      cursor: pointer; border-radius: 3px; text-transform: uppercase; transition: all 0.15s ease;
+    }
+    .tac-btn:hover { background: rgba(34, 211, 238, 0.2); border-color: #22d3ee; color: #ffffff; }
+    .tac-btn.active { background: rgba(34, 211, 238, 0.28); border-color: #22d3ee; color: #22d3ee; }
+    .hud-bottom-left {
+      position: absolute; bottom: 10px; left: 10px; z-index: 20;
+      background: rgba(9, 14, 23, 0.85); border: 1px solid rgba(148, 163, 184, 0.28);
+      padding: 6px 10px; border-radius: 4px; font-size: 10px; color: #94a3b8; pointer-events: none;
+    }
+    .base-marker {
+      display: flex; flex-direction: column; align-items: center; cursor: grab; user-select: none;
+    }
+    .base-marker:active { cursor: grabbing; }
+    .base-pin {
+      width: 22px; height: 22px; border-radius: 50%; border: 2px solid #22d3ee;
+      background: rgba(9, 14, 23, 0.92); color: #22d3ee; font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+    }
+    .base-pin.selected { border-color: #fbbf24; color: #fbbf24; box-shadow: 0 0 16px rgba(251, 191, 36, 0.95); transform: scale(1.18); }
+    .base-pin.invalid { border-color: #ef4444; color: #ef4444; box-shadow: 0 0 12px rgba(239, 68, 68, 0.8); }
+    .base-label {
+      margin-top: 2px; padding: 1px 4px; font-size: 9px; font-weight: 700;
+      background: rgba(9, 14, 23, 0.88); border: 1px solid rgba(34, 211, 238, 0.45);
+      color: #e2e8f0; border-radius: 2px; white-space: nowrap;
+    }
+    .popup-dark .maplibregl-popup-content {
+      background: rgba(9, 14, 23, 0.95); color: #e2e8f0; border: 1px solid rgba(34, 211, 238, 0.5);
+      font-size: 11px; padding: 8px 10px; border-radius: 4px;
+    }
+    .popup-dark .maplibregl-popup-tip { border-top-color: rgba(9, 14, 23, 0.95); }
+    .pop-actions { display: flex; gap: 6px; margin-top: 6px; }
+    .pop-btn {
+      border: 1px solid #38bdf8; background: rgba(56, 189, 248, 0.16); color: #e0f2fe;
+      padding: 3px 7px; font-size: 10px; border-radius: 3px; cursor: pointer;
+    }
+    .pop-btn.del { border-color: #ef4444; background: rgba(239, 68, 68, 0.18); color: #fecaca; }
+    #tooltip {
+      position: absolute; z-index: 30; pointer-events: none; display: none;
+      background: rgba(9, 14, 23, 0.94); border: 1px solid rgba(34, 211, 238, 0.55);
+      color: #e2e8f0; padding: 7px 9px; border-radius: 4px; font-size: 10px; max-width: 270px;
+      line-height: 1.4; box-shadow: 0 4px 16px rgba(0,0,0,0.65);
+    }
+    #fallback-banner {
+      display: none; position: absolute; inset: 16px; z-index: 40;
+      background: rgba(9, 14, 23, 0.95); border: 1px solid #ef4444; padding: 20px; border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div id="map-container">
+    <div id="map"></div>
+    <div id="hud-info" class="hud-top-left">
+      <div class="hud-title">FIREGUARD ID // 3D TACTICAL COMMAND</div>
+      <div id="hud-meta" class="hud-sub">Initializing 853 Riau Grid Cells...</div>
+      <div id="hud-badge" class="hud-badge">TERRAIN_ELEVATION_UNAVAILABLE | ANALYTICAL EXTRUSION</div>
+    </div>
+    <div class="hud-controls">
+      <button class="tac-btn" id="btn-2d">Top 2D</button>
+      <button class="tac-btn active" id="btn-3d">Tilt 48°</button>
+      <button class="tac-btn" id="btn-steep">Steep 62°</button>
+      <button class="tac-btn" id="btn-rot-l">Yaw -25°</button>
+      <button class="tac-btn" id="btn-rot-r">Yaw +25°</button>
+      <button class="tac-btn" id="btn-reset">Reset Riau</button>
+    </div>
+    <div id="hud-status" class="hud-bottom-left">
+      Mode: <strong id="mode-label">Inspect Grid / Base</strong> | Drag any base marker to reposition. Click map in Place mode to deploy base.
+    </div>
+    <div id="tooltip"></div>
+    <div id="fallback-banner">
+      <h3 style="color:#f87171;margin-bottom:8px;">WebGL / CDN Map Runtime Unavailable</h3>
+      <p id="fallback-reason" style="font-size:12px;color:#cbd5e1;line-height:1.5;"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const RIAU_CENTER = [101.68, 0.65];
+      const RIAU_ZOOM = 6.95;
+
+      let map = null;
+      let deckOverlay = null;
+      let markersById = {};
+      let currentPayload = null;
+      let mapInitialized = false;
+      let latestEmitTime = 0;
+
+      function sendToStreamlit(type, data) {
+        window.parent.postMessage({ isStreamlitMessage: true, type: type, ...data }, "*");
+      }
+
+      function emitEvent(ev) {
+        const now = Date.now();
+        latestEmitTime = now;
+        sendToStreamlit("streamlit:setComponentValue", {
+          value: {
+            event_id: now + "-" + Math.random().toString(36).slice(2, 8),
+            timestamp_ms: now,
+            ...ev
+          },
+          dataType: "json"
+        });
+      }
+
+      function showFallback(reason) {
+        const el = document.getElementById("fallback-banner");
+        document.getElementById("fallback-reason").textContent = reason;
+        el.style.display = "block";
+      }
+
+      function setCamera(opts) {
+        if (!map) return;
+        map.easeTo({ duration: 450, ...opts });
+      }
+
+      document.getElementById("btn-2d").onclick = () => setCamera({ pitch: 0, bearing: 0 });
+      document.getElementById("btn-3d").onclick = () => setCamera({ pitch: 48 });
+      document.getElementById("btn-steep").onclick = () => setCamera({ pitch: 62 });
+      document.getElementById("btn-rot-l").onclick = () => map && setCamera({ bearing: map.getBearing() - 25 });
+      document.getElementById("btn-rot-r").onclick = () => map && setCamera({ bearing: map.getBearing() + 25 });
+      document.getElementById("btn-reset").onclick = () => setCamera({ center: RIAU_CENTER, zoom: RIAU_ZOOM, pitch: 48, bearing: -14 });
+
+      function ensureMap() {
+        if (mapInitialized) return true;
+        if (typeof maplibregl === "undefined" || typeof deck === "undefined") {
+          showFallback("MapLibre GL JS or deck.gl UMD scripts could not be loaded (check browser internet/CDN access). Analytical tables & MILP backend remain active.");
+          return false;
+        }
+        try {
+          map = new maplibregl.Map({
+            container: "map",
+            style: {
+              version: 8,
+              sources: {
+                "carto-dark": {
+                  type: "raster",
+                  tiles: ["https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png"],
+                  tileSize: 256,
+                  attribution: "CARTO Dark | NASA FIRMS VIIRS | GADM 4.1"
+                }
+              },
+              layers: [
+                { id: "carto-dark-layer", type: "raster", source: "carto-dark", minzoom: 0, maxzoom: 19 }
+              ]
+            },
+            center: RIAU_CENTER,
+            zoom: RIAU_ZOOM,
+            pitch: 48,
+            bearing: -14,
+            maxPitch: 75,
+            antialias: true
+          });
+
+          deckOverlay = new deck.MapboxOverlay({ interleaved: false, layers: [] });
+          map.addControl(deckOverlay);
+          map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
+
+          map.on("click", (e) => {
+            if (!currentPayload) return;
+            if (currentPayload.interaction_mode === "Click-to-Place Base") {
+              emitEvent({
+                event_type: "add_base",
+                lat: Number(e.lngLat.lat.toFixed(6)),
+                lon: Number(e.lngLat.lng.toFixed(6))
+              });
+            }
+          });
+
+          mapInitialized = true;
+          return true;
+        } catch (err) {
+          showFallback("WebGL / MapLibre initialization error: " + String(err));
+          return false;
+        }
+      }
+
+      function updateTooltip(info) {
+        const tip = document.getElementById("tooltip");
+        if (!info || !info.object) {
+          tip.style.display = "none";
+          return;
+        }
+        const o = info.object;
+        let html = "";
+        if (o.grid_id && o.priority_class !== undefined) {
+          const tStr = o.estimated_response_time_min !== null && o.estimated_response_time_min !== undefined
+            ? o.estimated_response_time_min + " min (Proxy)"
+            : "Uncovered";
+          const demStr = o.dem_glo90_mean_m !== null && o.dem_glo90_mean_m !== undefined
+            ? o.dem_glo90_mean_m + " m (Zonal Mean)"
+            : "N/A";
+          html =
+            `<strong style="color:#22d3ee;">${o.grid_id}</strong> (${o.is_covered ? "<span style='color:#4ade80'>COVERED</span>" : "<span style='color:#f87171'>UNCOVERED</span>"})<br/>` +
+            `Cluster: ${o.cluster_label}<br/>` +
+            `Priority: ${o.priority_class} (Score ${o.priority_score})<br/>` +
+            `Demand Weight: ${o.demand_weight}<br/>` +
+            `Hotspots: ${o.hotspot_count} | Fire Days: ${o.fire_days}<br/>` +
+            `Nearest Base: ${o.assigned_base_id || "None"} | Est. Time: ${tStr}<br/>` +
+            `Zonal DEM: ${demStr}`;
+        } else if (o.frp !== undefined) {
+          html = `<strong style="color:#fb923c;">${o.id}</strong><br/>Date: ${o.date} | FRP: ${o.frp} MW<br/>(VIIRS Observed Anomaly)`;
+        } else if (o.osm_id !== undefined) {
+          html = `<strong style="color:#34d399;">${o.name}</strong><br/>Category: EXISTING_FACILITY (OSM Partial)<br/>Grid: ${o.grid_id || "N/A"}`;
+        } else if (o.candidate_id !== undefined) {
+          html = `<strong style="color:#38bdf8;">${o.candidate_id}</strong><br/>Verified Grid Candidate (${o.grid_id})<br/>Priority Rank #${o.priority_rank}`;
+        }
+        if (!html) {
+          tip.style.display = "none";
+          return;
+        }
+        tip.innerHTML = html;
+        tip.style.left = Math.min(info.x + 12, window.innerWidth - 280) + "px";
+        tip.style.top = Math.min(info.y + 12, window.innerHeight - 160) + "px";
+        tip.style.display = "block";
+      }
+
+      function syncDeckLayers(payload) {
+        const layers = [];
+        const vis = payload.visible_layers || {};
+
+        if (vis.boundary && payload.boundary_geojson) {
+          layers.push(new deck.GeoJsonLayer({
+            id: "riau-boundary",
+            data: payload.boundary_geojson,
+            stroked: true,
+            filled: false,
+            lineWidthMinPixels: 2,
+            getLineColor: [56, 189, 248, 220],
+            pickable: false
+          }));
+        }
+
+        if ((vis.grid || vis.active_clusters || vis.vulnerability || vis.priority_tiers || vis.elevation_zonal) && payload.grid_cells) {
+          layers.push(new deck.PolygonLayer({
+            id: "grid-extruded",
+            data: payload.grid_cells,
+            pickable: true,
+            stroked: true,
+            filled: true,
+            extruded: true,
+            wireframe: true,
+            getPolygon: d => d.polygon,
+            getElevation: d => d.elevation_m,
+            getFillColor: d => d.fill_color,
+            getLineColor: [148, 163, 184, 70],
+            lineWidthMinPixels: 1,
+            onHover: updateTooltip,
+            onClick: (info) => {
+              if (!info || !info.object) return;
+              if (payload.interaction_mode === "Click-to-Place Base") {
+                const lngLat = info.coordinate;
+                if (lngLat && lngLat.length >= 2) {
+                  emitEvent({ event_type: "add_base", lat: Number(lngLat[1].toFixed(6)), lon: Number(lngLat[0].toFixed(6)) });
+                }
+              } else {
+                emitEvent({ event_type: "select_grid", grid_id: info.object.grid_id });
+              }
+            }
+          }));
+        }
+
+        if (vis.roads && payload.roads_cells && payload.roads_cells.length > 0) {
+          layers.push(new deck.PolygonLayer({
+            id: "osm-roads-proxy",
+            data: payload.roads_cells,
+            pickable: false,
+            stroked: false,
+            filled: true,
+            extruded: false,
+            getPolygon: d => d.polygon,
+            getFillColor: d => d.fill_color
+          }));
+        }
+
+        if (vis.unserved_demand && payload.unserved_cells && payload.unserved_cells.length > 0) {
+          layers.push(new deck.PolygonLayer({
+            id: "unserved-demand",
+            data: payload.unserved_cells,
+            pickable: false,
+            stroked: true,
+            filled: false,
+            lineWidthMinPixels: 1.5,
+            getPolygon: d => d.polygon,
+            getLineColor: [239, 68, 68, 185]
+          }));
+        }
+
+        if (vis.coverage_zones && payload.coverage_rings && payload.coverage_rings.length > 0) {
+          layers.push(new deck.PolygonLayer({
+            id: "coverage-zones",
+            data: payload.coverage_rings,
+            pickable: false,
+            stroked: true,
+            filled: true,
+            extruded: false,
+            lineWidthMinPixels: 2,
+            getPolygon: d => d.polygon,
+            getFillColor: d => d.selected ? [251, 191, 36, 48] : [34, 211, 238, 28],
+            getLineColor: d => d.selected ? [251, 191, 36, 230] : [34, 211, 238, 190]
+          }));
+        }
+
+        if (vis.hotspots && payload.hotspots && payload.hotspots.length > 0) {
+          layers.push(new deck.ScatterplotLayer({
+            id: "viirs-hotspots",
+            data: payload.hotspots,
+            pickable: true,
+            opacity: 0.78,
+            radiusMinPixels: 2,
+            radiusMaxPixels: 6,
+            getPosition: d => [d.lon, d.lat, 120],
+            getRadius: d => 150 + Math.min(d.frp || 0, 80) * 18,
+            getFillColor: d => (d.frp || 0) > 25 ? [239, 68, 68, 220] : [251, 146, 60, 185],
+            onHover: updateTooltip
+          }));
+        }
+
+        if (vis.candidate_sites && payload.candidate_sites && payload.candidate_sites.length > 0) {
+          layers.push(new deck.ScatterplotLayer({
+            id: "candidate-sites",
+            data: payload.candidate_sites,
+            pickable: true,
+            stroked: true,
+            filled: false,
+            lineWidthMinPixels: 1.5,
+            radiusMinPixels: 4,
+            radiusMaxPixels: 9,
+            getPosition: d => [d.lon, d.lat, 200],
+            getRadius: 1800,
+            getLineColor: [56, 189, 248, 200],
+            onHover: updateTooltip
+          }));
+        }
+
+        if (vis.existing_infra && payload.osm_stations && payload.osm_stations.length > 0) {
+          layers.push(new deck.ScatterplotLayer({
+            id: "osm-stations",
+            data: payload.osm_stations,
+            pickable: true,
+            stroked: true,
+            filled: true,
+            lineWidthMinPixels: 2,
+            radiusMinPixels: 5,
+            radiusMaxPixels: 10,
+            getPosition: d => [d.lon, d.lat, 300],
+            getRadius: 2200,
+            getFillColor: [16, 185, 129, 230],
+            getLineColor: [236, 253, 245, 220],
+            onHover: updateTooltip
+          }));
+        }
+
+        if (vis.user_bases && payload.base_markers && payload.base_markers.length > 0) {
+          layers.push(new deck.ColumnLayer({
+            id: "base-beacons",
+            data: payload.base_markers,
+            diskResolution: 12,
+            radius: 2600,
+            extruded: true,
+            elevationScale: 1,
+            getPosition: d => [d.lon, d.lat],
+            getElevation: d => d.selected ? 34000 : 22000,
+            getFillColor: d => !d.is_valid_for_eval ? [239, 68, 68, 215] : (d.selected ? [251, 191, 36, 225] : [34, 211, 238, 205]),
+            pickable: false
+          }));
+        }
+
+        deckOverlay.setProps({ layers });
+      }
+
+      function syncMarkers(payload) {
+        Object.values(markersById).forEach(m => m.remove());
+        markersById = {};
+        if (!map || !payload.visible_layers || !payload.visible_layers.user_bases) return;
+
+        (payload.base_markers || []).forEach((b, i) => {
+          const el = document.createElement("div");
+          el.className = "base-marker";
+          const pin = document.createElement("div");
+          pin.className = "base-pin" + (!b.is_valid_for_eval ? " invalid" : (b.selected ? " selected" : ""));
+          pin.textContent = String(i + 1);
+          const lbl = document.createElement("div");
+          lbl.className = "base-label";
+          lbl.textContent = b.base_id;
+          el.appendChild(pin);
+          el.appendChild(lbl);
+
+          const popHtml =
+            `<div><strong>${b.base_id} — ${b.name}</strong></div>` +
+            `<div style="color:#94a3b8;font-size:10px;margin-top:2px;">Category: ${b.site_category}</div>` +
+            `<div style="color:#94a3b8;font-size:10px;">Covered: ${b.covered_cells} cells | Demand: ${b.covered_demand}</div>` +
+            `<div class="pop-actions">` +
+            `<button class="pop-btn" data-select="${b.base_id}">Inspect</button>` +
+            `<button class="pop-btn del" data-delete="${b.base_id}">Delete</button>` +
+            `</div>`;
+          const popup = new maplibregl.Popup({ offset: 22, className: "popup-dark" }).setHTML(popHtml);
+          popup.on("open", () => {
+            const node = popup.getElement();
+            if (!node) return;
+            const selBtn = node.querySelector("[data-select]");
+            const delBtn = node.querySelector("[data-delete]");
+            if (selBtn) selBtn.onclick = () => emitEvent({ event_type: "select_base", base_id: b.base_id });
+            if (delBtn) delBtn.onclick = () => emitEvent({ event_type: "delete_base", base_id: b.base_id });
+          });
+
+          const marker = new maplibregl.Marker({ element: el, draggable: true })
+            .setLngLat([b.lon, b.lat])
+            .setPopup(popup)
+            .addTo(map);
+
+          el.addEventListener("click", () => {
+            emitEvent({ event_type: "select_base", base_id: b.base_id });
+          });
+
+          marker.on("dragend", () => {
+            const pos = marker.getLngLat();
+            emitEvent({
+              event_type: "move_base",
+              base_id: b.base_id,
+              lat: Number(pos.lat.toFixed(6)),
+              lon: Number(pos.lng.toFixed(6))
+            });
+          });
+
+          markersById[b.base_id] = marker;
+        });
+      }
+
+      function onRender(args) {
+        if (!args || !args.payload) return;
+        const payload = args.payload;
+        currentPayload = payload;
+        if (args.frame_height) {
+          sendToStreamlit("streamlit:setFrameHeight", { height: Number(args.frame_height) });
+        }
+
+        document.getElementById("hud-meta").textContent =
+          `Model: ${payload.model_name} | Mode: ${payload.evaluation_mode} | Bases: ${(payload.base_markers || []).length}`;
+        document.getElementById("hud-badge").textContent =
+          `${payload.terrain_status || "TERRAIN_ELEVATION_UNAVAILABLE"} | ${payload.height_note || ""}`;
+        document.getElementById("mode-label").textContent = payload.interaction_mode || "Inspect Grid / Base";
+
+        if (!ensureMap()) return;
+        syncDeckLayers(payload);
+        syncMarkers(payload);
+
+        if (payload.focus_target && payload.focus_target.lon && payload.focus_target.lat) {
+          map.easeTo({
+            center: [payload.focus_target.lon, payload.focus_target.lat],
+            zoom: payload.focus_target.zoom || 8.4,
+            pitch: payload.focus_target.pitch !== undefined ? payload.focus_target.pitch : 52,
+            duration: 600
+          });
+        }
+      }
+
+      window.addEventListener("message", (event) => {
+        if (event.data && event.data.type === "streamlit:render") {
+          onRender(event.data.args || {});
+        }
+      });
+
+      sendToStreamlit("streamlit:componentReady", { apiVersion: 1 });
+      sendToStreamlit("streamlit:setFrameHeight", { height: 640 });
+    })();
+  </script>
+</body>
+</html>
