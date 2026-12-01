@@ -1,7 +1,7 @@
 # FIREGUARD ID v2 — Google Colab Setup & Reproducibility Guide
 
 ## 1. Runtime & Hardware Compatibility
-- **Supported Python:** `3.10` – `3.12` (tested locally on `3.10.11`; CI runs `3.10`).
+- **Supported Python:** `3.10` – `3.13` (tested locally on `3.10.11` and verified live on Google Colab `3.13.18`; CI runs `3.10`).
 - **GPU & CPU Fallback:** `src/models/dec_model.py` automatically detects `torch.cuda.is_available()` (e.g., Colab T4 GPU: ~20–40s for full DEC sweep) and falls back cleanly to CPU (~2–4 minutes) if no GPU runtime is selected.
 - **Cross-Platform Paths:** All modules resolve paths relative to the repository root (`src/utils.py`), use `tempfile.gettempdir()` for Matplotlib cache (`MPLCONFIGDIR`), and never hardcode Windows paths.
 
@@ -41,3 +41,8 @@ nohup streamlit run src/application/app.py --server.port 8501 --server.headless 
 ./cloudflared tunnel --url http://localhost:8501
 ```
 Stop the tunnel and Streamlit process when finished (`pkill -f streamlit; pkill -f cloudflared`).
+
+## 6. Verified Live Execution Summary (`prototype-v2`)
+- **Environment:** Google Colab (`Google Compute Engine Python 3` CPU fallback), Python `3.13.18`, Linux `6.6.159+`, `2` logical CPU cores, `12.67 GB` RAM, `107.72 GB` Disk, `torch 2.14.1+cpu`.
+- **Execution (`notebooks/00_colab_quickstart.ipynb`, Cells 1–5):** Cloned `prototype-v2`, installed `requirements-colab.txt` cleanly without conflicts, ran `get_hardware_diagnostics()`, and executed the 6-stage cached pipeline (`data`, `features`, `eda`, `vulnerability`, `prioritization`, `visualization`) in `12.91 s` stage sum (`~30 s` total across Cells 1–5, zero errors/warnings).
+- **Runtime Note:** Colab T4 GPU allocation remained `[pending]` >3 minutes during that session, verifying automatic CPU fallback cleanly in cloud execution.

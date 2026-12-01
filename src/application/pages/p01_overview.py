@@ -94,8 +94,10 @@ def render() -> None:
     render_synthetic_warning()
     st.subheader("Project Information, Repository & Presentation Video")
     st.info(
+        "**Mahasiswa & NIM:** Ghofur Akbar M. (`244311042`) / Moch. Arrizal Syach Putra (`244311047`) — Teknologi Informasi  \n"
+        "**Mata Kuliah / Dosen / Semester:** Data Science / Bpk. Gus Nanang / `2026-2027`  \n"
         "**Repository (Branch `prototype-v2`):** https://github.com/Ghof-AM/FIREGUARD-ID/tree/prototype-v2  \n"
-        "**Video Pembahasan (YouTube/Drive):** `[Insert Video URL before final submission]` *(pending user input)*  \n"
+        "**Video Pembahasan (YouTube/Drive):** `[Insert Video URL before final submission]`  \n"
         "**Final Academic Report (L-M-O-P):** `reports/academic/FINAL_REPORT_LMOP.md`"
     )
 

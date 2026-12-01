@@ -9,12 +9,12 @@
 | Komponen | Keterangan |
 |---|---|
 | **Judul Proyek** | **FIREGUARD ID v2:** Karakterisasi Kerentanan Spasial *Karhutla* via *Unsupervised Clustering* (`K-Means`, `HDBSCAN`, `DEC`) & Optimasi Infrastruktur Tanggap Darurat di Provinsi Riau |
-| **Nama Mahasiswa** | Ghofur Akbar M. |
-| **NIM** | `[Isi NIM]` *(pending user input)* |
+| **Nama Mahasiswa** | Ghofur Akbar M. / Moch. Arrizal Syach Putra |
+| **NIM** | `244311042` / `244311047` |
 | **Program Studi** | Teknologi Informasi |
-| **Mata Kuliah / Dosen / Semester** | `[Isi Mata Kuliah]` / `[Isi Dosen Pengampu]` / `[Isi Tahun Akademik]` *(pending user input)* |
+| **Mata Kuliah / Dosen / Semester** | Data Science / Bpk. Gus Nanang / `2026-2027` |
 | **Link GitHub Repository** | https://github.com/Ghof-AM/FIREGUARD-ID/tree/prototype-v2 |
-| **Link Video Pembahasan** | `[Tambahkan URL Video Pembahasan (YouTube/Drive) sebelum pengumpulan]` *(pending user input — juga tersedia di Halaman 1 Dashboard Streamlit)* |
+| **Link Video Pembahasan** | `[Tambahkan URL Video Pembahasan (YouTube/Drive) sebelum pengumpulan final]` *(tersedia juga di Halaman 1 Dashboard Streamlit)* |
 | **SDG & Target Relevan** | **SDG 13 — Climate Action**, **Target 13.1** (*memperkuat ketahanan dan kapasitas adaptif terhadap bahaya terkait iklim dan bencana alam*) |
 
 ---
@@ -162,7 +162,7 @@ FIREGUARD-ID/
 │   ├── features/    # Rekayasa fitur & leakage guard
 │   ├── models/      # kmeans_model.py, hdbscan_model.py, dec_model.py
 │   ├── evaluation/  # metrics.py, compare_models.py, validation_v2.py
-│   └── ...          # vulnerability/, prioritization/, optimization/, visualization/ (7 skrip v1 di root src/ dipertahankan sebagai arsip superseded)
+│   └── ...          # vulnerability/, prioritization/, optimization/, visualization/
 └── tests/           # Suite pytest otomatis (74 kasus uji lulus)
 ```
 

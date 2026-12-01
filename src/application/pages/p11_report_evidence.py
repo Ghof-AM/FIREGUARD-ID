@@ -29,8 +29,6 @@ def render() -> None:
     )
 
     matrix_res = load_text_safe("reports/academic/lmop_evidence_matrix.md")
-    if not matrix_res.available:
-        matrix_res = load_text_safe("reports/project_audit/v2_requirement_evidence_matrix.md")
     comp_res = load_text_safe("reports/academic/lmop_completeness_report.md")
 
     t1, t2, t3 = st.tabs(["L-M-O-P Evidence Mapping", "Academic Completeness Status", "Export Center (CSV / JSON / PNG / MD)"])

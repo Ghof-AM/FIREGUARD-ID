@@ -6,16 +6,14 @@
 **Judul Proyek:**  
 FIREGUARD ID — *Forest & Land Fire Intelligence, Response, and Resource Optimization System* (Karakterisasi Kerentanan Spasial Kebakaran Hutan dan Lahan Provinsi Riau via *Unsupervised Clustering* & Optimasi Infrastruktur Tanggap Darurat)
 
-**Nama Mahasiswa:** Ghofur Akbar M.  
-**NIM:** `[Isi NIM]` *(pending user input)*  
+**Nama Mahasiswa:** Ghofur Akbar M. / Moch. Arrizal Syach Putra  
+**NIM:** 244311042 / 244311047  
 **Program Studi:** Teknologi Informasi  
-**Mata Kuliah / Dosen / Semester:** `[Isi Mata Kuliah]` / `[Isi Dosen Pengampu]` / `[Isi Tahun Akademik]` *(pending user input)*  
+**Mata Kuliah / Dosen / Semester:** Data Science / Bpk. Gus Nanang / 2026-2027  
 **Link GitHub Repository:** https://github.com/Ghof-AM/FIREGUARD-ID/tree/prototype-v2  
-**Link Video Pembahasan:** `[Tambahkan URL Video Pembahasan (YouTube/Drive) sebelum pengumpulan final]` *(pending user input)*  
+**Link Video Pembahasan:** `[Tambahkan URL Video Pembahasan (YouTube/Drive) sebelum pengumpulan final]` *(later after record)*  
 **SDG yang Dipilih:** SDG 13 – *Climate Action* (Penanganan Perubahan Iklim)  
 **Target SDG yang Relevan:** Target 13.1 – Memperkuat ketahanan dan kapasitas adaptif terhadap bahaya terkait iklim dan bencana alam di semua negara  
-
-*(Catatan: Placeholder NIM, Mata Kuliah, Dosen Pengampu, Tahun Akademik, dan URL Video Pembahasan sengaja dipertahankan sebagai `pending user input` agar dilengkapi oleh penulis sebelum pengumpulan.)*
 
 ---
 

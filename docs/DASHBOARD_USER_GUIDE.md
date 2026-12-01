@@ -7,7 +7,7 @@ streamlit run src/application/app.py
 The application provides **11 integrated pages** from one shared sidebar navigation menu backed by `src/application/services/artifact_loader.py`.
 
 ## 2. Page Reference
-1. **Executive Overview:** Study area, KPI summary, priority/vulnerability distributions, pipeline timings & execution mode, dynamic `SRC-01..SRC-10` data-source statuses, video link slot *(pending user input)*, and methodological warnings.
+1. **Executive Overview:** Study area, KPI summary, priority/vulnerability distributions, pipeline timings & execution mode, dynamic `SRC-01..SRC-10` data-source statuses, project metadata/video link card, and methodological warnings.
 2. **Dataset Explorer:** Standardized 10-source provenance table, dataset inventory, QA/duplicate/outlier audit, baseline vs. extended feature schemas, `v2_feature_eligibility.csv` / `v2_validation_report.md` / `v2_spatial_alignment_report.md` tab, and interactive Parquet preview.
 3. **EDA & Spatial Analysis:** Spatial-block and persistence filters, interactive density scatter, feature correlation heatmap, and all 5 EDA figures.
 4. **Model Design:** Theory, hypothesis space, inductive bias, DEC layer architecture & parameter counts, and cluster profile tables.

@@ -1,6 +1,6 @@
 # FIREGUARD ID — QA & Testing Report
 
-## 1. Current Verified Suite (`prototype-v2` Finalization v2.1 — `2026-12-01`)
+## 1. Current Verified Suite (`prototype-v2` — `2026-12-01`)
 
 **Date:** `2026-12-01`  
 **Command Executed:** `python -m pytest -v --tb=short`  
@@ -31,7 +31,7 @@
 
 ---
 
-## 2. Historical Snapshot — Phase 11 Baseline (`2026-11-26`) *(Superseded by 74-test Finalization v2.1 above)*
+## 2. Historical Snapshot — Phase 11 Baseline (`2026-11-26`) *(Superseded by 74-test suite above)*
 
 **Date:** 2026-11-26  
 **Command Executed:** `python -m pytest -v --tb=short`  
