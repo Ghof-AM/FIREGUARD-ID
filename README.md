@@ -11,7 +11,7 @@
 | **Judul Proyek** | **FIREGUARD ID v2:** Karakterisasi Kerentanan Spasial *Karhutla* via *Unsupervised Clustering* (`K-Means`, `HDBSCAN`, `DEC`) & Optimasi Infrastruktur Tanggap Darurat di Provinsi Riau |
 | **Nama Mahasiswa** | Ghofur Akbar M. / Moch. Arrizal Syach Putra |
 | **NIM** | `244311042` / `244311047` |
-| **Program Studi** | Teknologi Informasi |
+| **Program Studi** | Teknologi Rekayasa Perangkat Lunak|
 | **Mata Kuliah / Dosen / Semester** | Data Science / Bpk. Gus Nanang / `2026-2027` |
 | **Link GitHub Repository** | https://github.com/Ghof-AM/FIREGUARD-ID/tree/prototype-v2 |
 | **Link Video Pembahasan** | `[Tambahkan URL Video Pembahasan (YouTube/Drive) sebelum pengumpulan final]` *(tersedia juga di Halaman 1 Dashboard Streamlit)* |
