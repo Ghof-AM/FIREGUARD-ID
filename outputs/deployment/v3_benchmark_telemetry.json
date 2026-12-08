@@ -4,16 +4,16 @@
   "n_hotspots": 15510,
   "n_default_bases": 10,
   "timings_ms": {
-    "load_deployment_data_bundle_ms": 172.51,
-    "evaluate_scenario_cold_ms": 11156.39,
-    "evaluate_scenario_warm_cache_ms": 0.2917,
-    "add_base_evaluate_ms": 5455.12,
-    "move_base_evaluate_ms": 5110.53,
-    "build_tactical_3d_payload_ms": 513.36,
-    "compare_across_models_ms": 546.34
+    "load_deployment_data_bundle_ms": 205.59,
+    "evaluate_scenario_cold_ms": 12864.11,
+    "evaluate_scenario_warm_cache_ms": 0.3357,
+    "add_base_evaluate_ms": 6397.39,
+    "move_base_evaluate_ms": 6170.86,
+    "build_tactical_3d_payload_ms": 700.46,
+    "compare_across_models_ms": 672.23
   },
   "memory_mb": {
-    "tracemalloc_current_mb": 10.53,
+    "tracemalloc_current_mb": 10.52,
     "tracemalloc_peak_mb": 41.76
   },
   "is_synthetic_scenario": true

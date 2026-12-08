@@ -1,0 +1,132 @@
+[
+  {
+    "figure_id": "FIG-01",
+    "title": "Riau 0.1\u00b0 Analytical Grid, Spatial Quadrants & Clipped VIIRS Hotspots",
+    "readme_section": "6.3\u20136.4 Data Preparation & Spatial Splitting",
+    "file_path": "docs/assets/readme/fig_01_study_area_and_quadrants.png",
+    "source_artifact": "data/processed/riau_boundary.geojson; data/processed/riau_grid_analytical.parquet; data/processed/firms_viirs_riau_polygon_clipped.parquet",
+    "generation_script": "scripts/documentation/generate_readme_figures.py",
+    "data_timestamp_or_run_id": "2026-12-01T02:09:58.610918+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "FIG-02",
+    "title": "SRC-01..SRC-10 Acquisition Status & Structural NaN Preservation Audit",
+    "readme_section": "6.3\u20136.4 Data Sources & Preparation",
+    "file_path": "docs/assets/readme/fig_02_data_quality_missingness.png",
+    "source_artifact": "reports/data_acquisition/v2_source_status.csv; data/processed/riau_grid_extended.parquet; data/processed/clustering_matrix_scaled.parquet",
+    "generation_script": "scripts/documentation/generate_readme_figures.py",
+    "data_timestamp_or_run_id": "2026-12-01T02:09:58.610918+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "FIG-03",
+    "title": "K-Means Hyperparameter Sweep Curves & Multi-Criteria Selection (k=2..8)",
+    "readme_section": "7.2 & 8.1 K-Means Design and Hyperparameter Tuning",
+    "file_path": "docs/assets/readme/fig_03_kmeans_tuning_curve.png",
+    "source_artifact": "reports/clustering/kmeans_experiments.json",
+    "generation_script": "scripts/documentation/generate_readme_figures.py",
+    "data_timestamp_or_run_id": "2026-12-01T02:01:21Z",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "FIG-04",
+    "title": "K-Means (k=3) Cluster Distribution & Physical Centroid Profile",
+    "readme_section": "7.2 K-Means Implementation & Profiling",
+    "file_path": "docs/assets/readme/fig_04_kmeans_cluster_profiles.png",
+    "source_artifact": "reports/vulnerability/cluster_profiles.csv; outputs/models/kmeans/kmeans_centroids.csv",
+    "generation_script": "scripts/documentation/generate_readme_figures.py",
+    "data_timestamp_or_run_id": "2026-12-01T02:09:58.610918+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "FIG-05",
+    "title": "HDBSCAN 120-Config Hyperparameter Heatmaps & Trade-Off Plot",
+    "readme_section": "7.3 & 8.2 HDBSCAN Design and Tuning",
+    "file_path": "docs/assets/readme/fig_05_hdbscan_tuning_heatmaps.png",
+    "source_artifact": "reports/clustering/hdbscan_experiments.json",
+    "generation_script": "scripts/documentation/generate_readme_figures.py",
+    "data_timestamp_or_run_id": "2026-12-01T02:09:58.610918+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "FIG-06",
+    "title": "HDBSCAN Condensed-Tree Persistence & Noise (-1) Spatial Map",
+    "readme_section": "7.3 & 8.2 HDBSCAN Noise Scope and Persistence",
+    "file_path": "docs/assets/readme/fig_06_hdbscan_persistence_and_noise.png",
+    "source_artifact": "reports/clustering/hdbscan_experiments.json; reports/vulnerability/cluster_profiles.csv; data/processed/riau_grid_clustered.parquet",
+    "generation_script": "scripts/documentation/generate_readme_figures.py",
+    "data_timestamp_or_run_id": "2026-12-01T02:09:58.610918+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "FIG-07",
+    "title": "DEC Learned Latent Embeddings (PCA), k-Sweep & gamma_recon Ablation",
+    "readme_section": "7.4 & 8.3 DEC Design and Optimization",
+    "file_path": "docs/assets/readme/fig_07_dec_latent_and_ablation.png",
+    "source_artifact": "outputs/models/dec/dec_latent_embeddings.parquet; data/processed/clustering_matrix_scaled.parquet; reports/clustering/dec_experiments.json",
+    "generation_script": "scripts/documentation/generate_readme_figures.py",
+    "data_timestamp_or_run_id": "2026-12-01T02:08:24.944795+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "FIG-08",
+    "title": "Leave-One-Quadrant-Out Validation, Generalization Gap, Runtime Trade-Off & Feature Ablation",
+    "readme_section": "9.2\u20139.3 Stability & Spatial Block Validation",
+    "file_path": "docs/assets/readme/fig_08_spatial_validation_and_gap.png",
+    "source_artifact": "reports/clustering/kmeans_experiments.json; reports/clustering/hdbscan_experiments.json; reports/clustering/dec_experiments.json; reports/clustering/model_comparison_v2.json",
+    "generation_script": "scripts/documentation/generate_readme_figures.py",
+    "data_timestamp_or_run_id": "2026-12-01T02:10:17.214787+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "FIG-09",
+    "title": "K-Means vs DEC Disagreement Spatial Map, Matrix & Feature Profile",
+    "readme_section": "9.4 Error & Disagreement Analysis",
+    "file_path": "docs/assets/readme/fig_09_error_disagreement_analysis.png",
+    "source_artifact": "data/processed/riau_spatial_priorities.parquet; reports/clustering/error_analysis_report.md",
+    "generation_script": "scripts/documentation/generate_readme_figures.py",
+    "data_timestamp_or_run_id": "2026-12-01T02:09:58.610918+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "FIG-10",
+    "title": "Spatial Priority Tiers Map, Score Distribution & 4-Scenario Weight Sensitivity",
+    "readme_section": "10.2 Spatial Prioritization",
+    "file_path": "docs/assets/readme/fig_10_prioritization_and_sensitivity.png",
+    "source_artifact": "data/processed/riau_spatial_priorities.parquet; reports/prioritization/sensitivity_analysis.csv",
+    "generation_script": "scripts/documentation/generate_readme_figures.py",
+    "data_timestamp_or_run_id": "2026-12-01T02:09:58.610918+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "FIG-11",
+    "title": "Modules 1\u20136 MILP Sweeps, Fleet/Crew Allocations & Cost-Coverage Pareto Curve (Synthetic)",
+    "readme_section": "10.3 Six Optimization Modules",
+    "file_path": "docs/assets/readme/fig_11_optimization_m1_to_m6.png",
+    "source_artifact": "outputs/optimization/m1_m2/*.csv; outputs/optimization/m3_m4/*.parquet; outputs/optimization/m5_m6/*.parquet; reports/optimization/module3_4_report.json",
+    "generation_script": "scripts/documentation/generate_readme_figures.py",
+    "data_timestamp_or_run_id": "2026-12-01T02:09:58.610918+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "FIG-11B",
+    "title": "Spatial Map of M1\u2013M2 Base Tiers & M5 Relay Network (Synthetic Scenario)",
+    "readme_section": "10.3 Six Optimization Modules",
+    "file_path": "docs/assets/readme/fig_11b_optimized_infrastructure_map.png",
+    "source_artifact": "outputs/optimization/m1_m2/m1_cell_coverage.parquet; outputs/optimization/m1_m2/base_capacity_plan_m2.parquet; outputs/optimization/m5_m6/m5_selected_relays.parquet; outputs/optimization/m5_m6/m5_zone_comms_coverage.parquet",
+    "generation_script": "scripts/documentation/generate_readme_figures.py",
+    "data_timestamp_or_run_id": "2026-12-01T02:09:58.610918+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "FIG-12",
+    "title": "Post-Hoc Cluster Profile Heatmap (K-Means/HDBSCAN/DEC) & Vulnerability Map",
+    "readme_section": "10.1 Cluster-to-Vulnerability Interpretation",
+    "file_path": "docs/assets/readme/fig_12_cluster_profile_heatmap.png",
+    "source_artifact": "reports/vulnerability/cluster_profiles.csv; data/processed/riau_vulnerability_profile.parquet",
+    "generation_script": "scripts/documentation/generate_readme_figures.py",
+    "data_timestamp_or_run_id": "2026-12-01T02:09:58.610918+00:00",
+    "status": "VERIFIED"
+  }
+]
