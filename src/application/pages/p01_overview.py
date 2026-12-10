@@ -21,7 +21,7 @@ from src.application.services.artifact_loader import (
 def render() -> None:
     st.header("1. Executive Overview")
     st.caption(
-        "FIREGUARD ID v2 — Forest & Land Fire Intelligence, Response, and Resource Optimization System | "
+        "FIREGUARD ID v3 — Forest & Land Fire Intelligence, Response, and Resource Optimization System | "
         "Pilot Study Area: Riau Province, Indonesia (UN SDG 13, Target 13.1)"
     )
     render_guardrail_banner()
@@ -94,9 +94,9 @@ def render() -> None:
     render_synthetic_warning()
     st.subheader("Project Information, Repository & Presentation Video")
     st.info(
-        "**Mahasiswa & NIM:** Ghofur Akbar M. (`244311042`) / Moch. Arrizal Syach Putra (`244311047`) — Teknologi Informasi  \n"
+        "**Mahasiswa & NIM:** Ghofur Akbar M. (`244311042`) / Moch. Arrizal Syach Putra (`244311047`) — Teknologi Rekayasa Perangkat Lunak  \n"
         "**Mata Kuliah / Dosen / Semester:** Data Science / Bpk. Gus Nanang / `2026-2027`  \n"
-        "**Repository (Branch `prototype-v2`):** https://github.com/Ghof-AM/FIREGUARD-ID/tree/prototype-v2  \n"
+        "**Repository (Branch `prototype-v3`):** https://github.com/Ghof-AM/FIREGUARD-ID/tree/prototype-v3  \n"
         "**Video Pembahasan (YouTube/Drive):** `[Insert Video URL before final submission]`  \n"
         "**Final Academic Report (L-M-O-P):** `reports/academic/FINAL_REPORT_LMOP.md`"
     )

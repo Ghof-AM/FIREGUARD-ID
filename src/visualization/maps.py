@@ -1320,7 +1320,7 @@ def _build_map_07_optimized_infrastructure(
 
       var bc = baseCoordMap[g.assigned_base_id];
       if (bc) {{
-        L.polyline([[g.land_rep_lat, g.lon_rep_lon], bc], {{
+        L.polyline([[g.land_rep_lat, g.land_rep_lon], bc], {{
           color: g.is_covered_radius ? '#34d399' : '#64748b',
           weight: g.is_covered_radius ? 0.9 : 0.45,
           opacity: g.is_covered_radius ? 0.55 : 0.25

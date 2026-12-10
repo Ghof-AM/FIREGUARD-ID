@@ -1,6 +1,6 @@
 """
-FIREGUARD ID v2 Unified Application Entry Point:
-- Single 11-page Streamlit Decision Support & Academic Report Evidence Application
+FIREGUARD ID v3 Unified Application Entry Point:
+- Single 12-page Streamlit Decision Support & Academic Report Evidence Application
 - Preserved FastAPI REST endpoints via `create_api()` / `app`
 """
 from __future__ import annotations
