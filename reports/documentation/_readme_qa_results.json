@@ -1,0 +1,28 @@
+{
+  "readme_lines": 625,
+  "readme_bytes": 77126,
+  "headings_count": 35,
+  "relative_file_links_total": 136,
+  "relative_file_links_broken": [],
+  "internal_anchors_broken": [],
+  "external_urls_count": 8,
+  "external_badge_images_count": 5,
+  "embedded_local_images_count": 36,
+  "missing_local_images": [],
+  "small_local_images": [],
+  "manifest_total_rows": 36,
+  "unembedded_manifest_images": [],
+  "untracked_local_readme_images": [],
+  "balanced_code_fences": true,
+  "mermaid_blocks_count": 3,
+  "mermaid_types": [
+    "flowchart TD",
+    "flowchart LR",
+    "flowchart LR"
+  ],
+  "bad_mermaid_types": [],
+  "secret_hits": [],
+  "forbidden_classification_claims": [],
+  "truth_checks_total": 19,
+  "truth_checks_failed": []
+}

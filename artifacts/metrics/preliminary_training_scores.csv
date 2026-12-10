@@ -1,0 +1,5 @@
+model,evaluation_space,evaluation_scope,n_clusters,coverage_pct,silhouette,davies_bouldin,calinski_harabasz,min_cluster_share,note
+K-Means,Feature Space (4D standardized),Full 853/853 cells (0% noise),3,100.0,0.544178,0.714354,1261.7152,0.091442,Preliminary full-partition baseline.
+HDBSCAN,Feature Space (4D standardized),Non-noise 662/853 (191 noise=-1 excluded),8,77.61,0.643293,0.882913,1656.8603,0.045317,NOT directly comparable on Silhouette due to excluded -1 noise cells.
+IDEC (DEC+Recon),Feature Space (4D standardized),Full 853/853 cells (0% noise),3,100.0,0.48023,0.847784,969.6474,0.198124,Primary fair feature-space score for IDEC.
+IDEC (DEC+Recon),Latent Space (4D encoder z),Full 853/853 cells (KL-compressed space),3,100.0,0.879218,0.203501,14934.7334,0.198124,Latent separation reflects KL compression (recon_mse=0.019039).

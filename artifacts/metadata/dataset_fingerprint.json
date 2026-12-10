@@ -1,0 +1,7 @@
+{
+  "n_rows": 853,
+  "n_features": 4,
+  "feature_schema_version": "2.0.0-baseline",
+  "X_scaled_parquet_sha256": "f8d84dc8938539163f7f9a1a8c0765575b2e7731e546b1184a298fad8083b27d",
+  "grid_analytical_sha256": "624636534ef293003958dcbd606fcb0ee97523cc8d1f422af4741128a6f0b054"
+}

@@ -1,0 +1,129 @@
+{
+  "APP-P01": {
+    "console": [],
+    "page_errors": [],
+    "heading_verified": true
+  },
+  "APP-P03": {
+    "console": [],
+    "page_errors": [],
+    "heading_verified": true
+  },
+  "APP-P05": {
+    "console": [],
+    "page_errors": [],
+    "heading_verified": true
+  },
+  "APP-P06": {
+    "console": [],
+    "page_errors": [],
+    "heading_verified": true
+  },
+  "APP-P07": {
+    "console": [
+      {
+        "type": "warning",
+        "text": "Unrecognized feature: 'ambient-light-sensor'."
+      },
+      {
+        "type": "warning",
+        "text": "Unrecognized feature: 'battery'."
+      },
+      {
+        "type": "warning",
+        "text": "Unrecognized feature: 'document-domain'."
+      },
+      {
+        "type": "warning",
+        "text": "Unrecognized feature: 'layout-animations'."
+      },
+      {
+        "type": "warning",
+        "text": "Unrecognized feature: 'legacy-image-formats'."
+      },
+      {
+        "type": "warning",
+        "text": "Unrecognized feature: 'oversized-images'."
+      },
+      {
+        "type": "warning",
+        "text": "Unrecognized feature: 'vr'."
+      },
+      {
+        "type": "warning",
+        "text": "Unrecognized feature: 'wake-lock'."
+      },
+      {
+        "type": "warning",
+        "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing."
+      }
+    ],
+    "page_errors": [],
+    "heading_verified": true
+  },
+  "APP-P08": {
+    "console": [
+      {
+        "type": "warning",
+        "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing."
+      },
+      {
+        "type": "warning",
+        "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing."
+      }
+    ],
+    "page_errors": [
+      "Invalid LatLng object: (0.9367, undefined)"
+    ],
+    "heading_verified": true
+  },
+  "APP-P09": {
+    "console": [
+      {
+        "type": "warning",
+        "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing."
+      }
+    ],
+    "page_errors": [],
+    "heading_verified": true
+  },
+  "APP-P12": {
+    "console": [
+      {
+        "type": "warning",
+        "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing."
+      },
+      {
+        "type": "warning",
+        "text": "[.WebGL-0x47bc00605800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      },
+      {
+        "type": "warning",
+        "text": "[.WebGL-0x47bc0060a000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      },
+      {
+        "type": "warning",
+        "text": "[.WebGL-0x47bc00605800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      },
+      {
+        "type": "warning",
+        "text": "[.WebGL-0x47bc0060a000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      }
+    ],
+    "page_errors": [],
+    "heading_verified": true,
+    "iframes": [
+      {
+        "url": "http://127.0.0.1:8598/component/src.application.components.tactical_map_3d.fireguard_tactical_map_3d/index.html?streamlitUrl=http%3A%2F%2F127.0.0.1%3A8598%2F",
+        "hasCanvas": true,
+        "canvasW": 1069,
+        "canvasH": 900,
+        "fallbackVisible": false,
+        "fallbackText": "WebGL / CDN Map Runtime Unavailable",
+        "hudText": "Model: K-Means | Mode: Mode A \u2014 Shared Priority Baseline | Bases: 10",
+        "hasMaplibre": true,
+        "hasDeck": true
+      }
+    ]
+  }
+}

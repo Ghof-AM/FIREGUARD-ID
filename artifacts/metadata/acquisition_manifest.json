@@ -1,0 +1,82 @@
+{
+  "generated_at_utc": "2026-12-10T04:25:59.969866+00:00",
+  "execution_mode": "offline_cached",
+  "boundary": {
+    "mode": "raw_gadm",
+    "raw_gadm_present": true
+  },
+  "viirs_primary": {
+    "source_mode": "raw_annual_csvs",
+    "n_files": 5,
+    "files": [
+      {
+        "file": "viirs-jpss1_2021_Indonesia.csv",
+        "bytes": 5831786,
+        "sha256": "2f4bfe2d137938595aaac7d6a9adec6893d1643ec8b90fcff988041f3c9342b1"
+      },
+      {
+        "file": "viirs-jpss1_2022_Indonesia.csv",
+        "bytes": 5232758,
+        "sha256": "0d55974e046524cfa2f13922d5545db2dbde6437154b24452586929c5a8cee81"
+      },
+      {
+        "file": "viirs-jpss1_2023_Indonesia.csv",
+        "bytes": 20578073,
+        "sha256": "734db136899d9e7a0ab574beb3894c41825ccfc75b9d9073775679dfc9bef431"
+      },
+      {
+        "file": "viirs-jpss1_2024_Indonesia.csv",
+        "bytes": 9524282,
+        "sha256": "7a7f669d95c1a1ff4d936e092db3e738918c6a6005f0b293d20e29a7ec730d40"
+      },
+      {
+        "file": "viirs-jpss1_2025_Indonesia.csv",
+        "bytes": 7740678,
+        "sha256": "af0ff6513eebc7d8d407b651e4d616948fbe86feef144773475dcb96245aab66"
+      }
+    ]
+  },
+  "secondary_sources": {
+    "SRC-03_snpp": {
+      "present": true,
+      "bytes": 38482,
+      "sha256": "03cdb61d894d5c084303836a2ba205e407b5918ff7c46083d5ddc045899a66b6"
+    },
+    "SRC-04_era5_anchor": {
+      "present": true,
+      "bytes": 264595,
+      "sha256": "121568b7afeefbe020a928251eede8be4bcc5c4f93f10f06db7c6d2614e7050f"
+    },
+    "SRC-05_chirps": {
+      "present": true,
+      "bytes": 24386,
+      "sha256": "d990545ed87fd12c172fadef38592f918e0bf768275dc34f801c429e9245832d"
+    },
+    "SRC-06_modis_partial": {
+      "present": true,
+      "bytes": 107891,
+      "sha256": "a99e0b4546c63b16fe9af5822460ca860e2cddfa30473f220661cdd96069f4c5"
+    },
+    "SRC-07_dem": {
+      "present": true,
+      "bytes": 89902,
+      "sha256": "7e9ee47228fa35140e5954fb67830bcc5b23665dc6ce4e314bb5ea81aba38f3a"
+    },
+    "SRC-08_peatland_partial": {
+      "present": true,
+      "bytes": 41318,
+      "sha256": "08d1ff45861d61c4f257e46f4cc432440c8662af96e141d048069e0b2c9f2a02"
+    },
+    "SRC-09_osm_partial": {
+      "present": true,
+      "bytes": 46434,
+      "sha256": "4131c9b471ef8213c8b59cdf0fdb6166c84dad3e0f5bc29c3a109663b9585196"
+    },
+    "SRC-10_infra_synthetic": {
+      "present": true,
+      "bytes": 15202,
+      "sha256": "1297c0e36cbe225d662f6ed6f4d73810b2cc7d1f650da250ce3474772585061e"
+    }
+  },
+  "status": "READY"
+}

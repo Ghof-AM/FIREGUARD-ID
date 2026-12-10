@@ -1,0 +1,37 @@
+{
+  "feature_names": [
+    "hotspot_density_km2",
+    "fire_days",
+    "active_years_count",
+    "frp_total_density_mw_km2"
+  ],
+  "scaled_feature_names": [
+    "hotspot_density_km2_scaled",
+    "fire_days_scaled",
+    "active_years_count_scaled",
+    "frp_total_density_mw_km2_scaled"
+  ],
+  "log1p_features": [
+    "fire_days",
+    "frp_total_density_mw_km2",
+    "hotspot_density_km2"
+  ],
+  "mean_": [
+    0.12629581,
+    1.38991663,
+    2.01641266,
+    0.39433931
+  ],
+  "scale_": [
+    0.23853479,
+    1.20811664,
+    1.76914092,
+    0.63865265
+  ],
+  "var_": [
+    0.05689885,
+    1.45954582,
+    3.12985958,
+    0.40787721
+  ]
+}

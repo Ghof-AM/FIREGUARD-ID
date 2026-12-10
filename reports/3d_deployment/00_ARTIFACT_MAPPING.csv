@@ -1,0 +1,16 @@
+data_entity,source_artifact,primary_key,coordinates_or_geometry,row_count,usage_in_3d_simulator,provenance_category,validation_status
+Grid,data/processed/riau_grid_analytical.parquet,grid_id,center_lon/center_lat; land_rep_lon/land_rep_lat; lon_min..lat_max,853,Spatial demand unit & 3D polygon extrusion base,DERIVED,VERIFIED
+Cluster Assignments (K-Means),outputs/models/kmeans/kmeans_assignments.parquet,grid_id,Join to grid (plus center_lon/center_lat),853,Model-specific K-Means (k=3) cluster segmentation,MODEL_OUTPUT,VERIFIED
+Cluster Assignments (HDBSCAN),outputs/models/hdbscan/hdbscan_assignments.parquet,grid_id,Join to grid (incl. noise=-1 & membership_prob),853,Model-specific HDBSCAN (k=8 + 191 noise=-1) segmentation,MODEL_OUTPUT,VERIFIED
+Cluster Assignments (DEC),outputs/models/dec/dec_assignments.parquet,grid_id,Join to grid (incl. dec_assignment_conf & dec_prob_0..2),853,Model-specific DEC (k=3) neural clustering segmentation,MODEL_OUTPUT,VERIFIED
+Cluster Profiles,reports/vulnerability/cluster_profiles.csv,(model;cluster_id),N/A (join via model+cluster_id),15,Post-hoc cluster statistics for Mode B demand weighting & UI,POST_HOC_INTERPRETATION,VERIFIED
+Vulnerability Profile,data/processed/riau_vulnerability_profile.parquet,grid_id,Join to grid,853,Vulnerability score/class & QA caveat indicators,POST_HOC_INTERPRETATION,VERIFIED
+Priority Demand,data/processed/riau_spatial_priorities.parquet,grid_id,land_rep_lon/land_rep_lat,853,Shared baseline demand weight (Mode A) & 4 priority factors,DERIVED,VERIFIED
+Hotspots (VIIRS N20),data/processed/firms_viirs_riau_polygon_clipped.parquet,Synthesized viirs_obs_idx (0..15509),latitude/longitude,15510,Historical VIIRS thermal anomaly point layer (2021-2025),OBSERVED,VERIFIED_WITH_SURROGATE_KEY
+Administrative Boundary,data/processed/riau_boundary.geojson,properties.GID_1 (IDN.24_1),MultiPolygon (73 parts; 1 hole),1,Province containment & boundary overlay (89874.50 km2),OBSERVED,VERIFIED
+Zonal Elevation (DEM),data/external/riau_copernicus_dem_glo90_zonal.parquet,grid_id,Join to grid (cell zonal stats),853,Optional cell-mean elevation extrusion (NOT continuous mesh),DERIVED,VERIFIED_ZONAL_ONLY
+Continuous Terrain Mesh,data/external/copernicus_dem_glo90/ (gitignored TIFs; no terrain-rgb),N/A,Raster COG tiles only,0 web mesh,Continuous 3D terrain relief layer,UNAVAILABLE,TERRAIN_ELEVATION_UNAVAILABLE
+Existing Stations (OSM),data/external/riau_osm_fire_stations.parquet,osm_id,latitude/longitude + grid_id,13,Existing OSM station reference layer (PARTIAL),OBSERVED_PARTIAL,VERIFIED_PARTIAL
+Road Access Grid (OSM),data/external/riau_osm_roads_grid.parquet,grid_id,Join to grid,853,Road length/density context & nearest OSM distance,DERIVED_PARTIAL,VERIFIED_PARTIAL
+Peatland Grid (BIG KHG/FEG),data/external/riau_peatland_khg_grid.parquet,grid_id,Join to grid,853,Peatland ratio & FEG context for site validation,DERIVED_PARTIAL,VERIFIED_PARTIAL
+Optimization Config & M1-M6,config/optimization.yaml & outputs/optimization/*,base_id / candidate_id,land_rep_lat/land_rep_lon,40 cands / 10 default bases,Reference MILP/MCLP siting capacity fleet crew & budget,SYNTHETIC,VERIFIED_SYNTHETIC

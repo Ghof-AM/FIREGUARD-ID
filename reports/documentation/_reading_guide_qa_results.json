@@ -1,0 +1,65 @@
+{
+  "total_manifest_items": 59,
+  "readme_png_items_count": 36,
+  "missing_readme_png_ids_from_manifest": [],
+  "missing_disk_pngs": [],
+  "manifest_status_counts": {
+    "PARTIAL": 3,
+    "PASSED": 55,
+    "NOT_VERIFIED": 1
+  },
+  "uncovered_manifest_ids_in_guide": [],
+  "examiner_questions_found_count": 18,
+  "missing_examiner_question_numbers": [],
+  "glossary_terms_count": 35,
+  "doc_checks": [
+    {
+      "file": "docs/documentation/README_VISUALIZATION_READING_GUIDE.md",
+      "lines": 921,
+      "bytes": 162480,
+      "relative_links_resolved": 148,
+      "broken_files": [],
+      "broken_anchors": [],
+      "balanced_code_fences": true,
+      "mermaid_blocks": 1,
+      "bad_mermaid": [],
+      "forbidden_classification_claims": []
+    },
+    {
+      "file": "docs/documentation/FIREGUARD_VISUALIZATION_CHEATSHEET.md",
+      "lines": 74,
+      "bytes": 11946,
+      "relative_links_resolved": 3,
+      "broken_files": [],
+      "broken_anchors": [],
+      "balanced_code_fences": true,
+      "mermaid_blocks": 0,
+      "bad_mermaid": [],
+      "forbidden_classification_claims": []
+    },
+    {
+      "file": "docs/documentation/FIREGUARD_ACADEMIC_PRESENTATION_NOTES.md",
+      "lines": 75,
+      "bytes": 11507,
+      "relative_links_resolved": 3,
+      "broken_files": [],
+      "broken_anchors": [],
+      "balanced_code_fences": true,
+      "mermaid_blocks": 0,
+      "bad_mermaid": [],
+      "forbidden_classification_claims": []
+    },
+    {
+      "file": "reports/documentation/VISUALIZATION_GUIDE_QA_REPORT.md",
+      "lines": 66,
+      "bytes": 8252,
+      "relative_links_resolved": 9,
+      "broken_files": [],
+      "broken_anchors": [],
+      "balanced_code_fences": true,
+      "mermaid_blocks": 0,
+      "bad_mermaid": [],
+      "forbidden_classification_claims": []
+    }
+  ]
+}

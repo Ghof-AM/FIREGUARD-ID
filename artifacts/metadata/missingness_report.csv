@@ -1,0 +1,17 @@
+column,dtype,null_count,null_pct,missingness_type
+latitude,float64,0,0.0,complete
+longitude,float64,0,0.0,complete
+bright_ti4,float64,0,0.0,complete
+scan,float64,0,0.0,complete
+track,float64,0,0.0,complete
+acq_date,object,0,0.0,complete
+acq_time,int64,0,0.0,complete
+satellite,object,0,0.0,complete
+instrument,object,0,0.0,complete
+confidence,object,0,0.0,complete
+version,int64,0,0.0,complete
+bright_ti5,float64,0,0.0,complete
+frp,float64,0,0.0,complete
+daynight,object,0,0.0,complete
+type,int64,0,0.0,complete
+source_file,object,0,0.0,complete

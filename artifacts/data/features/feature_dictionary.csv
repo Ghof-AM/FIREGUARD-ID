@@ -1,0 +1,9 @@
+feature,definition,unit,source,transformation,role
+hotspot_density_km2,5-yr hotspot count divided by Riau intersection km2,det/km2,SRC-01+SRC-02,log1p + StandardScaler,model_input_feature
+fire_days,Unique UTC detection dates per grid cell (2021-2025),days,SRC-01,log1p + StandardScaler,model_input_feature
+active_years_count,Number of calendar years [0..5] with >=1 detection,years,SRC-01,"StandardScaler (linear, NO log1p)",model_input_feature
+frp_total_density_mw_km2,Cumulative FRP (MW) divided by Riau intersection km2,MW/km2,SRC-01+SRC-02,log1p + StandardScaler,model_input_feature
+hotspot_count,Raw 5-yr VIIRS detection count,count,SRC-01,Identity,raw_feature_and_posthoc_profile
+dry_season_share,"Share of detections in dry peak months (Feb-Mar, Jul-Sep)","ratio [0,1] (NaN if 0 det)",SRC-01,Conditional NaN preserved,excluded_posthoc_only
+high_conf_share,FIRMS confidence='h' QA ratio,"ratio [0,1] (NaN if 0 det)",SRC-01,Conditional NaN preserved,forbidden_anti_leakage_qa_only
+center_lon / center_lat,Grid cell geographic coordinates,deg WGS84,Grid fishnet,Identity,excluded_spatial_metadata_only

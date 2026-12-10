@@ -1,0 +1,136 @@
+[
+  {
+    "figure_id": "MAP-01",
+    "title": "Observed VIIRS Historical Hotspots Map (Leaflet)",
+    "readme_section": "6.4 Data Preparation & EDA",
+    "file_path": "docs/assets/readme/map_01_historical_hotspots.png",
+    "source_artifact": "outputs/maps/01_historical_hotspots.html",
+    "generation_script": "scripts/documentation/capture_dashboard_screenshots.py",
+    "data_timestamp_or_run_id": "2026-12-08T03:15:42.435305+00:00",
+    "status": "VERIFIED",
+    "console_errors": []
+  },
+  {
+    "figure_id": "MAP-04",
+    "title": "Post-Hoc Vulnerability Classification Map (Leaflet)",
+    "readme_section": "10.1 Cluster-to-Vulnerability Interpretation",
+    "file_path": "docs/assets/readme/map_04_vulnerability_assessment.png",
+    "source_artifact": "outputs/maps/04_vulnerability_assessment.html",
+    "generation_script": "scripts/documentation/capture_dashboard_screenshots.py",
+    "data_timestamp_or_run_id": "2026-12-08T03:15:42.435305+00:00",
+    "status": "VERIFIED",
+    "console_errors": []
+  },
+  {
+    "figure_id": "MAP-05",
+    "title": "Four-Factor Spatial Prioritization Map (Leaflet)",
+    "readme_section": "10.2 Spatial Prioritization",
+    "file_path": "docs/assets/readme/map_05_spatial_prioritization.png",
+    "source_artifact": "outputs/maps/05_spatial_prioritization.html",
+    "generation_script": "scripts/documentation/capture_dashboard_screenshots.py",
+    "data_timestamp_or_run_id": "2026-12-08T03:15:42.435305+00:00",
+    "status": "VERIFIED",
+    "console_errors": []
+  },
+  {
+    "figure_id": "MAP-08",
+    "title": "MILP vs Baseline Coverage Comparison Map (Leaflet, Synthetic)",
+    "readme_section": "10.3 Six Optimization Modules",
+    "file_path": "docs/assets/readme/map_08_coverage_comparison.png",
+    "source_artifact": "outputs/maps/08_coverage_comparison.html",
+    "generation_script": "scripts/documentation/capture_dashboard_screenshots.py",
+    "data_timestamp_or_run_id": "2026-12-08T03:15:42.435305+00:00",
+    "status": "VERIFIED",
+    "console_errors": []
+  },
+  {
+    "figure_id": "APP-P01",
+    "title": "FIREGUARD ID v3 Dashboard \u2014 Page 1 Executive Overview",
+    "readme_section": "HEADER & 10.4 Dashboard",
+    "file_path": "docs/assets/readme/app_p01_overview.png",
+    "source_artifact": "src/application/app.py",
+    "generation_script": "scripts/documentation/capture_dashboard_screenshots.py",
+    "data_timestamp_or_run_id": "2026-12-08T03:15:42.435305+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "APP-P03",
+    "title": "FIREGUARD ID v3 Dashboard \u2014 Page 3 EDA & Spatial Analysis",
+    "readme_section": "10.4 Dashboard",
+    "file_path": "docs/assets/readme/app_p03_eda.png",
+    "source_artifact": "src/application/app.py",
+    "generation_script": "scripts/documentation/capture_dashboard_screenshots.py",
+    "data_timestamp_or_run_id": "2026-12-08T03:15:42.435305+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "APP-P05",
+    "title": "FIREGUARD ID v3 Dashboard \u2014 Page 5 Hyperparameter Sweeps & DEC Curves",
+    "readme_section": "10.4 Dashboard",
+    "file_path": "docs/assets/readme/app_p05_optimization.png",
+    "source_artifact": "src/application/app.py",
+    "generation_script": "scripts/documentation/capture_dashboard_screenshots.py",
+    "data_timestamp_or_run_id": "2026-12-08T03:15:42.435305+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "APP-P06",
+    "title": "FIREGUARD ID v3 Dashboard \u2014 Page 6 Unified Model Evaluation",
+    "readme_section": "10.4 Dashboard",
+    "file_path": "docs/assets/readme/app_p06_evaluation.png",
+    "source_artifact": "src/application/app.py",
+    "generation_script": "scripts/documentation/capture_dashboard_screenshots.py",
+    "data_timestamp_or_run_id": "2026-12-08T03:15:42.435305+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "APP-P07",
+    "title": "FIREGUARD ID v3 Dashboard \u2014 Page 7 Vulnerability & Prioritization",
+    "readme_section": "10.4 Dashboard",
+    "file_path": "docs/assets/readme/app_p07_vulnerability.png",
+    "source_artifact": "src/application/app.py",
+    "generation_script": "scripts/documentation/capture_dashboard_screenshots.py",
+    "data_timestamp_or_run_id": "2026-12-08T03:15:42.435305+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "APP-P08",
+    "title": "FIREGUARD ID v3 Dashboard \u2014 Page 8 Six-Module MILP Optimization",
+    "readme_section": "10.3 & 10.4 Dashboard",
+    "file_path": "docs/assets/readme/app_p08_optimization.png",
+    "source_artifact": "src/application/app.py",
+    "generation_script": "scripts/documentation/capture_dashboard_screenshots.py",
+    "data_timestamp_or_run_id": "2026-12-08T03:15:42.435305+00:00",
+    "status": "VERIFIED_WITH_CAVEAT"
+  },
+  {
+    "figure_id": "APP-P09",
+    "title": "FIREGUARD ID v3 Dashboard \u2014 Page 9 Geospatial Map Explorer",
+    "readme_section": "10.4 Dashboard",
+    "file_path": "docs/assets/readme/app_p09_map_explorer.png",
+    "source_artifact": "src/application/app.py",
+    "generation_script": "scripts/documentation/capture_dashboard_screenshots.py",
+    "data_timestamp_or_run_id": "2026-12-08T03:15:42.435305+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "APP-P12B",
+    "title": "FIREGUARD ID v3 \u2014 Page 12 Bottom Operational Analytics & Tabs (Zone E)",
+    "readme_section": "10.5 3D Deployment Simulator",
+    "file_path": "docs/assets/readme/app_p12_3d_analytics.png",
+    "source_artifact": "src/application/pages/p12_3d_deployment_simulator.py",
+    "generation_script": "scripts/documentation/capture_dashboard_screenshots.py",
+    "data_timestamp_or_run_id": "2026-12-08T03:15:42.435305+00:00",
+    "status": "VERIFIED"
+  },
+  {
+    "figure_id": "APP-P12",
+    "title": "FIREGUARD ID v3 \u2014 Page 12 3D Strategic Deployment Simulator (Hero)",
+    "readme_section": "HEADER & 10.5 3D Deployment Simulator",
+    "file_path": "docs/assets/readme/app_p12_3d_simulator.png",
+    "source_artifact": "src/application/app.py",
+    "generation_script": "scripts/documentation/capture_dashboard_screenshots.py",
+    "data_timestamp_or_run_id": "2026-12-08T03:15:42.435305+00:00",
+    "status": "VERIFIED"
+  }
+]
