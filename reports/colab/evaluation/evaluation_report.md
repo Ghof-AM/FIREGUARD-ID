@@ -1,6 +1,6 @@
 # FIREGUARD ID v3 — Independent Model Evaluation Report
 
-**Generated:** 2026-12-10T02:59:29.801392+00:00  
+**Generated:** 2026-12-10T04:16:42.622427+00:00  
 **Verification:** Executed independently on saved `artifacts/` (`24` SHA-256 verified files; `853` Riau cells).
 
 ## 1. Fair Cross-Model Metric Comparison
@@ -25,7 +25,7 @@ Ketiga model dipertahankan bukan secara redundan, melainkan masing-masing melaya
 1. **K-Means (`k=3`) — Primary Operational Baseline (`Score = 0.9139`)**
    - **Research Role:** Baseline partisi cepat berjangkauan penuh (100% seluruh `853` sel Riau).
    - **Evidence & Metrics:** Feature Silhouette `0.544178`, DBI terendah `0.714354`, Multi-seed ARI `1.0`, Spatial Fold ARI `0.9725`.
-   - **Strengths & Weaknesses:** Reproduktif sempurna, inferensi `0.271 ms`, centroid dapat di-inverse ke unit domain asli; kelemahan utamanya mengasumsikan klaster sferis Voronoi.
+   - **Strengths & Weaknesses:** Reproduktif sempurna, inferensi `0.365 ms`, centroid dapat di-inverse ke unit domain asli; kelemahan utamanya mengasumsikan klaster sferis Voronoi.
    - **Operational Function & Streamlit Integration:** Menyediakan label klaster default yang stabil di P04–P08 serta mode utama simulator 3D P12 agar seluruh 853 sel menerima bobot demand/coverage tanpa lubang spasial.
 
 2. **HDBSCAN (`min_cluster_size=15, min_samples=10, eom`) — Secondary Diagnostic Density Model (`Score = 0.736`)**

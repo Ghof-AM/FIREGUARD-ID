@@ -1,5 +1,5 @@
 model_name,evaluation_space,evaluation_scope,comparable_group,inertia_wcss,inference_ms,n_total,n_valid,n_noise,noise_ratio,coverage_pct,n_clusters,silhouette,davies_bouldin,calinski_harabasz,min_cluster_share,max_cluster_share,normalized_entropy_balance
-K-Means,Feature Space (4D),Full 853/853 (0% noise),A_FULL_FEATURE_SPACE,859.7184,0.271,853,853,0,0.0,100.0,3,0.544178,0.714354,1261.7152,0.091442,0.52286,0.8422
-HDBSCAN,Feature Space (4D),Non-noise 662/853 (-1 excluded),B_PARTIAL_NON_NOISE_SUBSET,,0.187,853,662,191,0.223916,77.61,8,0.643293,0.882913,1656.8603,0.045317,0.376133,0.8759
-IDEC (DEC+Recon),Feature Space (4D),Full 853/853 (0% noise),A_FULL_FEATURE_SPACE,,0.702,853,853,0,0.0,100.0,3,0.48023,0.847784,969.6474,0.198124,0.520516,0.9261
-IDEC (DEC+Recon),Latent Space (4D z),Full 853/853 (Compressed Space),C_LATENT_SPACE_NON_EQUIVALENT,,0.702,853,853,0,0.0,100.0,3,0.879206,0.203569,14934.6338,0.198124,0.520516,0.9261
+K-Means,Feature Space (4D),Full 853/853 (0% noise),A_FULL_FEATURE_SPACE,859.7184,0.365,853,853,0,0.0,100.0,3,0.544178,0.714354,1261.7152,0.091442,0.52286,0.8422
+HDBSCAN,Feature Space (4D),Non-noise 662/853 (-1 excluded),B_PARTIAL_NON_NOISE_SUBSET,,0.304,853,662,191,0.223916,77.61,8,0.643293,0.882913,1656.8603,0.045317,0.376133,0.8759
+IDEC (DEC+Recon),Feature Space (4D),Full 853/853 (0% noise),A_FULL_FEATURE_SPACE,,1.359,853,853,0,0.0,100.0,3,0.48023,0.847784,969.6474,0.198124,0.520516,0.9261
+IDEC (DEC+Recon),Latent Space (4D z),Full 853/853 (Compressed Space),C_LATENT_SPACE_NON_EQUIVALENT,,1.359,853,853,0,0.0,100.0,3,0.879206,0.203569,14934.6338,0.198124,0.520516,0.9261
