@@ -1,14 +1,14 @@
 {
   "manifest_version": "3.0.0-colab",
   "status": "READY",
-  "generated_at_utc": "2026-12-10T02:55:41.304767+00:00",
+  "generated_at_utc": "2026-12-10T04:32:30.645755+00:00",
   "experiment_meta": {
     "project_name": "FIREGUARD-ID",
     "pipeline_version": "3.0.0-colab-research",
     "baseline_feature_schema": "2.0.0-baseline",
     "dataset_version": "riau_viirs_noaa20_2021_2025_gadm41",
-    "experiment_id": "COLAB-FG-20261210T025202Z",
-    "execution_timestamp_utc": "2026-12-10T02:52:02.464336+00:00",
+    "experiment_id": "COLAB-FG-20261210T042557Z",
+    "execution_timestamp_utc": "2026-12-10T04:25:57.829046+00:00",
     "global_seed": 42,
     "python_version": "3.10.11",
     "platform": "Windows-10-10.0.26300-SP0",
@@ -206,7 +206,7 @@
     },
     "kmeans_model_joblib": {
       "path": "models/kmeans/kmeans_model.joblib",
-      "sha256": "3e33715266d17aafc16da977705ed29fa700e50a292c8cb3aa383f8abc7aa8e0",
+      "sha256": "2e2af6eb9ba119aa683dce7500043910c6c21f8cbbb4881e99b7db851c0581b1",
       "bytes": 4235
     },
     "kmeans_centroids_csv": {
@@ -231,42 +231,42 @@
     },
     "dec_model_pt": {
       "path": "models/idec/dec_model.pt",
-      "sha256": "61658dbe0eabbd95db693d96b5055dd15e83fd4e9c48b0ba0a62176e543738ad",
+      "sha256": "5dc3e50f0a1248827670e300c92cbb1d6080bd11b058c053b96c1dbd5cae73d6",
       "bytes": 30993
     },
     "dec_assignments_parquet": {
       "path": "predictions/dec_assignments.parquet",
-      "sha256": "0b2678dbf0fb0472383e15892aabd471dc89dcbd5b8f1ec1a113f8ce0af7f1e7",
-      "bytes": 39353
+      "sha256": "30c3576a8efe641d08c2e2e8c090b11d82ed6d2f0a10e327d4445888089d73ad",
+      "bytes": 39376
     },
     "dec_latent_embeddings_parquet": {
       "path": "predictions/dec_latent_embeddings.parquet",
-      "sha256": "69bb6ea215a8b675a2f33204adc5ce7a72b87f2ded04ad12f1cecfa7558100b5",
-      "bytes": 23405
+      "sha256": "a5ba8b7a7de9de82e3cf2a7dd8ab0ae3b2baba23b95540a028599a6f9072cae8",
+      "bytes": 23410
     },
     "kmeans_experiments_json": {
       "path": "metrics/kmeans_experiments.json",
-      "sha256": "d8078f876af881792f04922dd2b5f4169a2f516472d20d3339be120953c625cb",
-      "bytes": 9605
+      "sha256": "be7bc07a383a051601600b75294f38ce260131215bd2bbadf442ca2f5268efef",
+      "bytes": 9604
     },
     "hdbscan_experiments_json": {
       "path": "metrics/hdbscan_experiments.json",
-      "sha256": "935ddfa03b3e39b8c63b94e3d43c26ba3f04f13fb0a93eedd43474f8521eb2fe",
-      "bytes": 146607
+      "sha256": "a6399802e811f3476f10c7502a5e6c0b291401d504945993f2ebdd403d12a1bc",
+      "bytes": 146601
     },
     "dec_experiments_json": {
       "path": "metrics/dec_experiments.json",
-      "sha256": "89a20380f0652605422820d10093025393de370aa169c1e9d64801500a17585d",
-      "bytes": 9218
+      "sha256": "1dce7f96cbaea94a49fd43ff4bc90e06ed656fd124defd96b7273b030d5ede2f",
+      "bytes": 9226
     },
     "experiment_ledger_csv": {
       "path": "metrics/experiment_ledger.csv",
-      "sha256": "5f974ad925a94bcd8a3e7cf40b208e4dd911300dba3f743dfc8ce1055aba8c5b",
-      "bytes": 31395
+      "sha256": "af8ea35efd9284d85625dbaf94301e7e1859e6cffb33b57a8509a87768c234ff",
+      "bytes": 31390
     },
     "preliminary_scores_csv": {
       "path": "metrics/preliminary_training_scores.csv",
-      "sha256": "8ffde87f1406d84e6182dcc15d486a9460ffc0fee316011aab015471279f712b",
+      "sha256": "772767cd81599d9658068cd5d9a87c30cf6ffee4ff41b10fdb92cb7e6a50fe14",
       "bytes": 846
     },
     "streamlit_cluster_profiles_csv": {
@@ -276,7 +276,7 @@
     },
     "streamlit_comparison_json": {
       "path": "streamlit_adapter/model_comparison_v2.json",
-      "sha256": "3167e14d1172aac07b3f7dc7f607224307e09cfebf235f1c34e1e94eadcb5daf",
+      "sha256": "ae19af5b43bfa52ae594970072d3eaa07829ae2373b24b381c088437686a5f26",
       "bytes": 2212
     },
     "streamlit_adapter_report_json": {

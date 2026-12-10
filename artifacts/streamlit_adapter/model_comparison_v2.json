@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-10T02:55:41.300769+00:00",
+  "generated_at_utc": "2026-12-10T04:32:30.638678+00:00",
   "experiments": [
     {
       "model_name": "K-Means",
@@ -73,7 +73,7 @@
         "silhouette_score": 0.48023,
         "davies_bouldin_index": 0.847784,
         "calinski_harabasz_index": 969.6474,
-        "latent_silhouette_score": 0.879206
+        "latent_silhouette_score": 0.879218
       }
     }
   ]

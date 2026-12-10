@@ -10,7 +10,7 @@
       "cluster_selection_epsilon": 0.0,
       "metric": "euclidean"
     },
-    "runtime_seconds": 0.007,
+    "runtime_seconds": 0.0133,
     "metrics": {
       "n_total": 853,
       "n_valid_clustered": 662,
@@ -55,7 +55,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0075,
+      "runtime_seconds": 0.0147,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 708,
@@ -105,7 +105,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.007,
+      "runtime_seconds": 0.0143,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 778,
@@ -150,7 +150,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0072,
+      "runtime_seconds": 0.0138,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 799,
@@ -193,7 +193,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0071,
+      "runtime_seconds": 0.0135,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 600,
@@ -246,7 +246,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0068,
+      "runtime_seconds": 0.0132,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 757,
@@ -292,7 +292,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0068,
+      "runtime_seconds": 0.0126,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 799,
@@ -335,7 +335,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0072,
+      "runtime_seconds": 0.0143,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 693,
@@ -383,7 +383,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0072,
+      "runtime_seconds": 0.0138,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 757,
@@ -428,7 +428,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0071,
+      "runtime_seconds": 0.0137,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 774,
@@ -471,7 +471,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.007,
+      "runtime_seconds": 0.0135,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 591,
@@ -522,7 +522,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0068,
+      "runtime_seconds": 0.0129,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 757,
@@ -567,7 +567,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0068,
+      "runtime_seconds": 0.0128,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 774,
@@ -610,7 +610,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0072,
+      "runtime_seconds": 0.0141,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 666,
@@ -656,7 +656,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0073,
+      "runtime_seconds": 0.0138,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 698,
@@ -700,7 +700,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0072,
+      "runtime_seconds": 0.0137,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 704,
@@ -743,7 +743,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0071,
+      "runtime_seconds": 0.0136,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 632,
@@ -790,7 +790,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.007,
+      "runtime_seconds": 0.0133,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 698,
@@ -834,7 +834,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.007,
+      "runtime_seconds": 0.0134,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 704,
@@ -877,7 +877,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0075,
+      "runtime_seconds": 0.014,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 627,
@@ -921,7 +921,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0092,
+      "runtime_seconds": 0.014,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 658,
@@ -964,7 +964,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0073,
+      "runtime_seconds": 0.0147,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 667,
@@ -1006,7 +1006,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.007,
+      "runtime_seconds": 0.014,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 577,
@@ -1051,7 +1051,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0071,
+      "runtime_seconds": 0.0142,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 658,
@@ -1094,7 +1094,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0072,
+      "runtime_seconds": 0.014,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 667,
@@ -1136,7 +1136,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0067,
+      "runtime_seconds": 0.0139,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 714,
@@ -1184,7 +1184,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0066,
+      "runtime_seconds": 0.0137,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 778,
@@ -1229,7 +1229,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0067,
+      "runtime_seconds": 0.0135,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 799,
@@ -1272,7 +1272,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0066,
+      "runtime_seconds": 0.0133,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 654,
@@ -1322,7 +1322,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0068,
+      "runtime_seconds": 0.0135,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 757,
@@ -1368,7 +1368,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0065,
+      "runtime_seconds": 0.0128,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 799,
@@ -1411,7 +1411,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0068,
+      "runtime_seconds": 0.0133,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 689,
@@ -1457,7 +1457,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0067,
+      "runtime_seconds": 0.0127,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 753,
@@ -1500,7 +1500,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0066,
+      "runtime_seconds": 0.0128,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 760,
@@ -1542,7 +1542,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0065,
+      "runtime_seconds": 0.0125,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 689,
@@ -1588,7 +1588,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0067,
+      "runtime_seconds": 0.0122,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 753,
@@ -1631,7 +1631,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0066,
+      "runtime_seconds": 0.012,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 760,
@@ -1673,7 +1673,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.007,
+      "runtime_seconds": 0.0133,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 662,
@@ -1717,7 +1717,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0075,
+      "runtime_seconds": 0.0138,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 688,
@@ -1760,7 +1760,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0073,
+      "runtime_seconds": 0.0132,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 694,
@@ -1802,7 +1802,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0069,
+      "runtime_seconds": 0.0129,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 628,
@@ -1847,7 +1847,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0069,
+      "runtime_seconds": 0.0135,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 688,
@@ -1890,7 +1890,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0069,
+      "runtime_seconds": 0.0133,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 694,
@@ -1932,7 +1932,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0074,
+      "runtime_seconds": 0.0138,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 627,
@@ -1976,7 +1976,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0075,
+      "runtime_seconds": 0.0138,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 658,
@@ -2019,7 +2019,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0075,
+      "runtime_seconds": 0.0139,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 667,
@@ -2061,7 +2061,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0074,
+      "runtime_seconds": 0.0134,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 577,
@@ -2106,7 +2106,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0071,
+      "runtime_seconds": 0.0134,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 658,
@@ -2149,7 +2149,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0073,
+      "runtime_seconds": 0.0137,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 667,
@@ -2191,7 +2191,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0067,
+      "runtime_seconds": 0.0129,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 712,
@@ -2237,7 +2237,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0065,
+      "runtime_seconds": 0.0126,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 776,
@@ -2280,7 +2280,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0065,
+      "runtime_seconds": 0.0125,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 784,
@@ -2322,7 +2322,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0064,
+      "runtime_seconds": 0.012,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 712,
@@ -2368,7 +2368,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0063,
+      "runtime_seconds": 0.0123,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 776,
@@ -2411,7 +2411,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0063,
+      "runtime_seconds": 0.012,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 784,
@@ -2453,7 +2453,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0067,
+      "runtime_seconds": 0.0125,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 737,
@@ -2497,7 +2497,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0066,
+      "runtime_seconds": 0.0126,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 753,
@@ -2540,7 +2540,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0066,
+      "runtime_seconds": 0.013,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 760,
@@ -2582,7 +2582,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0064,
+      "runtime_seconds": 0.0124,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 704,
@@ -2627,7 +2627,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0064,
+      "runtime_seconds": 0.0125,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 753,
@@ -2670,7 +2670,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0064,
+      "runtime_seconds": 0.012,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 760,
@@ -2712,7 +2712,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0069,
+      "runtime_seconds": 0.0135,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 662,
@@ -2756,7 +2756,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0072,
+      "runtime_seconds": 0.0133,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 688,
@@ -2799,7 +2799,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0069,
+      "runtime_seconds": 0.0132,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 694,
@@ -2841,7 +2841,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0067,
+      "runtime_seconds": 0.0127,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 628,
@@ -2886,7 +2886,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0069,
+      "runtime_seconds": 0.0127,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 688,
@@ -2929,7 +2929,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0067,
+      "runtime_seconds": 0.0131,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 694,
@@ -2971,7 +2971,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0077,
+      "runtime_seconds": 0.014,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 627,
@@ -3015,7 +3015,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0072,
+      "runtime_seconds": 0.0135,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 658,
@@ -3058,7 +3058,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0073,
+      "runtime_seconds": 0.0136,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 667,
@@ -3100,7 +3100,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0072,
+      "runtime_seconds": 0.0132,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 627,
@@ -3144,7 +3144,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.007,
+      "runtime_seconds": 0.0134,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 658,
@@ -3187,7 +3187,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0071,
+      "runtime_seconds": 0.0134,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 667,
@@ -3229,7 +3229,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0065,
+      "runtime_seconds": 0.0122,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 763,
@@ -3273,7 +3273,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0065,
+      "runtime_seconds": 0.0125,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 776,
@@ -3316,7 +3316,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0064,
+      "runtime_seconds": 0.0122,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 784,
@@ -3358,7 +3358,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0064,
+      "runtime_seconds": 0.0118,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 763,
@@ -3402,7 +3402,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0064,
+      "runtime_seconds": 0.0117,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 776,
@@ -3445,7 +3445,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0064,
+      "runtime_seconds": 0.012,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 784,
@@ -3487,7 +3487,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0066,
+      "runtime_seconds": 0.0125,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 737,
@@ -3531,7 +3531,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0066,
+      "runtime_seconds": 0.0126,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 753,
@@ -3574,7 +3574,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0067,
+      "runtime_seconds": 0.0124,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 760,
@@ -3616,7 +3616,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0067,
+      "runtime_seconds": 0.012,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 737,
@@ -3660,7 +3660,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0069,
+      "runtime_seconds": 0.0122,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 753,
@@ -3703,7 +3703,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0066,
+      "runtime_seconds": 0.012,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 760,
@@ -3745,7 +3745,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0071,
+      "runtime_seconds": 0.0131,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 662,
@@ -3789,7 +3789,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0077,
+      "runtime_seconds": 0.0132,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 688,
@@ -3832,7 +3832,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0071,
+      "runtime_seconds": 0.013,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 694,
@@ -3874,7 +3874,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0069,
+      "runtime_seconds": 0.0127,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 662,
@@ -3918,7 +3918,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0069,
+      "runtime_seconds": 0.013,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 688,
@@ -3961,7 +3961,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0068,
+      "runtime_seconds": 0.0125,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 694,
@@ -4003,7 +4003,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0073,
+      "runtime_seconds": 0.0136,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 636,
@@ -4046,7 +4046,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0073,
+      "runtime_seconds": 0.0134,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 667,
@@ -4088,7 +4088,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0072,
+      "runtime_seconds": 0.0137,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 667,
@@ -4130,7 +4130,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0071,
+      "runtime_seconds": 0.0131,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 636,
@@ -4173,7 +4173,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0072,
+      "runtime_seconds": 0.0133,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 667,
@@ -4215,7 +4215,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.007,
+      "runtime_seconds": 0.0132,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 667,
@@ -4257,7 +4257,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0064,
+      "runtime_seconds": 0.0119,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 784,
@@ -4299,7 +4299,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0063,
+      "runtime_seconds": 0.0119,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 784,
@@ -4341,7 +4341,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0065,
+      "runtime_seconds": 0.0119,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 784,
@@ -4383,7 +4383,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0062,
+      "runtime_seconds": 0.0116,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 784,
@@ -4425,7 +4425,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0062,
+      "runtime_seconds": 0.0115,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 784,
@@ -4467,7 +4467,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0062,
+      "runtime_seconds": 0.0116,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 784,
@@ -4509,7 +4509,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0064,
+      "runtime_seconds": 0.012,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 760,
@@ -4551,7 +4551,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0064,
+      "runtime_seconds": 0.0124,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 760,
@@ -4593,7 +4593,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0063,
+      "runtime_seconds": 0.012,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 760,
@@ -4635,7 +4635,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0061,
+      "runtime_seconds": 0.0118,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 760,
@@ -4677,7 +4677,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0062,
+      "runtime_seconds": 0.0116,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 760,
@@ -4719,7 +4719,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0062,
+      "runtime_seconds": 0.0119,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 760,
@@ -4761,7 +4761,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0068,
+      "runtime_seconds": 0.0128,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 694,
@@ -4803,7 +4803,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0066,
+      "runtime_seconds": 0.0126,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 694,
@@ -4845,7 +4845,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0066,
+      "runtime_seconds": 0.0125,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 694,
@@ -4887,7 +4887,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0066,
+      "runtime_seconds": 0.0124,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 694,
@@ -4929,7 +4929,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0066,
+      "runtime_seconds": 0.0122,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 694,
@@ -4971,7 +4971,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0066,
+      "runtime_seconds": 0.0124,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 694,
@@ -5013,7 +5013,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.007,
+      "runtime_seconds": 0.0129,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 629,
@@ -5054,7 +5054,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0069,
+      "runtime_seconds": 0.0128,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 629,
@@ -5095,7 +5095,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0069,
+      "runtime_seconds": 0.0131,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 629,
@@ -5136,7 +5136,7 @@
         "cluster_selection_epsilon": 0.0,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.007,
+      "runtime_seconds": 0.0126,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 629,
@@ -5177,7 +5177,7 @@
         "cluster_selection_epsilon": 0.25,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0068,
+      "runtime_seconds": 0.0125,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 629,
@@ -5218,7 +5218,7 @@
         "cluster_selection_epsilon": 0.5,
         "metric": "euclidean"
       },
-      "runtime_seconds": 0.0069,
+      "runtime_seconds": 0.0126,
       "metrics": {
         "n_total": 853,
         "n_valid_clustered": 629,
