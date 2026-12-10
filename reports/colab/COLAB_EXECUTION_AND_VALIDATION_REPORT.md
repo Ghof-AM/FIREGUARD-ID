@@ -3,7 +3,7 @@
 **Date:** 2026-12-10  
 **Repository:** `https://github.com/Ghof-AM/FIREGUARD-ID`  
 **Target Branch:** `prototype-v3` (Base commit `ab4c2acd360ce28a3e912535a32c4ac16f8c8f4d`)  
-**Overall Certification Status:** **`PARTIAL`** *(Seluruh pengujian lokal termasuk CPU, CUDA GPU, offline cache, checkpoint resume, API tidak tersedia, data hilang, kontrak Streamlit, serta 98 pytest regresi berstatus `PASSED`; eksekusi langsung pada kernel cloud Google Colab jarak jauh berstatus **`NOT_VERIFIED`** karena tidak ada akses runtime Google Colab cloud dari lingkungan lokal.)*
+**Overall Certification Status:** **`PARTIAL`** *(Seluruh pengujian lokal termasuk CPU, CUDA GPU, offline cache, checkpoint resume, API tidak tersedia, data hilang, kontrak Streamlit, serta 98 pytest regresi berstatus `PASSED`. Pada eksekusi langsung **Google Colab Cloud Browser**, [`01_FIREGUARD_RESEARCH_PIPELINE.ipynb`](file:///c:/Users/ghofu/FIREGUARD-ID/notebooks/colab/01_FIREGUARD_RESEARCH_PIPELINE.ipynb) **LULUS 100% (17/17 code cell)** menghasilkan `Manifest status: READY` dan `all_checks_passed: true`, sedangkan [`02_FIREGUARD_MODEL_EVALUATION.ipynb`](file:///c:/Users/ghofu/FIREGUARD-ID/notebooks/colab/02_FIREGUARD_MODEL_EVALUATION.ipynb) di tab Colab terpisah berada pada VM kosong terisolasi sehingga memunculkan `FileNotFoundError` yang diharapkan karena `artifacts/` hasil NB 01 belum di-push ke `origin/prototype-v3` atau disimpan ke Google Drive bersama.)*
 
 ---
 
@@ -22,7 +22,8 @@
 | **Missing Dataset Test** | Eksekusi Bagian `00`–`03` dengan `FG_DATA_ROOT` menunjuk direktori kosong | Lokal | Gagal secara eksplisit dengan `FileNotFoundError: Missing required administrative boundary dataset...` (tidak ada silent error) | **PASSED** |
 | **Streamlit Adapter Parity** | Pemeriksaan otomatis `artifacts/streamlit_adapter/adapter_verification_report.json` | Lokal | Seluruh 7 asersi kontrak (`853` sel, kolom `kmeans/hdbscan/dec`, `hdbscan_model.joblib` bertipe `dict`, `dec_model.pt` 13 tensor, probabilitas jumlah `=1.0`, nama model `cluster_profiles.csv` exact) bernilai `true` | **PASSED** |
 | **Regression Safety** | Eksekusi penuh `python -m pytest -q` atas seluruh suite repository `prototype-v3` | Lokal Python 3.10.11 | `98 passed, 44 warnings in 255.36s (0:04:15)`, exit code `0`, tidak ada artefak produksi yang terubah | **PASSED** |
-| **Remote Google Colab Cloud** | Eksekusi aktual langsung pada VM Google Colab (Free CPU / T4 GPU + Colab Secrets + Drive Mount) | Cloud Google Colab | Belum dijalankan karena agen tidak memiliki sesi kernel Google Colab cloud interaktif | **`NOT_VERIFIED`** |
+| **Remote Google Colab Cloud (NB 01)** | Eksekusi aktual penuh di Google Colab Browser (`https://colab.research.google.com/drive/1G8g3DW1c7Mbtdenk3QdOpW6Q17hOxL2_`) | Colab CPU (`Python 3.13.18`, `Linux-6.6.159+`, `torch 2.14.1+cpu`, `numpy 2.4.6`, `sklearn 1.10.0`) | **17/17 code cell (Bagian 00–16) selesai dengan 0 error**; auto-clone `prototype-v3` berhasil; `eps>0` (`0.25/0.5`) dicatat aman sebagai `SKIPPED_RUNTIME_COMPAT` akibat bug skalar Cython `numpy 2.4.6` (`28/56` `eps=0.0` eligible); Bagian 16 mencetak `Manifest status: READY` (`24` file) dan `all_checks_passed: true` | **PASSED** |
+| **Remote Google Colab Cloud (NB 02)** | Eksekusi pada tab Colab terpisah (`https://colab.research.google.com/drive/1RUtJVEUAW0qrbNr6FJuqSA0YHw5ASJmL`) | Colab CPU (Fresh Isolated VM) | Terisolasi dari VM NB 01 (`/content/artifacts` tidak ada karena belum di-push ke remote atau di-mount via Google Drive); memunculkan `FileNotFoundError` secara bersih tanpa fabrikasi metrik | **`BLOCKED`** *(menunggu sinkronisasi `artifacts/` via `git push` atau Google Drive)* |
 
 ---
 
