@@ -1,0 +1,50 @@
+[
+  {
+    "source_id": "SRC-02",
+    "action": "USE_LOCAL_RAW",
+    "path": "C:\\Users\\ghofu\\FIREGUARD-ID\\data\\raw\\gadm41_IDN_1.json\\gadm41_IDN_1.json",
+    "bytes": 2963426,
+    "sha256": "6c729004075e2d38c4ce3d2a740cbaa94f70e994de41a0d94060b9459ff1fe82",
+    "status": "AVAILABLE"
+  },
+  {
+    "source_id": "SRC-03_REST_API",
+    "auth_configured": false,
+    "status": "SKIPPED_IN_OFFLINE_CACHED_MODE"
+  },
+  {
+    "source_id": "SRC-01",
+    "action": "VERIFIED_LOCAL_CSV",
+    "file": "viirs-jpss1_2021_Indonesia.csv",
+    "sha256": "2f4bfe2d137938595aaac7d6a9adec6893d1643ec8b90fcff988041f3c9342b1",
+    "status": "AVAILABLE"
+  },
+  {
+    "source_id": "SRC-01",
+    "action": "VERIFIED_LOCAL_CSV",
+    "file": "viirs-jpss1_2022_Indonesia.csv",
+    "sha256": "0d55974e046524cfa2f13922d5545db2dbde6437154b24452586929c5a8cee81",
+    "status": "AVAILABLE"
+  },
+  {
+    "source_id": "SRC-01",
+    "action": "VERIFIED_LOCAL_CSV",
+    "file": "viirs-jpss1_2023_Indonesia.csv",
+    "sha256": "734db136899d9e7a0ab574beb3894c41825ccfc75b9d9073775679dfc9bef431",
+    "status": "AVAILABLE"
+  },
+  {
+    "source_id": "SRC-01",
+    "action": "VERIFIED_LOCAL_CSV",
+    "file": "viirs-jpss1_2024_Indonesia.csv",
+    "sha256": "7a7f669d95c1a1ff4d936e092db3e738918c6a6005f0b293d20e29a7ec730d40",
+    "status": "AVAILABLE"
+  },
+  {
+    "source_id": "SRC-01",
+    "action": "VERIFIED_LOCAL_CSV",
+    "file": "viirs-jpss1_2025_Indonesia.csv",
+    "sha256": "af0ff6513eebc7d8d407b651e4d616948fbe86feef144773475dcb96245aab66",
+    "status": "AVAILABLE"
+  }
+]

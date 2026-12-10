@@ -1,0 +1,327 @@
+{
+  "model_family": "idec",
+  "architecture": {
+    "input_dim": 4,
+    "hidden_dims": [
+      32,
+      16
+    ],
+    "latent_dim": 4,
+    "encoder_layers": [
+      4,
+      32,
+      16,
+      4
+    ],
+    "decoder_layers": [
+      4,
+      16,
+      32,
+      4
+    ],
+    "hidden_activation": "ReLU",
+    "latent_activation": "Linear",
+    "output_activation": "Linear"
+  },
+  "selected_k": 3,
+  "n_clusters_sweep": {
+    "3": {
+      "n_clusters": 3,
+      "metrics_feature_space": {
+        "n_total": 853,
+        "n_valid_clustered": 853,
+        "n_clusters": 3,
+        "n_noise": 0,
+        "noise_ratio": 0.0,
+        "cluster_sizes": {
+          "0": 444,
+          "1": 240,
+          "2": 169
+        },
+        "min_cluster_share": 0.198124,
+        "max_cluster_share": 0.520516,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.48023,
+        "davies_bouldin_index": 0.847784,
+        "calinski_harabasz_index": 969.6474
+      },
+      "metrics_latent_space": {
+        "n_total": 853,
+        "n_valid_clustered": 853,
+        "n_clusters": 3,
+        "n_noise": 0,
+        "noise_ratio": 0.0,
+        "cluster_sizes": {
+          "0": 444,
+          "1": 240,
+          "2": 169
+        },
+        "min_cluster_share": 0.198124,
+        "max_cluster_share": 0.520516,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.879165,
+        "davies_bouldin_index": 0.203603,
+        "calinski_harabasz_index": 14926.7373
+      },
+      "finetune": {
+        "epochs_run": 200,
+        "converged": true,
+        "stop_reason": "delta_label (0.000000) < tol (0.001)",
+        "final_kl_loss": 0.0477,
+        "final_recon_mse": 0.019083,
+        "final_total_loss": 0.049608
+      },
+      "multi_seed_mean_ari_vs_seed42": 0.747977,
+      "spatial_coherence": {
+        "neighbor_concordance": 0.514402,
+        "random_baseline": 0.389353,
+        "coherence_lift": 1.3212,
+        "neighbor_pairs": 6388
+      },
+      "composite_score": 0.629086,
+      "runtime_seconds": 8.6533
+    },
+    "4": {
+      "n_clusters": 4,
+      "metrics_feature_space": {
+        "n_total": 853,
+        "n_valid_clustered": 853,
+        "n_clusters": 4,
+        "n_noise": 0,
+        "noise_ratio": 0.0,
+        "cluster_sizes": {
+          "0": 379,
+          "1": 144,
+          "2": 226,
+          "3": 104
+        },
+        "min_cluster_share": 0.121923,
+        "max_cluster_share": 0.444314,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.474487,
+        "davies_bouldin_index": 0.961312,
+        "calinski_harabasz_index": 976.1362
+      },
+      "metrics_latent_space": {
+        "n_total": 853,
+        "n_valid_clustered": 853,
+        "n_clusters": 4,
+        "n_noise": 0,
+        "noise_ratio": 0.0,
+        "cluster_sizes": {
+          "0": 379,
+          "1": 144,
+          "2": 226,
+          "3": 104
+        },
+        "min_cluster_share": 0.121923,
+        "max_cluster_share": 0.444314,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.808975,
+        "davies_bouldin_index": 0.387822,
+        "calinski_harabasz_index": 5585.8779
+      },
+      "finetune": {
+        "epochs_run": 170,
+        "converged": true,
+        "stop_reason": "delta_label (0.000000) < tol (0.001)",
+        "final_kl_loss": 0.085431,
+        "final_recon_mse": 0.020194,
+        "final_total_loss": 0.08745
+      },
+      "multi_seed_mean_ari_vs_seed42": 0.727772,
+      "spatial_coherence": {
+        "neighbor_concordance": 0.431747,
+        "random_baseline": 0.310976,
+        "coherence_lift": 1.3884,
+        "neighbor_pairs": 6388
+      },
+      "composite_score": 0.579409,
+      "runtime_seconds": 7.7308
+    },
+    "5": {
+      "n_clusters": 5,
+      "metrics_feature_space": {
+        "n_total": 853,
+        "n_valid_clustered": 853,
+        "n_clusters": 5,
+        "n_noise": 0,
+        "noise_ratio": 0.0,
+        "cluster_sizes": {
+          "0": 198,
+          "1": 87,
+          "2": 123,
+          "3": 364,
+          "4": 81
+        },
+        "min_cluster_share": 0.094959,
+        "max_cluster_share": 0.426729,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.455209,
+        "davies_bouldin_index": 1.173174,
+        "calinski_harabasz_index": 917.3382
+      },
+      "metrics_latent_space": {
+        "n_total": 853,
+        "n_valid_clustered": 853,
+        "n_clusters": 5,
+        "n_noise": 0,
+        "noise_ratio": 0.0,
+        "cluster_sizes": {
+          "0": 198,
+          "1": 87,
+          "2": 123,
+          "3": 364,
+          "4": 81
+        },
+        "min_cluster_share": 0.094959,
+        "max_cluster_share": 0.426729,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.823496,
+        "davies_bouldin_index": 0.358194,
+        "calinski_harabasz_index": 8113.0874
+      },
+      "finetune": {
+        "epochs_run": 250,
+        "converged": true,
+        "stop_reason": "delta_label (0.000000) < tol (0.001)",
+        "final_kl_loss": 0.0914,
+        "final_recon_mse": 0.028485,
+        "final_total_loss": 0.094249
+      },
+      "multi_seed_mean_ari_vs_seed42": 0.678442,
+      "spatial_coherence": {
+        "neighbor_concordance": 0.384158,
+        "random_baseline": 0.276191,
+        "coherence_lift": 1.3909,
+        "neighbor_pairs": 6388
+      },
+      "composite_score": 0.545335,
+      "runtime_seconds": 10.2574
+    }
+  },
+  "optimization_and_ablation": [
+    {
+      "experiment_name": "opt_baseline_lr5e4_bs64_g01",
+      "n_clusters": 3,
+      "finetune_lr": 0.0005,
+      "batch_size": 64,
+      "gamma_recon": 0.1,
+      "epochs_run": 200,
+      "converged": true,
+      "runtime_seconds": 8.3887,
+      "final_kl_loss": 0.0477,
+      "final_recon_mse": 0.01909,
+      "final_total_loss": 0.04961,
+      "silhouette_feature": 0.48023,
+      "davies_bouldin_feature": 0.847784,
+      "silhouette_latent": 0.879165,
+      "ari_vs_selected": 1.0
+    },
+    {
+      "experiment_name": "opt_high_lr1e3_bs64_g01",
+      "n_clusters": 3,
+      "finetune_lr": 0.001,
+      "batch_size": 64,
+      "gamma_recon": 0.1,
+      "epochs_run": 130,
+      "converged": true,
+      "runtime_seconds": 6.3719,
+      "final_kl_loss": 0.040167,
+      "final_recon_mse": 0.019408,
+      "final_total_loss": 0.042108,
+      "silhouette_feature": 0.504972,
+      "davies_bouldin_feature": 0.822865,
+      "silhouette_latent": 0.898635,
+      "ari_vs_selected": 0.922067
+    },
+    {
+      "experiment_name": "opt_pure_kl_lr5e4_bs32_g00",
+      "n_clusters": 3,
+      "finetune_lr": 0.0005,
+      "batch_size": 32,
+      "gamma_recon": 0.0,
+      "epochs_run": 180,
+      "converged": true,
+      "runtime_seconds": 14.9963,
+      "final_kl_loss": 0.034542,
+      "final_recon_mse": 1.776062,
+      "final_total_loss": 0.034542,
+      "silhouette_feature": 0.486103,
+      "davies_bouldin_feature": 0.842766,
+      "silhouette_latent": 0.917762,
+      "ari_vs_selected": 0.939381
+    },
+    {
+      "experiment_name": "ablation_gamma_0.00",
+      "n_clusters": 3,
+      "finetune_lr": 0.0005,
+      "batch_size": 64,
+      "gamma_recon": 0.0,
+      "epochs_run": 50,
+      "converged": true,
+      "runtime_seconds": 4.0674,
+      "final_kl_loss": 0.077486,
+      "final_recon_mse": 0.368347,
+      "final_total_loss": 0.077486,
+      "silhouette_feature": 0.52395,
+      "davies_bouldin_feature": 0.785087,
+      "silhouette_latent": 0.766181,
+      "ari_vs_selected": 0.86492
+    }
+  ],
+  "selected_model": {
+    "metrics_feature_space": {
+      "n_total": 853,
+      "n_valid_clustered": 853,
+      "n_clusters": 3,
+      "n_noise": 0,
+      "noise_ratio": 0.0,
+      "cluster_sizes": {
+        "0": 444,
+        "1": 240,
+        "2": 169
+      },
+      "min_cluster_share": 0.198124,
+      "max_cluster_share": 0.520516,
+      "valid_for_internal_metrics": true,
+      "reason": "ok",
+      "silhouette_score": 0.48023,
+      "davies_bouldin_index": 0.847784,
+      "calinski_harabasz_index": 969.6474
+    },
+    "metrics_latent_space": {
+      "n_total": 853,
+      "n_valid_clustered": 853,
+      "n_clusters": 3,
+      "n_noise": 0,
+      "noise_ratio": 0.0,
+      "cluster_sizes": {
+        "0": 444,
+        "1": 240,
+        "2": 169
+      },
+      "min_cluster_share": 0.198124,
+      "max_cluster_share": 0.520516,
+      "valid_for_internal_metrics": true,
+      "reason": "ok",
+      "silhouette_score": 0.879206,
+      "davies_bouldin_index": 0.203569,
+      "calinski_harabasz_index": 14934.6338
+    },
+    "finetune": {
+      "epochs_run": 200,
+      "converged": true,
+      "stop_reason": "delta_label (0.000000) < tol (0.001)",
+      "final_kl_loss": 0.047702,
+      "final_recon_mse": 0.019065,
+      "final_total_loss": 0.049608
+    }
+  }
+}

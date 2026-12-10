@@ -1,0 +1,22 @@
+{
+  "source_mode": "raw_annual_csvs",
+  "total_rows_loaded": 595676,
+  "schema_valid": true,
+  "coordinates_valid_wgs84": true,
+  "date_min": "2021-01-01",
+  "date_max": "2025-12-31",
+  "duplicate_count": 0,
+  "frp_summary_mw": {
+    "min": 0.0,
+    "median": 4.56,
+    "p95": 22.36,
+    "max": 983.6
+  },
+  "boundary_bounds": [
+    100.0249,
+    -1.1223,
+    103.8146,
+    2.9191
+  ],
+  "boundary_topology_valid": true
+}

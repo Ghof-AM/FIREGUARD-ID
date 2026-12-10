@@ -1,0 +1,11 @@
+source_id,dataset_name,availability_status,auth_required
+SRC-01,NASA FIRMS VIIRS NOAA-20 (JPSS-1),AVAILABLE,None for annual country archive CSVs (FIRMS_MAP_KEY only for live REST API)
+SRC-02,GADM 4.1 Indonesia Level-1 Boundary (Riau),AVAILABLE,None
+SRC-03,NASA FIRMS VIIRS S-NPP Archive (2021-2025 Overlap),AVAILABLE,FIRMS_MAP_KEY required for REST API download
+SRC-04,Open-Meteo ECMWF IFS Anchor Archive + ERA5-Land CDS Audit,AVAILABLE,None for Open-Meteo; CDS_API_KEY for Copernicus CDS API
+SRC-05,UCSB CHIRPS v3.0 Monthly Precipitation,AVAILABLE,None
+SRC-06,MODIS MOD13Q1 (NDVI) & MCD12Q1 (Land Cover),PARTIAL,None (ORNL REST)
+SRC-07,Copernicus DEM GLO-90,AVAILABLE,None
+SRC-08,Indonesian Peatland KHG & FEG (BIG Satu Peta),PARTIAL,None
+SRC-09,OpenStreetMap Road Network & Fire Stations,PARTIAL,None
+SRC-10,BPBD / Manggala Agni Facility & Fleet Inventory,SYNTHETIC,Official agency MOU required for actual inventory

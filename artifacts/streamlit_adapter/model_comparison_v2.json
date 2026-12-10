@@ -1,0 +1,80 @@
+{
+  "generated_at_utc": "2026-12-10T02:55:41.300769+00:00",
+  "experiments": [
+    {
+      "model_name": "K-Means",
+      "evaluation_scope": "Full 853 grid cells (0% noise)",
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 853,
+        "n_clusters": 3,
+        "n_noise": 0,
+        "noise_ratio": 0.0,
+        "cluster_sizes": {
+          "0": 329,
+          "1": 446,
+          "2": 78
+        },
+        "min_cluster_share": 0.091442,
+        "max_cluster_share": 0.52286,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.544178,
+        "davies_bouldin_index": 0.714354,
+        "calinski_harabasz_index": 1261.7152
+      }
+    },
+    {
+      "model_name": "HDBSCAN",
+      "evaluation_scope": "Non-noise core points (662/853)",
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 662,
+        "n_clusters": 8,
+        "n_noise": 191,
+        "noise_ratio": 0.223916,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 91,
+          "5": 30,
+          "6": 39,
+          "7": 38
+        },
+        "min_cluster_share": 0.045317,
+        "max_cluster_share": 0.376133,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.643293,
+        "davies_bouldin_index": 0.882913,
+        "calinski_harabasz_index": 1656.8603
+      }
+    },
+    {
+      "model_name": "Deep Embedded Clustering (DEC)",
+      "evaluation_scope": "Full 853 grid cells",
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 853,
+        "n_clusters": 3,
+        "n_noise": 0,
+        "noise_ratio": 0.0,
+        "cluster_sizes": {
+          "0": 444,
+          "1": 240,
+          "2": 169
+        },
+        "min_cluster_share": 0.198124,
+        "max_cluster_share": 0.520516,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.48023,
+        "davies_bouldin_index": 0.847784,
+        "calinski_harabasz_index": 969.6474,
+        "latent_silhouette_score": 0.879206
+      }
+    }
+  ]
+}

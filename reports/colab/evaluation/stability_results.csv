@@ -1,0 +1,4 @@
+model,protocol,mean_ari,min_ari,mean_nmi
+K-Means,5-seed pairwise rerun (full 853),1.0,1.0,1.0
+HDBSCAN,80% subsample vs full across 5 seeds,0.971355,0.965665,0.966928
+IDEC (DEC+Recon),5-seed pairwise full retraining (853),0.721743,0.577981,0.719514

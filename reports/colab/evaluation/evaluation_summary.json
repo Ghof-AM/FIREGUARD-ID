@@ -1,0 +1,136 @@
+{
+  "generated_at_utc": "2026-12-10T02:59:29.801392+00:00",
+  "artifact_manifest_verified": {
+    "manifest_status": "READY",
+    "n_tracked_files_verified": 24,
+    "sha256_all_valid": true,
+    "n_cells": 853,
+    "feature_order": [
+      "hotspot_density_km2",
+      "fire_days",
+      "active_years_count",
+      "frp_total_density_mw_km2"
+    ],
+    "kmeans_reload_prediction_exact_match": true,
+    "dec_reload_prediction_exact_match": true,
+    "dec_reload_recon_mse": 0.019065,
+    "streamlit_adapter_checks_passed": true
+  },
+  "cross_model_agreement": {
+    "kmeans_vs_dec_ari": 0.770002,
+    "kmeans_vs_dec_nmi": 0.71046,
+    "kmeans_vs_hdbscan_non_noise_ari": 0.351406,
+    "dec_vs_hdbscan_non_noise_ari": 0.351889
+  },
+  "posthoc_tier_concordance_pct": 87.34,
+  "hdbscan_noise_hotspot_pct": 79.06,
+  "representation_audit": {
+    "feature_space_silhouette": 0.48023,
+    "latent_space_silhouette": 0.879206,
+    "latent_vs_feature_inflation_delta": 0.398976,
+    "selected_gamma_0_1_recon_mse": 0.019065,
+    "assignment_confidence": {
+      "mean": 0.9297,
+      "median": 0.9501,
+      "min": 0.474,
+      "pct_below_0_5": 0.12
+    },
+    "ablation_comparison": [
+      {
+        "experiment_name": "opt_baseline_lr5e4_bs64_g01",
+        "n_clusters": 3,
+        "finetune_lr": 0.0005,
+        "batch_size": 64,
+        "gamma_recon": 0.1,
+        "epochs_run": 200,
+        "converged": true,
+        "runtime_seconds": 8.3887,
+        "final_kl_loss": 0.0477,
+        "final_recon_mse": 0.01909,
+        "final_total_loss": 0.04961,
+        "silhouette_feature": 0.48023,
+        "davies_bouldin_feature": 0.847784,
+        "silhouette_latent": 0.879165,
+        "ari_vs_selected": 1.0
+      },
+      {
+        "experiment_name": "opt_high_lr1e3_bs64_g01",
+        "n_clusters": 3,
+        "finetune_lr": 0.001,
+        "batch_size": 64,
+        "gamma_recon": 0.1,
+        "epochs_run": 130,
+        "converged": true,
+        "runtime_seconds": 6.3719,
+        "final_kl_loss": 0.040167,
+        "final_recon_mse": 0.019408,
+        "final_total_loss": 0.042108,
+        "silhouette_feature": 0.504972,
+        "davies_bouldin_feature": 0.822865,
+        "silhouette_latent": 0.898635,
+        "ari_vs_selected": 0.922067
+      },
+      {
+        "experiment_name": "opt_pure_kl_lr5e4_bs32_g00",
+        "n_clusters": 3,
+        "finetune_lr": 0.0005,
+        "batch_size": 32,
+        "gamma_recon": 0.0,
+        "epochs_run": 180,
+        "converged": true,
+        "runtime_seconds": 14.9963,
+        "final_kl_loss": 0.034542,
+        "final_recon_mse": 1.776062,
+        "final_total_loss": 0.034542,
+        "silhouette_feature": 0.486103,
+        "davies_bouldin_feature": 0.842766,
+        "silhouette_latent": 0.917762,
+        "ari_vs_selected": 0.939381
+      },
+      {
+        "experiment_name": "ablation_gamma_0.00",
+        "n_clusters": 3,
+        "finetune_lr": 0.0005,
+        "batch_size": 64,
+        "gamma_recon": 0.0,
+        "epochs_run": 50,
+        "converged": true,
+        "runtime_seconds": 4.0674,
+        "final_kl_loss": 0.077486,
+        "final_recon_mse": 0.368347,
+        "final_total_loss": 0.077486,
+        "silhouette_feature": 0.52395,
+        "davies_bouldin_feature": 0.785087,
+        "silhouette_latent": 0.766181,
+        "ari_vs_selected": 0.86492
+      }
+    ]
+  },
+  "decision_weights_design": {
+    "internal_quality_feature": 0.15,
+    "stability_reproducibility": 0.15,
+    "spatial_generalization": 0.15,
+    "spatial_coverage_100pct": 0.15,
+    "cluster_interpretability": 0.1,
+    "domain_plausibility": 0.1,
+    "operational_suitability": 0.15,
+    "computational_efficiency": 0.05
+  },
+  "model_roles": [
+    {
+      "model": "K-Means (k=3)",
+      "assigned_role": "Primary Operational Baseline",
+      "weighted_composite_score": 0.9139
+    },
+    {
+      "model": "HDBSCAN (15, 10, eom)",
+      "assigned_role": "Secondary Diagnostic Density & Anomaly Model",
+      "weighted_composite_score": 0.736
+    },
+    {
+      "model": "IDEC (k=3, gamma=0.1)",
+      "assigned_role": "Deep Representation Learning Benchmark",
+      "weighted_composite_score": 0.7429
+    }
+  ]
+}

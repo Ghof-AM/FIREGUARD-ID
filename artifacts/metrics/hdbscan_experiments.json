@@ -1,0 +1,5255 @@
+{
+  "model_family": "hdbscan",
+  "n_total_configs": 120,
+  "n_eligible_configs": 76,
+  "selected_configuration": {
+    "params": {
+      "min_cluster_size": 15,
+      "min_samples": 10,
+      "cluster_selection_method": "eom",
+      "cluster_selection_epsilon": 0.0,
+      "metric": "euclidean"
+    },
+    "runtime_seconds": 0.007,
+    "metrics": {
+      "n_total": 853,
+      "n_valid_clustered": 662,
+      "n_clusters": 8,
+      "n_noise": 191,
+      "noise_ratio": 0.223916,
+      "cluster_sizes": {
+        "0": 249,
+        "1": 46,
+        "2": 77,
+        "3": 92,
+        "4": 91,
+        "5": 30,
+        "6": 39,
+        "7": 38
+      },
+      "min_cluster_share": 0.045317,
+      "max_cluster_share": 0.376133,
+      "valid_for_internal_metrics": true,
+      "reason": "ok",
+      "silhouette_score": 0.643293,
+      "davies_bouldin_index": 0.882913,
+      "calinski_harabasz_index": 1656.8603
+    },
+    "spatial_coherence": {
+      "neighbor_concordance": 0.305707,
+      "random_baseline": 0.206862,
+      "coherence_lift": 1.4778,
+      "neighbor_pairs": 4030
+    },
+    "eligible": true,
+    "spatial_fold_mean_ari": 0.949771,
+    "composite_score": 0.804135,
+    "selected": true
+  },
+  "sweep_runs": [
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 3,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0075,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 708,
+        "n_clusters": 14,
+        "n_noise": 145,
+        "noise_ratio": 0.169988,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 15,
+          "2": 90,
+          "3": 93,
+          "4": 21,
+          "5": 10,
+          "6": 39,
+          "7": 59,
+          "8": 15,
+          "9": 20,
+          "10": 26,
+          "11": 23,
+          "12": 14,
+          "13": 34
+        },
+        "min_cluster_share": 0.014124,
+        "max_cluster_share": 0.351695,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.59152,
+        "davies_bouldin_index": 0.892978,
+        "calinski_harabasz_index": 911.0643
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.263624,
+        "random_baseline": 0.174958,
+        "coherence_lift": 1.5068,
+        "neighbor_pairs": 4514
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 3,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.007,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 778,
+        "n_clusters": 9,
+        "n_noise": 75,
+        "noise_ratio": 0.087925,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 15,
+          "2": 90,
+          "3": 110,
+          "4": 113,
+          "5": 93,
+          "6": 34,
+          "7": 59,
+          "8": 15
+        },
+        "min_cluster_share": 0.01928,
+        "max_cluster_share": 0.320051,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.522565,
+        "davies_bouldin_index": 1.133039,
+        "calinski_harabasz_index": 927.4475
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.267039,
+        "random_baseline": 0.179595,
+        "coherence_lift": 1.4869,
+        "neighbor_pairs": 5370
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 3,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0072,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 799,
+        "n_clusters": 7,
+        "n_noise": 54,
+        "noise_ratio": 0.063306,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 15,
+          "2": 87,
+          "3": 90,
+          "4": 110,
+          "5": 135,
+          "6": 113
+        },
+        "min_cluster_share": 0.018773,
+        "max_cluster_share": 0.31164,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.491355,
+        "davies_bouldin_index": 1.220341,
+        "calinski_harabasz_index": 882.2828
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.281636,
+        "random_baseline": 0.189519,
+        "coherence_lift": 1.4861,
+        "neighbor_pairs": 5674
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 3,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0071,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 600,
+        "n_clusters": 17,
+        "n_noise": 253,
+        "noise_ratio": 0.2966,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 15,
+          "2": 21,
+          "3": 10,
+          "4": 39,
+          "5": 15,
+          "6": 20,
+          "7": 26,
+          "8": 32,
+          "9": 19,
+          "10": 23,
+          "11": 22,
+          "12": 16,
+          "13": 14,
+          "14": 34,
+          "15": 14,
+          "16": 31
+        },
+        "min_cluster_share": 0.016667,
+        "max_cluster_share": 0.415,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.697336,
+        "davies_bouldin_index": 0.704052,
+        "calinski_harabasz_index": 2699.4492
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.292624,
+        "random_baseline": 0.196533,
+        "coherence_lift": 1.4889,
+        "neighbor_pairs": 3308
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 3,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0068,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 757,
+        "n_clusters": 10,
+        "n_noise": 96,
+        "noise_ratio": 0.112544,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 15,
+          "2": 90,
+          "3": 110,
+          "4": 113,
+          "5": 93,
+          "6": 34,
+          "7": 15,
+          "8": 22,
+          "9": 16
+        },
+        "min_cluster_share": 0.019815,
+        "max_cluster_share": 0.32893,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.523155,
+        "davies_bouldin_index": 1.058648,
+        "calinski_harabasz_index": 858.8545
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.272404,
+        "random_baseline": 0.184914,
+        "coherence_lift": 1.4731,
+        "neighbor_pairs": 5066
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 3,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0068,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 799,
+        "n_clusters": 7,
+        "n_noise": 54,
+        "noise_ratio": 0.063306,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 15,
+          "2": 87,
+          "3": 90,
+          "4": 110,
+          "5": 135,
+          "6": 113
+        },
+        "min_cluster_share": 0.018773,
+        "max_cluster_share": 0.31164,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.491355,
+        "davies_bouldin_index": 1.220341,
+        "calinski_harabasz_index": 882.2828
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.281636,
+        "random_baseline": 0.189519,
+        "coherence_lift": 1.4861,
+        "neighbor_pairs": 5674
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 5,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0072,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 693,
+        "n_clusters": 12,
+        "n_noise": 160,
+        "noise_ratio": 0.187573,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 14,
+          "2": 86,
+          "3": 93,
+          "4": 32,
+          "5": 59,
+          "6": 10,
+          "7": 39,
+          "8": 49,
+          "9": 23,
+          "10": 20,
+          "11": 19
+        },
+        "min_cluster_share": 0.01443,
+        "max_cluster_share": 0.359307,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.619874,
+        "davies_bouldin_index": 0.821711,
+        "calinski_harabasz_index": 1184.1206
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.278673,
+        "random_baseline": 0.183361,
+        "coherence_lift": 1.5198,
+        "neighbor_pairs": 4342
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 5,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0072,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 757,
+        "n_clusters": 9,
+        "n_noise": 96,
+        "noise_ratio": 0.112544,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 14,
+          "2": 86,
+          "3": 105,
+          "4": 109,
+          "5": 93,
+          "6": 32,
+          "7": 59,
+          "8": 10
+        },
+        "min_cluster_share": 0.01321,
+        "max_cluster_share": 0.32893,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.546677,
+        "davies_bouldin_index": 1.021232,
+        "calinski_harabasz_index": 1085.4841
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.274815,
+        "random_baseline": 0.184544,
+        "coherence_lift": 1.4892,
+        "neighbor_pairs": 5138
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 5,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0071,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 774,
+        "n_clusters": 7,
+        "n_noise": 79,
+        "noise_ratio": 0.092614,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 14,
+          "2": 79,
+          "3": 86,
+          "4": 105,
+          "5": 132,
+          "6": 109
+        },
+        "min_cluster_share": 0.018088,
+        "max_cluster_share": 0.321705,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.523455,
+        "davies_bouldin_index": 1.128551,
+        "calinski_harabasz_index": 1050.2505
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.288268,
+        "random_baseline": 0.193905,
+        "coherence_lift": 1.4866,
+        "neighbor_pairs": 5370
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 5,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.007,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 591,
+        "n_clusters": 15,
+        "n_noise": 262,
+        "noise_ratio": 0.307151,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 14,
+          "2": 32,
+          "3": 59,
+          "4": 10,
+          "5": 39,
+          "6": 23,
+          "7": 20,
+          "8": 19,
+          "9": 14,
+          "10": 31,
+          "11": 30,
+          "12": 12,
+          "13": 13,
+          "14": 26
+        },
+        "min_cluster_share": 0.01692,
+        "max_cluster_share": 0.42132,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.670248,
+        "davies_bouldin_index": 0.699074,
+        "calinski_harabasz_index": 1555.2626
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.310237,
+        "random_baseline": 0.208024,
+        "coherence_lift": 1.4913,
+        "neighbor_pairs": 3204
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 5,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0068,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 757,
+        "n_clusters": 9,
+        "n_noise": 96,
+        "noise_ratio": 0.112544,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 14,
+          "2": 86,
+          "3": 105,
+          "4": 109,
+          "5": 93,
+          "6": 32,
+          "7": 59,
+          "8": 10
+        },
+        "min_cluster_share": 0.01321,
+        "max_cluster_share": 0.32893,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.546677,
+        "davies_bouldin_index": 1.021232,
+        "calinski_harabasz_index": 1085.4841
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.274815,
+        "random_baseline": 0.184544,
+        "coherence_lift": 1.4892,
+        "neighbor_pairs": 5138
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 5,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0068,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 774,
+        "n_clusters": 7,
+        "n_noise": 79,
+        "noise_ratio": 0.092614,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 14,
+          "2": 79,
+          "3": 86,
+          "4": 105,
+          "5": 132,
+          "6": 109
+        },
+        "min_cluster_share": 0.018088,
+        "max_cluster_share": 0.321705,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.523455,
+        "davies_bouldin_index": 1.128551,
+        "calinski_harabasz_index": 1050.2505
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.288268,
+        "random_baseline": 0.193905,
+        "coherence_lift": 1.4866,
+        "neighbor_pairs": 5370
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 10,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0072,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 666,
+        "n_clusters": 10,
+        "n_noise": 187,
+        "noise_ratio": 0.219226,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 10,
+          "2": 46,
+          "3": 77,
+          "4": 92,
+          "5": 91,
+          "6": 30,
+          "7": 39,
+          "8": 20,
+          "9": 12
+        },
+        "min_cluster_share": 0.015015,
+        "max_cluster_share": 0.373874,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.641413,
+        "davies_bouldin_index": 0.816855,
+        "calinski_harabasz_index": 1436.371
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.301282,
+        "random_baseline": 0.202581,
+        "coherence_lift": 1.4872,
+        "neighbor_pairs": 4056
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 10,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0073,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 698,
+        "n_clusters": 8,
+        "n_noise": 155,
+        "noise_ratio": 0.181712,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 10,
+          "2": 46,
+          "3": 77,
+          "4": 92,
+          "5": 103,
+          "6": 91,
+          "7": 30
+        },
+        "min_cluster_share": 0.014327,
+        "max_cluster_share": 0.356734,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.615261,
+        "davies_bouldin_index": 0.922926,
+        "calinski_harabasz_index": 1595.2267
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.294118,
+        "random_baseline": 0.201969,
+        "coherence_lift": 1.4563,
+        "neighbor_pairs": 4420
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 10,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0072,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 704,
+        "n_clusters": 7,
+        "n_noise": 149,
+        "noise_ratio": 0.174678,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 10,
+          "2": 46,
+          "3": 77,
+          "4": 92,
+          "5": 127,
+          "6": 103
+        },
+        "min_cluster_share": 0.014205,
+        "max_cluster_share": 0.353693,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.608985,
+        "davies_bouldin_index": 0.968381,
+        "calinski_harabasz_index": 1704.113
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.303516,
+        "random_baseline": 0.21256,
+        "coherence_lift": 1.4279,
+        "neighbor_pairs": 4494
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 10,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0071,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 632,
+        "n_clusters": 11,
+        "n_noise": 221,
+        "noise_ratio": 0.259086,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 10,
+          "2": 46,
+          "3": 77,
+          "4": 91,
+          "5": 30,
+          "6": 39,
+          "7": 20,
+          "8": 12,
+          "9": 36,
+          "10": 22
+        },
+        "min_cluster_share": 0.015823,
+        "max_cluster_share": 0.393987,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.679347,
+        "davies_bouldin_index": 0.772204,
+        "calinski_harabasz_index": 1573.3056
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.308655,
+        "random_baseline": 0.20823,
+        "coherence_lift": 1.4823,
+        "neighbor_pairs": 3674
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 10,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.007,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 698,
+        "n_clusters": 8,
+        "n_noise": 155,
+        "noise_ratio": 0.181712,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 10,
+          "2": 46,
+          "3": 77,
+          "4": 92,
+          "5": 103,
+          "6": 91,
+          "7": 30
+        },
+        "min_cluster_share": 0.014327,
+        "max_cluster_share": 0.356734,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.615261,
+        "davies_bouldin_index": 0.922926,
+        "calinski_harabasz_index": 1595.2267
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.294118,
+        "random_baseline": 0.201969,
+        "coherence_lift": 1.4563,
+        "neighbor_pairs": 4420
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 10,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.007,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 704,
+        "n_clusters": 7,
+        "n_noise": 149,
+        "noise_ratio": 0.174678,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 10,
+          "2": 46,
+          "3": 77,
+          "4": 92,
+          "5": 127,
+          "6": 103
+        },
+        "min_cluster_share": 0.014205,
+        "max_cluster_share": 0.353693,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.608985,
+        "davies_bouldin_index": 0.968381,
+        "calinski_harabasz_index": 1704.113
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.303516,
+        "random_baseline": 0.21256,
+        "coherence_lift": 1.4279,
+        "neighbor_pairs": 4494
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 15,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0075,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 627,
+        "n_clusters": 8,
+        "n_noise": 226,
+        "noise_ratio": 0.264947,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 90,
+          "5": 27,
+          "6": 39,
+          "7": 32
+        },
+        "min_cluster_share": 0.043062,
+        "max_cluster_share": 0.397129,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.687963,
+        "davies_bouldin_index": 0.77433,
+        "calinski_harabasz_index": 2111.0485
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.324561,
+        "random_baseline": 0.220317,
+        "coherence_lift": 1.4732,
+        "neighbor_pairs": 3648
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 15,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0092,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 658,
+        "n_clusters": 7,
+        "n_noise": 195,
+        "noise_ratio": 0.228605,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 102,
+          "5": 90,
+          "6": 27
+        },
+        "min_cluster_share": 0.041033,
+        "max_cluster_share": 0.378419,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.650472,
+        "davies_bouldin_index": 0.883415,
+        "calinski_harabasz_index": 1983.9584
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.314861,
+        "random_baseline": 0.218198,
+        "coherence_lift": 1.443,
+        "neighbor_pairs": 3970
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.910678,
+      "composite_score": 0.724325,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 15,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0073,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 667,
+        "n_clusters": 6,
+        "n_noise": 186,
+        "noise_ratio": 0.218054,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 126,
+          "5": 102
+        },
+        "min_cluster_share": 0.056972,
+        "max_cluster_share": 0.373313,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.641213,
+        "davies_bouldin_index": 0.944282,
+        "calinski_harabasz_index": 2118.4161
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.323356,
+        "random_baseline": 0.22819,
+        "coherence_lift": 1.4171,
+        "neighbor_pairs": 4076
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.929302,
+      "composite_score": 0.686705,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 15,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.007,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 577,
+        "n_clusters": 9,
+        "n_noise": 276,
+        "noise_ratio": 0.323564,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 90,
+          "4": 27,
+          "5": 39,
+          "6": 32,
+          "7": 20,
+          "8": 17
+        },
+        "min_cluster_share": 0.029463,
+        "max_cluster_share": 0.431542,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.73364,
+        "davies_bouldin_index": 0.704216,
+        "calinski_harabasz_index": 2220.6633
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.349452,
+        "random_baseline": 0.23949,
+        "coherence_lift": 1.4592,
+        "neighbor_pairs": 3102
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 15,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0071,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 658,
+        "n_clusters": 7,
+        "n_noise": 195,
+        "noise_ratio": 0.228605,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 102,
+          "5": 90,
+          "6": 27
+        },
+        "min_cluster_share": 0.041033,
+        "max_cluster_share": 0.378419,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.650472,
+        "davies_bouldin_index": 0.883415,
+        "calinski_harabasz_index": 1983.9584
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.314861,
+        "random_baseline": 0.218198,
+        "coherence_lift": 1.443,
+        "neighbor_pairs": 3970
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.910678,
+      "composite_score": 0.724325,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 10,
+        "min_samples": 15,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0072,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 667,
+        "n_clusters": 6,
+        "n_noise": 186,
+        "noise_ratio": 0.218054,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 126,
+          "5": 102
+        },
+        "min_cluster_share": 0.056972,
+        "max_cluster_share": 0.373313,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.641213,
+        "davies_bouldin_index": 0.944282,
+        "calinski_harabasz_index": 2118.4161
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.323356,
+        "random_baseline": 0.22819,
+        "coherence_lift": 1.4171,
+        "neighbor_pairs": 4076
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.929302,
+      "composite_score": 0.686705,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 3,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0067,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 714,
+        "n_clusters": 12,
+        "n_noise": 139,
+        "noise_ratio": 0.162954,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 15,
+          "2": 90,
+          "3": 93,
+          "4": 34,
+          "5": 39,
+          "6": 59,
+          "7": 15,
+          "8": 20,
+          "9": 26,
+          "10": 51,
+          "11": 23
+        },
+        "min_cluster_share": 0.021008,
+        "max_cluster_share": 0.348739,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.598725,
+        "davies_bouldin_index": 0.873034,
+        "calinski_harabasz_index": 1059.8951
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.266899,
+        "random_baseline": 0.175686,
+        "coherence_lift": 1.5192,
+        "neighbor_pairs": 4586
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 3,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0066,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 778,
+        "n_clusters": 9,
+        "n_noise": 75,
+        "noise_ratio": 0.087925,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 15,
+          "2": 90,
+          "3": 110,
+          "4": 113,
+          "5": 93,
+          "6": 34,
+          "7": 59,
+          "8": 15
+        },
+        "min_cluster_share": 0.01928,
+        "max_cluster_share": 0.320051,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.522565,
+        "davies_bouldin_index": 1.133039,
+        "calinski_harabasz_index": 927.4475
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.267039,
+        "random_baseline": 0.179595,
+        "coherence_lift": 1.4869,
+        "neighbor_pairs": 5370
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 3,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0067,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 799,
+        "n_clusters": 7,
+        "n_noise": 54,
+        "noise_ratio": 0.063306,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 15,
+          "2": 87,
+          "3": 90,
+          "4": 110,
+          "5": 135,
+          "6": 113
+        },
+        "min_cluster_share": 0.018773,
+        "max_cluster_share": 0.31164,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.491355,
+        "davies_bouldin_index": 1.220341,
+        "calinski_harabasz_index": 882.2828
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.281636,
+        "random_baseline": 0.189519,
+        "coherence_lift": 1.4861,
+        "neighbor_pairs": 5674
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 3,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0066,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 654,
+        "n_clusters": 14,
+        "n_noise": 199,
+        "noise_ratio": 0.233294,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 15,
+          "2": 93,
+          "3": 34,
+          "4": 39,
+          "5": 15,
+          "6": 20,
+          "7": 26,
+          "8": 32,
+          "9": 19,
+          "10": 51,
+          "11": 23,
+          "12": 22,
+          "13": 16
+        },
+        "min_cluster_share": 0.022936,
+        "max_cluster_share": 0.380734,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.707989,
+        "davies_bouldin_index": 0.672525,
+        "calinski_harabasz_index": 3003.0096
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.27738,
+        "random_baseline": 0.187293,
+        "coherence_lift": 1.481,
+        "neighbor_pairs": 3908
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 3,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0068,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 757,
+        "n_clusters": 10,
+        "n_noise": 96,
+        "noise_ratio": 0.112544,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 15,
+          "2": 90,
+          "3": 110,
+          "4": 113,
+          "5": 93,
+          "6": 34,
+          "7": 15,
+          "8": 22,
+          "9": 16
+        },
+        "min_cluster_share": 0.019815,
+        "max_cluster_share": 0.32893,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.523155,
+        "davies_bouldin_index": 1.058648,
+        "calinski_harabasz_index": 858.8545
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.272404,
+        "random_baseline": 0.184914,
+        "coherence_lift": 1.4731,
+        "neighbor_pairs": 5066
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 3,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0065,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 799,
+        "n_clusters": 7,
+        "n_noise": 54,
+        "noise_ratio": 0.063306,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 15,
+          "2": 87,
+          "3": 90,
+          "4": 110,
+          "5": 135,
+          "6": 113
+        },
+        "min_cluster_share": 0.018773,
+        "max_cluster_share": 0.31164,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.491355,
+        "davies_bouldin_index": 1.220341,
+        "calinski_harabasz_index": 882.2828
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.281636,
+        "random_baseline": 0.189519,
+        "coherence_lift": 1.4861,
+        "neighbor_pairs": 5674
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 5,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0068,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 689,
+        "n_clusters": 10,
+        "n_noise": 164,
+        "noise_ratio": 0.192263,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 93,
+          "4": 32,
+          "5": 39,
+          "6": 49,
+          "7": 23,
+          "8": 20,
+          "9": 19
+        },
+        "min_cluster_share": 0.027576,
+        "max_cluster_share": 0.361393,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.597998,
+        "davies_bouldin_index": 0.883639,
+        "calinski_harabasz_index": 735.7115
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.29059,
+        "random_baseline": 0.190687,
+        "coherence_lift": 1.5239,
+        "neighbor_pairs": 4336
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 5,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0067,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 753,
+        "n_clusters": 7,
+        "n_noise": 100,
+        "noise_ratio": 0.117233,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 109,
+          "5": 93,
+          "6": 32
+        },
+        "min_cluster_share": 0.042497,
+        "max_cluster_share": 0.330677,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.527393,
+        "davies_bouldin_index": 1.163189,
+        "calinski_harabasz_index": 864.9754
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.28577,
+        "random_baseline": 0.190856,
+        "coherence_lift": 1.4973,
+        "neighbor_pairs": 5116
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.941928,
+      "composite_score": 0.453417,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 5,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0066,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 760,
+        "n_clusters": 6,
+        "n_noise": 93,
+        "noise_ratio": 0.109027,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 132,
+          "5": 109
+        },
+        "min_cluster_share": 0.103947,
+        "max_cluster_share": 0.327632,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.520434,
+        "davies_bouldin_index": 1.24812,
+        "calinski_harabasz_index": 983.6535
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.295088,
+        "random_baseline": 0.200776,
+        "coherence_lift": 1.4697,
+        "neighbor_pairs": 5212
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.956528,
+      "composite_score": 0.395944,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 5,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0065,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 689,
+        "n_clusters": 10,
+        "n_noise": 164,
+        "noise_ratio": 0.192263,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 93,
+          "4": 32,
+          "5": 39,
+          "6": 49,
+          "7": 23,
+          "8": 20,
+          "9": 19
+        },
+        "min_cluster_share": 0.027576,
+        "max_cluster_share": 0.361393,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.597998,
+        "davies_bouldin_index": 0.883639,
+        "calinski_harabasz_index": 735.7115
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.29059,
+        "random_baseline": 0.190687,
+        "coherence_lift": 1.5239,
+        "neighbor_pairs": 4336
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 5,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0067,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 753,
+        "n_clusters": 7,
+        "n_noise": 100,
+        "noise_ratio": 0.117233,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 109,
+          "5": 93,
+          "6": 32
+        },
+        "min_cluster_share": 0.042497,
+        "max_cluster_share": 0.330677,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.527393,
+        "davies_bouldin_index": 1.163189,
+        "calinski_harabasz_index": 864.9754
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.28577,
+        "random_baseline": 0.190856,
+        "coherence_lift": 1.4973,
+        "neighbor_pairs": 5116
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.941928,
+      "composite_score": 0.453417,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 5,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0066,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 760,
+        "n_clusters": 6,
+        "n_noise": 93,
+        "noise_ratio": 0.109027,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 132,
+          "5": 109
+        },
+        "min_cluster_share": 0.103947,
+        "max_cluster_share": 0.327632,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.520434,
+        "davies_bouldin_index": 1.24812,
+        "calinski_harabasz_index": 983.6535
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.295088,
+        "random_baseline": 0.200776,
+        "coherence_lift": 1.4697,
+        "neighbor_pairs": 5212
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.956528,
+      "composite_score": 0.395944,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 10,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.007,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 662,
+        "n_clusters": 8,
+        "n_noise": 191,
+        "noise_ratio": 0.223916,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 91,
+          "5": 30,
+          "6": 39,
+          "7": 38
+        },
+        "min_cluster_share": 0.045317,
+        "max_cluster_share": 0.376133,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.643293,
+        "davies_bouldin_index": 0.882913,
+        "calinski_harabasz_index": 1656.8603
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.305707,
+        "random_baseline": 0.206862,
+        "coherence_lift": 1.4778,
+        "neighbor_pairs": 4030
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.949771,
+      "composite_score": 0.804135,
+      "selected": true
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 10,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0075,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 688,
+        "n_clusters": 7,
+        "n_noise": 165,
+        "noise_ratio": 0.193435,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 103,
+          "5": 91,
+          "6": 30
+        },
+        "min_cluster_share": 0.043605,
+        "max_cluster_share": 0.361919,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.614854,
+        "davies_bouldin_index": 0.989908,
+        "calinski_harabasz_index": 1671.9101
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.3013,
+        "random_baseline": 0.207671,
+        "coherence_lift": 1.4508,
+        "neighbor_pairs": 4308
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.941753,
+      "composite_score": 0.658684,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 10,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0073,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 694,
+        "n_clusters": 6,
+        "n_noise": 159,
+        "noise_ratio": 0.186401,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 127,
+          "5": 103
+        },
+        "min_cluster_share": 0.066282,
+        "max_cluster_share": 0.35879,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.608491,
+        "davies_bouldin_index": 1.054102,
+        "calinski_harabasz_index": 1833.0077
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.310817,
+        "random_baseline": 0.218522,
+        "coherence_lift": 1.4224,
+        "neighbor_pairs": 4382
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.964539,
+      "composite_score": 0.629171,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 10,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0069,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 628,
+        "n_clusters": 9,
+        "n_noise": 225,
+        "noise_ratio": 0.263775,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 91,
+          "4": 30,
+          "5": 39,
+          "6": 38,
+          "7": 36,
+          "8": 22
+        },
+        "min_cluster_share": 0.035032,
+        "max_cluster_share": 0.396497,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.675476,
+        "davies_bouldin_index": 0.806363,
+        "calinski_harabasz_index": 1756.2388
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.31291,
+        "random_baseline": 0.212919,
+        "coherence_lift": 1.4696,
+        "neighbor_pairs": 3656
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 10,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0069,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 688,
+        "n_clusters": 7,
+        "n_noise": 165,
+        "noise_ratio": 0.193435,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 103,
+          "5": 91,
+          "6": 30
+        },
+        "min_cluster_share": 0.043605,
+        "max_cluster_share": 0.361919,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.614854,
+        "davies_bouldin_index": 0.989908,
+        "calinski_harabasz_index": 1671.9101
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.3013,
+        "random_baseline": 0.207671,
+        "coherence_lift": 1.4508,
+        "neighbor_pairs": 4308
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.941753,
+      "composite_score": 0.658684,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 10,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0069,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 694,
+        "n_clusters": 6,
+        "n_noise": 159,
+        "noise_ratio": 0.186401,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 127,
+          "5": 103
+        },
+        "min_cluster_share": 0.066282,
+        "max_cluster_share": 0.35879,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.608491,
+        "davies_bouldin_index": 1.054102,
+        "calinski_harabasz_index": 1833.0077
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.310817,
+        "random_baseline": 0.218522,
+        "coherence_lift": 1.4224,
+        "neighbor_pairs": 4382
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.964539,
+      "composite_score": 0.629171,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 15,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0074,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 627,
+        "n_clusters": 8,
+        "n_noise": 226,
+        "noise_ratio": 0.264947,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 90,
+          "5": 27,
+          "6": 39,
+          "7": 32
+        },
+        "min_cluster_share": 0.043062,
+        "max_cluster_share": 0.397129,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.687963,
+        "davies_bouldin_index": 0.77433,
+        "calinski_harabasz_index": 2111.0485
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.324561,
+        "random_baseline": 0.220317,
+        "coherence_lift": 1.4732,
+        "neighbor_pairs": 3648
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 15,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0075,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 658,
+        "n_clusters": 7,
+        "n_noise": 195,
+        "noise_ratio": 0.228605,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 102,
+          "5": 90,
+          "6": 27
+        },
+        "min_cluster_share": 0.041033,
+        "max_cluster_share": 0.378419,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.650472,
+        "davies_bouldin_index": 0.883415,
+        "calinski_harabasz_index": 1983.9584
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.314861,
+        "random_baseline": 0.218198,
+        "coherence_lift": 1.443,
+        "neighbor_pairs": 3970
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.905179,
+      "composite_score": 0.714969,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 15,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0075,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 667,
+        "n_clusters": 6,
+        "n_noise": 186,
+        "noise_ratio": 0.218054,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 126,
+          "5": 102
+        },
+        "min_cluster_share": 0.056972,
+        "max_cluster_share": 0.373313,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.641213,
+        "davies_bouldin_index": 0.944282,
+        "calinski_harabasz_index": 2118.4161
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.323356,
+        "random_baseline": 0.22819,
+        "coherence_lift": 1.4171,
+        "neighbor_pairs": 4076
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.929302,
+      "composite_score": 0.686705,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 15,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0074,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 577,
+        "n_clusters": 9,
+        "n_noise": 276,
+        "noise_ratio": 0.323564,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 90,
+          "4": 27,
+          "5": 39,
+          "6": 32,
+          "7": 20,
+          "8": 17
+        },
+        "min_cluster_share": 0.029463,
+        "max_cluster_share": 0.431542,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.73364,
+        "davies_bouldin_index": 0.704216,
+        "calinski_harabasz_index": 2220.6633
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.349452,
+        "random_baseline": 0.23949,
+        "coherence_lift": 1.4592,
+        "neighbor_pairs": 3102
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 15,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0071,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 658,
+        "n_clusters": 7,
+        "n_noise": 195,
+        "noise_ratio": 0.228605,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 102,
+          "5": 90,
+          "6": 27
+        },
+        "min_cluster_share": 0.041033,
+        "max_cluster_share": 0.378419,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.650472,
+        "davies_bouldin_index": 0.883415,
+        "calinski_harabasz_index": 1983.9584
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.314861,
+        "random_baseline": 0.218198,
+        "coherence_lift": 1.443,
+        "neighbor_pairs": 3970
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.905179,
+      "composite_score": 0.714969,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 15,
+        "min_samples": 15,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0073,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 667,
+        "n_clusters": 6,
+        "n_noise": 186,
+        "noise_ratio": 0.218054,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 126,
+          "5": 102
+        },
+        "min_cluster_share": 0.056972,
+        "max_cluster_share": 0.373313,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.641213,
+        "davies_bouldin_index": 0.944282,
+        "calinski_harabasz_index": 2118.4161
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.323356,
+        "random_baseline": 0.22819,
+        "coherence_lift": 1.4171,
+        "neighbor_pairs": 4076
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.929302,
+      "composite_score": 0.686705,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 3,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0067,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 712,
+        "n_clusters": 10,
+        "n_noise": 141,
+        "noise_ratio": 0.165299,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 93,
+          "4": 34,
+          "5": 39,
+          "6": 20,
+          "7": 26,
+          "8": 51,
+          "9": 23
+        },
+        "min_cluster_share": 0.02809,
+        "max_cluster_share": 0.349719,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.569883,
+        "davies_bouldin_index": 0.913962,
+        "calinski_harabasz_index": 627.8349
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.282241,
+        "random_baseline": 0.183851,
+        "coherence_lift": 1.5352,
+        "neighbor_pairs": 4606
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 3,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0065,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 776,
+        "n_clusters": 7,
+        "n_noise": 77,
+        "noise_ratio": 0.09027,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 110,
+          "4": 113,
+          "5": 93,
+          "6": 34
+        },
+        "min_cluster_share": 0.043814,
+        "max_cluster_share": 0.320876,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.497793,
+        "davies_bouldin_index": 1.262261,
+        "calinski_harabasz_index": 727.0684
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.280148,
+        "random_baseline": 0.186563,
+        "coherence_lift": 1.5016,
+        "neighbor_pairs": 5390
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.962346,
+      "composite_score": 0.397788,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 3,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0065,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 784,
+        "n_clusters": 6,
+        "n_noise": 69,
+        "noise_ratio": 0.080891,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 110,
+          "4": 135,
+          "5": 113
+        },
+        "min_cluster_share": 0.110969,
+        "max_cluster_share": 0.317602,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.48969,
+        "davies_bouldin_index": 1.347074,
+        "calinski_harabasz_index": 831.2313
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.289139,
+        "random_baseline": 0.196474,
+        "coherence_lift": 1.4716,
+        "neighbor_pairs": 5506
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.97358,
+      "composite_score": 0.326533,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 3,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0064,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 712,
+        "n_clusters": 10,
+        "n_noise": 141,
+        "noise_ratio": 0.165299,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 93,
+          "4": 34,
+          "5": 39,
+          "6": 20,
+          "7": 26,
+          "8": 51,
+          "9": 23
+        },
+        "min_cluster_share": 0.02809,
+        "max_cluster_share": 0.349719,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.569883,
+        "davies_bouldin_index": 0.913962,
+        "calinski_harabasz_index": 627.8349
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.282241,
+        "random_baseline": 0.183851,
+        "coherence_lift": 1.5352,
+        "neighbor_pairs": 4606
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 3,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0063,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 776,
+        "n_clusters": 7,
+        "n_noise": 77,
+        "noise_ratio": 0.09027,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 110,
+          "4": 113,
+          "5": 93,
+          "6": 34
+        },
+        "min_cluster_share": 0.043814,
+        "max_cluster_share": 0.320876,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.497793,
+        "davies_bouldin_index": 1.262261,
+        "calinski_harabasz_index": 727.0684
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.280148,
+        "random_baseline": 0.186563,
+        "coherence_lift": 1.5016,
+        "neighbor_pairs": 5390
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.962346,
+      "composite_score": 0.397788,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 3,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0063,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 784,
+        "n_clusters": 6,
+        "n_noise": 69,
+        "noise_ratio": 0.080891,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 110,
+          "4": 135,
+          "5": 113
+        },
+        "min_cluster_share": 0.110969,
+        "max_cluster_share": 0.317602,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.48969,
+        "davies_bouldin_index": 1.347074,
+        "calinski_harabasz_index": 831.2313
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.289139,
+        "random_baseline": 0.196474,
+        "coherence_lift": 1.4716,
+        "neighbor_pairs": 5506
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.97358,
+      "composite_score": 0.326533,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 5,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0067,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 737,
+        "n_clusters": 8,
+        "n_noise": 116,
+        "noise_ratio": 0.135991,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 93,
+          "5": 32,
+          "6": 39,
+          "7": 54
+        },
+        "min_cluster_share": 0.043419,
+        "max_cluster_share": 0.337856,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.540821,
+        "davies_bouldin_index": 1.068399,
+        "calinski_harabasz_index": 801.7203
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.281478,
+        "random_baseline": 0.185528,
+        "coherence_lift": 1.5172,
+        "neighbor_pairs": 4924
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.933095,
+      "composite_score": 0.525765,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 5,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0066,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 753,
+        "n_clusters": 7,
+        "n_noise": 100,
+        "noise_ratio": 0.117233,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 109,
+          "5": 93,
+          "6": 32
+        },
+        "min_cluster_share": 0.042497,
+        "max_cluster_share": 0.330677,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.527393,
+        "davies_bouldin_index": 1.163189,
+        "calinski_harabasz_index": 864.9754
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.28577,
+        "random_baseline": 0.190856,
+        "coherence_lift": 1.4973,
+        "neighbor_pairs": 5116
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.93491,
+      "composite_score": 0.441476,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 5,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0066,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 760,
+        "n_clusters": 6,
+        "n_noise": 93,
+        "noise_ratio": 0.109027,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 132,
+          "5": 109
+        },
+        "min_cluster_share": 0.103947,
+        "max_cluster_share": 0.327632,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.520434,
+        "davies_bouldin_index": 1.24812,
+        "calinski_harabasz_index": 983.6535
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.295088,
+        "random_baseline": 0.200776,
+        "coherence_lift": 1.4697,
+        "neighbor_pairs": 5212
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.960087,
+      "composite_score": 0.401999,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 5,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0064,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 704,
+        "n_clusters": 9,
+        "n_noise": 149,
+        "noise_ratio": 0.174678,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 93,
+          "4": 32,
+          "5": 39,
+          "6": 54,
+          "7": 49,
+          "8": 23
+        },
+        "min_cluster_share": 0.03267,
+        "max_cluster_share": 0.353693,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.579219,
+        "davies_bouldin_index": 0.930971,
+        "calinski_harabasz_index": 823.4436
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.284257,
+        "random_baseline": 0.186996,
+        "coherence_lift": 1.5201,
+        "neighbor_pairs": 4510
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.892291,
+      "composite_score": 0.571978,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 5,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0064,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 753,
+        "n_clusters": 7,
+        "n_noise": 100,
+        "noise_ratio": 0.117233,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 109,
+          "5": 93,
+          "6": 32
+        },
+        "min_cluster_share": 0.042497,
+        "max_cluster_share": 0.330677,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.527393,
+        "davies_bouldin_index": 1.163189,
+        "calinski_harabasz_index": 864.9754
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.28577,
+        "random_baseline": 0.190856,
+        "coherence_lift": 1.4973,
+        "neighbor_pairs": 5116
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.93491,
+      "composite_score": 0.441476,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 5,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0064,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 760,
+        "n_clusters": 6,
+        "n_noise": 93,
+        "noise_ratio": 0.109027,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 132,
+          "5": 109
+        },
+        "min_cluster_share": 0.103947,
+        "max_cluster_share": 0.327632,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.520434,
+        "davies_bouldin_index": 1.24812,
+        "calinski_harabasz_index": 983.6535
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.295088,
+        "random_baseline": 0.200776,
+        "coherence_lift": 1.4697,
+        "neighbor_pairs": 5212
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.960087,
+      "composite_score": 0.401999,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 10,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0069,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 662,
+        "n_clusters": 8,
+        "n_noise": 191,
+        "noise_ratio": 0.223916,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 91,
+          "5": 30,
+          "6": 39,
+          "7": 38
+        },
+        "min_cluster_share": 0.045317,
+        "max_cluster_share": 0.376133,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.643293,
+        "davies_bouldin_index": 0.882913,
+        "calinski_harabasz_index": 1656.8603
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.305707,
+        "random_baseline": 0.206862,
+        "coherence_lift": 1.4778,
+        "neighbor_pairs": 4030
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.945447,
+      "composite_score": 0.796778,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 10,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0072,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 688,
+        "n_clusters": 7,
+        "n_noise": 165,
+        "noise_ratio": 0.193435,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 103,
+          "5": 91,
+          "6": 30
+        },
+        "min_cluster_share": 0.043605,
+        "max_cluster_share": 0.361919,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.614854,
+        "davies_bouldin_index": 0.989908,
+        "calinski_harabasz_index": 1671.9101
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.3013,
+        "random_baseline": 0.207671,
+        "coherence_lift": 1.4508,
+        "neighbor_pairs": 4308
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.937208,
+      "composite_score": 0.650951,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 10,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0069,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 694,
+        "n_clusters": 6,
+        "n_noise": 159,
+        "noise_ratio": 0.186401,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 127,
+          "5": 103
+        },
+        "min_cluster_share": 0.066282,
+        "max_cluster_share": 0.35879,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.608491,
+        "davies_bouldin_index": 1.054102,
+        "calinski_harabasz_index": 1833.0077
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.310817,
+        "random_baseline": 0.218522,
+        "coherence_lift": 1.4224,
+        "neighbor_pairs": 4382
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.964539,
+      "composite_score": 0.629171,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 10,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0067,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 628,
+        "n_clusters": 9,
+        "n_noise": 225,
+        "noise_ratio": 0.263775,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 91,
+          "4": 30,
+          "5": 39,
+          "6": 38,
+          "7": 36,
+          "8": 22
+        },
+        "min_cluster_share": 0.035032,
+        "max_cluster_share": 0.396497,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.675476,
+        "davies_bouldin_index": 0.806363,
+        "calinski_harabasz_index": 1756.2388
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.31291,
+        "random_baseline": 0.212919,
+        "coherence_lift": 1.4696,
+        "neighbor_pairs": 3656
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 10,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0069,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 688,
+        "n_clusters": 7,
+        "n_noise": 165,
+        "noise_ratio": 0.193435,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 103,
+          "5": 91,
+          "6": 30
+        },
+        "min_cluster_share": 0.043605,
+        "max_cluster_share": 0.361919,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.614854,
+        "davies_bouldin_index": 0.989908,
+        "calinski_harabasz_index": 1671.9101
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.3013,
+        "random_baseline": 0.207671,
+        "coherence_lift": 1.4508,
+        "neighbor_pairs": 4308
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.937208,
+      "composite_score": 0.650951,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 10,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0067,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 694,
+        "n_clusters": 6,
+        "n_noise": 159,
+        "noise_ratio": 0.186401,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 127,
+          "5": 103
+        },
+        "min_cluster_share": 0.066282,
+        "max_cluster_share": 0.35879,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.608491,
+        "davies_bouldin_index": 1.054102,
+        "calinski_harabasz_index": 1833.0077
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.310817,
+        "random_baseline": 0.218522,
+        "coherence_lift": 1.4224,
+        "neighbor_pairs": 4382
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.964539,
+      "composite_score": 0.629171,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 15,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0077,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 627,
+        "n_clusters": 8,
+        "n_noise": 226,
+        "noise_ratio": 0.264947,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 90,
+          "5": 27,
+          "6": 39,
+          "7": 32
+        },
+        "min_cluster_share": 0.043062,
+        "max_cluster_share": 0.397129,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.687963,
+        "davies_bouldin_index": 0.77433,
+        "calinski_harabasz_index": 2111.0485
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.324561,
+        "random_baseline": 0.220317,
+        "coherence_lift": 1.4732,
+        "neighbor_pairs": 3648
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 15,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0072,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 658,
+        "n_clusters": 7,
+        "n_noise": 195,
+        "noise_ratio": 0.228605,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 102,
+          "5": 90,
+          "6": 27
+        },
+        "min_cluster_share": 0.041033,
+        "max_cluster_share": 0.378419,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.650472,
+        "davies_bouldin_index": 0.883415,
+        "calinski_harabasz_index": 1983.9584
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.314861,
+        "random_baseline": 0.218198,
+        "coherence_lift": 1.443,
+        "neighbor_pairs": 3970
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.895836,
+      "composite_score": 0.699072,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 15,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0073,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 667,
+        "n_clusters": 6,
+        "n_noise": 186,
+        "noise_ratio": 0.218054,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 126,
+          "5": 102
+        },
+        "min_cluster_share": 0.056972,
+        "max_cluster_share": 0.373313,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.641213,
+        "davies_bouldin_index": 0.944282,
+        "calinski_harabasz_index": 2118.4161
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.323356,
+        "random_baseline": 0.22819,
+        "coherence_lift": 1.4171,
+        "neighbor_pairs": 4076
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.929302,
+      "composite_score": 0.686705,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 15,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0072,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 627,
+        "n_clusters": 8,
+        "n_noise": 226,
+        "noise_ratio": 0.264947,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 90,
+          "5": 27,
+          "6": 39,
+          "7": 32
+        },
+        "min_cluster_share": 0.043062,
+        "max_cluster_share": 0.397129,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.687963,
+        "davies_bouldin_index": 0.77433,
+        "calinski_harabasz_index": 2111.0485
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.324561,
+        "random_baseline": 0.220317,
+        "coherence_lift": 1.4732,
+        "neighbor_pairs": 3648
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 15,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.007,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 658,
+        "n_clusters": 7,
+        "n_noise": 195,
+        "noise_ratio": 0.228605,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 102,
+          "5": 90,
+          "6": 27
+        },
+        "min_cluster_share": 0.041033,
+        "max_cluster_share": 0.378419,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.650472,
+        "davies_bouldin_index": 0.883415,
+        "calinski_harabasz_index": 1983.9584
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.314861,
+        "random_baseline": 0.218198,
+        "coherence_lift": 1.443,
+        "neighbor_pairs": 3970
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.895836,
+      "composite_score": 0.699072,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 20,
+        "min_samples": 15,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0071,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 667,
+        "n_clusters": 6,
+        "n_noise": 186,
+        "noise_ratio": 0.218054,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 126,
+          "5": 102
+        },
+        "min_cluster_share": 0.056972,
+        "max_cluster_share": 0.373313,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.641213,
+        "davies_bouldin_index": 0.944282,
+        "calinski_harabasz_index": 2118.4161
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.323356,
+        "random_baseline": 0.22819,
+        "coherence_lift": 1.4171,
+        "neighbor_pairs": 4076
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.929302,
+      "composite_score": 0.686705,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 3,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0065,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 763,
+        "n_clusters": 8,
+        "n_noise": 90,
+        "noise_ratio": 0.10551,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 110,
+          "4": 93,
+          "5": 34,
+          "6": 39,
+          "7": 61
+        },
+        "min_cluster_share": 0.044561,
+        "max_cluster_share": 0.326343,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.509765,
+        "davies_bouldin_index": 1.146699,
+        "calinski_harabasz_index": 682.5613
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.272104,
+        "random_baseline": 0.180046,
+        "coherence_lift": 1.5113,
+        "neighbor_pairs": 5248
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.919968,
+      "composite_score": 0.403007,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 3,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0065,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 776,
+        "n_clusters": 7,
+        "n_noise": 77,
+        "noise_ratio": 0.09027,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 110,
+          "4": 113,
+          "5": 93,
+          "6": 34
+        },
+        "min_cluster_share": 0.043814,
+        "max_cluster_share": 0.320876,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.497793,
+        "davies_bouldin_index": 1.262261,
+        "calinski_harabasz_index": 727.0684
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.280148,
+        "random_baseline": 0.186563,
+        "coherence_lift": 1.5016,
+        "neighbor_pairs": 5390
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.938999,
+      "composite_score": 0.358065,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 3,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0064,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 784,
+        "n_clusters": 6,
+        "n_noise": 69,
+        "noise_ratio": 0.080891,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 110,
+          "4": 135,
+          "5": 113
+        },
+        "min_cluster_share": 0.110969,
+        "max_cluster_share": 0.317602,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.48969,
+        "davies_bouldin_index": 1.347074,
+        "calinski_harabasz_index": 831.2313
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.289139,
+        "random_baseline": 0.196474,
+        "coherence_lift": 1.4716,
+        "neighbor_pairs": 5506
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.970244,
+      "composite_score": 0.320858,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 3,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0064,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 763,
+        "n_clusters": 8,
+        "n_noise": 90,
+        "noise_ratio": 0.10551,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 110,
+          "4": 93,
+          "5": 34,
+          "6": 39,
+          "7": 61
+        },
+        "min_cluster_share": 0.044561,
+        "max_cluster_share": 0.326343,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.509765,
+        "davies_bouldin_index": 1.146699,
+        "calinski_harabasz_index": 682.5613
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.272104,
+        "random_baseline": 0.180046,
+        "coherence_lift": 1.5113,
+        "neighbor_pairs": 5248
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.919968,
+      "composite_score": 0.403007,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 3,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0064,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 776,
+        "n_clusters": 7,
+        "n_noise": 77,
+        "noise_ratio": 0.09027,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 110,
+          "4": 113,
+          "5": 93,
+          "6": 34
+        },
+        "min_cluster_share": 0.043814,
+        "max_cluster_share": 0.320876,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.497793,
+        "davies_bouldin_index": 1.262261,
+        "calinski_harabasz_index": 727.0684
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.280148,
+        "random_baseline": 0.186563,
+        "coherence_lift": 1.5016,
+        "neighbor_pairs": 5390
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.938999,
+      "composite_score": 0.358065,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 3,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0064,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 784,
+        "n_clusters": 6,
+        "n_noise": 69,
+        "noise_ratio": 0.080891,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 110,
+          "4": 135,
+          "5": 113
+        },
+        "min_cluster_share": 0.110969,
+        "max_cluster_share": 0.317602,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.48969,
+        "davies_bouldin_index": 1.347074,
+        "calinski_harabasz_index": 831.2313
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.289139,
+        "random_baseline": 0.196474,
+        "coherence_lift": 1.4716,
+        "neighbor_pairs": 5506
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.970244,
+      "composite_score": 0.320858,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 5,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0066,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 737,
+        "n_clusters": 8,
+        "n_noise": 116,
+        "noise_ratio": 0.135991,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 93,
+          "5": 32,
+          "6": 39,
+          "7": 54
+        },
+        "min_cluster_share": 0.043419,
+        "max_cluster_share": 0.337856,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.540821,
+        "davies_bouldin_index": 1.068399,
+        "calinski_harabasz_index": 801.7203
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.281478,
+        "random_baseline": 0.185528,
+        "coherence_lift": 1.5172,
+        "neighbor_pairs": 4924
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.881895,
+      "composite_score": 0.438653,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 5,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0066,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 753,
+        "n_clusters": 7,
+        "n_noise": 100,
+        "noise_ratio": 0.117233,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 109,
+          "5": 93,
+          "6": 32
+        },
+        "min_cluster_share": 0.042497,
+        "max_cluster_share": 0.330677,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.527393,
+        "davies_bouldin_index": 1.163189,
+        "calinski_harabasz_index": 864.9754
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.28577,
+        "random_baseline": 0.190856,
+        "coherence_lift": 1.4973,
+        "neighbor_pairs": 5116
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.914866,
+      "composite_score": 0.407373,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 5,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0067,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 760,
+        "n_clusters": 6,
+        "n_noise": 93,
+        "noise_ratio": 0.109027,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 132,
+          "5": 109
+        },
+        "min_cluster_share": 0.103947,
+        "max_cluster_share": 0.327632,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.520434,
+        "davies_bouldin_index": 1.24812,
+        "calinski_harabasz_index": 983.6535
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.295088,
+        "random_baseline": 0.200776,
+        "coherence_lift": 1.4697,
+        "neighbor_pairs": 5212
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.954638,
+      "composite_score": 0.392728,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 5,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0067,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 737,
+        "n_clusters": 8,
+        "n_noise": 116,
+        "noise_ratio": 0.135991,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 93,
+          "5": 32,
+          "6": 39,
+          "7": 54
+        },
+        "min_cluster_share": 0.043419,
+        "max_cluster_share": 0.337856,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.540821,
+        "davies_bouldin_index": 1.068399,
+        "calinski_harabasz_index": 801.7203
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.281478,
+        "random_baseline": 0.185528,
+        "coherence_lift": 1.5172,
+        "neighbor_pairs": 4924
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.891285,
+      "composite_score": 0.454629,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 5,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0069,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 753,
+        "n_clusters": 7,
+        "n_noise": 100,
+        "noise_ratio": 0.117233,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 109,
+          "5": 93,
+          "6": 32
+        },
+        "min_cluster_share": 0.042497,
+        "max_cluster_share": 0.330677,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.527393,
+        "davies_bouldin_index": 1.163189,
+        "calinski_harabasz_index": 864.9754
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.28577,
+        "random_baseline": 0.190856,
+        "coherence_lift": 1.4973,
+        "neighbor_pairs": 5116
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.914866,
+      "composite_score": 0.407373,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 5,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0066,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 760,
+        "n_clusters": 6,
+        "n_noise": 93,
+        "noise_ratio": 0.109027,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 132,
+          "5": 109
+        },
+        "min_cluster_share": 0.103947,
+        "max_cluster_share": 0.327632,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.520434,
+        "davies_bouldin_index": 1.24812,
+        "calinski_harabasz_index": 983.6535
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.295088,
+        "random_baseline": 0.200776,
+        "coherence_lift": 1.4697,
+        "neighbor_pairs": 5212
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.954638,
+      "composite_score": 0.392728,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 10,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0071,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 662,
+        "n_clusters": 8,
+        "n_noise": 191,
+        "noise_ratio": 0.223916,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 91,
+          "5": 30,
+          "6": 39,
+          "7": 38
+        },
+        "min_cluster_share": 0.045317,
+        "max_cluster_share": 0.376133,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.643293,
+        "davies_bouldin_index": 0.882913,
+        "calinski_harabasz_index": 1656.8603
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.305707,
+        "random_baseline": 0.206862,
+        "coherence_lift": 1.4778,
+        "neighbor_pairs": 4030
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.85603,
+      "composite_score": 0.644644,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 10,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0077,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 688,
+        "n_clusters": 7,
+        "n_noise": 165,
+        "noise_ratio": 0.193435,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 103,
+          "5": 91,
+          "6": 30
+        },
+        "min_cluster_share": 0.043605,
+        "max_cluster_share": 0.361919,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.614854,
+        "davies_bouldin_index": 0.989908,
+        "calinski_harabasz_index": 1671.9101
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.3013,
+        "random_baseline": 0.207671,
+        "coherence_lift": 1.4508,
+        "neighbor_pairs": 4308
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.90483,
+      "composite_score": 0.595863,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 10,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0071,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 694,
+        "n_clusters": 6,
+        "n_noise": 159,
+        "noise_ratio": 0.186401,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 127,
+          "5": 103
+        },
+        "min_cluster_share": 0.066282,
+        "max_cluster_share": 0.35879,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.608491,
+        "davies_bouldin_index": 1.054102,
+        "calinski_harabasz_index": 1833.0077
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.310817,
+        "random_baseline": 0.218522,
+        "coherence_lift": 1.4224,
+        "neighbor_pairs": 4382
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.940854,
+      "composite_score": 0.588873,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 10,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0069,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 662,
+        "n_clusters": 8,
+        "n_noise": 191,
+        "noise_ratio": 0.223916,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 91,
+          "5": 30,
+          "6": 39,
+          "7": 38
+        },
+        "min_cluster_share": 0.045317,
+        "max_cluster_share": 0.376133,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.643293,
+        "davies_bouldin_index": 0.882913,
+        "calinski_harabasz_index": 1656.8603
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.305707,
+        "random_baseline": 0.206862,
+        "coherence_lift": 1.4778,
+        "neighbor_pairs": 4030
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.85603,
+      "composite_score": 0.644644,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 10,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0069,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 688,
+        "n_clusters": 7,
+        "n_noise": 165,
+        "noise_ratio": 0.193435,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 103,
+          "5": 91,
+          "6": 30
+        },
+        "min_cluster_share": 0.043605,
+        "max_cluster_share": 0.361919,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.614854,
+        "davies_bouldin_index": 0.989908,
+        "calinski_harabasz_index": 1671.9101
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.3013,
+        "random_baseline": 0.207671,
+        "coherence_lift": 1.4508,
+        "neighbor_pairs": 4308
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.90483,
+      "composite_score": 0.595863,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 10,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0068,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 694,
+        "n_clusters": 6,
+        "n_noise": 159,
+        "noise_ratio": 0.186401,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 127,
+          "5": 103
+        },
+        "min_cluster_share": 0.066282,
+        "max_cluster_share": 0.35879,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.608491,
+        "davies_bouldin_index": 1.054102,
+        "calinski_harabasz_index": 1833.0077
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.310817,
+        "random_baseline": 0.218522,
+        "coherence_lift": 1.4224,
+        "neighbor_pairs": 4382
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.940854,
+      "composite_score": 0.588873,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 15,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0073,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 636,
+        "n_clusters": 7,
+        "n_noise": 217,
+        "noise_ratio": 0.254396,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 126,
+          "5": 39,
+          "6": 32
+        },
+        "min_cluster_share": 0.050314,
+        "max_cluster_share": 0.391509,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.656439,
+        "davies_bouldin_index": 0.81948,
+        "calinski_harabasz_index": 2112.5143
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.334938,
+        "random_baseline": 0.231547,
+        "coherence_lift": 1.4465,
+        "neighbor_pairs": 3738
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 15,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0073,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 667,
+        "n_clusters": 6,
+        "n_noise": 186,
+        "noise_ratio": 0.218054,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 126,
+          "5": 102
+        },
+        "min_cluster_share": 0.056972,
+        "max_cluster_share": 0.373313,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.641213,
+        "davies_bouldin_index": 0.944282,
+        "calinski_harabasz_index": 2118.4161
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.323356,
+        "random_baseline": 0.22819,
+        "coherence_lift": 1.4171,
+        "neighbor_pairs": 4076
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.919825,
+      "composite_score": 0.670581,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 15,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0072,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 667,
+        "n_clusters": 6,
+        "n_noise": 186,
+        "noise_ratio": 0.218054,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 126,
+          "5": 102
+        },
+        "min_cluster_share": 0.056972,
+        "max_cluster_share": 0.373313,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.641213,
+        "davies_bouldin_index": 0.944282,
+        "calinski_harabasz_index": 2118.4161
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.323356,
+        "random_baseline": 0.22819,
+        "coherence_lift": 1.4171,
+        "neighbor_pairs": 4076
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.919825,
+      "composite_score": 0.670581,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 15,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0071,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 636,
+        "n_clusters": 7,
+        "n_noise": 217,
+        "noise_ratio": 0.254396,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 126,
+          "5": 39,
+          "6": 32
+        },
+        "min_cluster_share": 0.050314,
+        "max_cluster_share": 0.391509,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.656439,
+        "davies_bouldin_index": 0.81948,
+        "calinski_harabasz_index": 2112.5143
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.334938,
+        "random_baseline": 0.231547,
+        "coherence_lift": 1.4465,
+        "neighbor_pairs": 3738
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 15,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0072,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 667,
+        "n_clusters": 6,
+        "n_noise": 186,
+        "noise_ratio": 0.218054,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 126,
+          "5": 102
+        },
+        "min_cluster_share": 0.056972,
+        "max_cluster_share": 0.373313,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.641213,
+        "davies_bouldin_index": 0.944282,
+        "calinski_harabasz_index": 2118.4161
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.323356,
+        "random_baseline": 0.22819,
+        "coherence_lift": 1.4171,
+        "neighbor_pairs": 4076
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.919825,
+      "composite_score": 0.670581,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 30,
+        "min_samples": 15,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.007,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 667,
+        "n_clusters": 6,
+        "n_noise": 186,
+        "noise_ratio": 0.218054,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 38,
+          "2": 65,
+          "3": 87,
+          "4": 126,
+          "5": 102
+        },
+        "min_cluster_share": 0.056972,
+        "max_cluster_share": 0.373313,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.641213,
+        "davies_bouldin_index": 0.944282,
+        "calinski_harabasz_index": 2118.4161
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.323356,
+        "random_baseline": 0.22819,
+        "coherence_lift": 1.4171,
+        "neighbor_pairs": 4076
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.919825,
+      "composite_score": 0.670581,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 3,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0064,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 784,
+        "n_clusters": 6,
+        "n_noise": 69,
+        "noise_ratio": 0.080891,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 110,
+          "4": 135,
+          "5": 113
+        },
+        "min_cluster_share": 0.110969,
+        "max_cluster_share": 0.317602,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.48969,
+        "davies_bouldin_index": 1.347074,
+        "calinski_harabasz_index": 831.2313
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.289139,
+        "random_baseline": 0.196474,
+        "coherence_lift": 1.4716,
+        "neighbor_pairs": 5506
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.970244,
+      "composite_score": 0.320858,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 3,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0063,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 784,
+        "n_clusters": 6,
+        "n_noise": 69,
+        "noise_ratio": 0.080891,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 110,
+          "4": 135,
+          "5": 113
+        },
+        "min_cluster_share": 0.110969,
+        "max_cluster_share": 0.317602,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.48969,
+        "davies_bouldin_index": 1.347074,
+        "calinski_harabasz_index": 831.2313
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.289139,
+        "random_baseline": 0.196474,
+        "coherence_lift": 1.4716,
+        "neighbor_pairs": 5506
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.970244,
+      "composite_score": 0.320858,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 3,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0065,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 784,
+        "n_clusters": 6,
+        "n_noise": 69,
+        "noise_ratio": 0.080891,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 110,
+          "4": 135,
+          "5": 113
+        },
+        "min_cluster_share": 0.110969,
+        "max_cluster_share": 0.317602,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.48969,
+        "davies_bouldin_index": 1.347074,
+        "calinski_harabasz_index": 831.2313
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.289139,
+        "random_baseline": 0.196474,
+        "coherence_lift": 1.4716,
+        "neighbor_pairs": 5506
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.970244,
+      "composite_score": 0.320858,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 3,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0062,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 784,
+        "n_clusters": 6,
+        "n_noise": 69,
+        "noise_ratio": 0.080891,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 110,
+          "4": 135,
+          "5": 113
+        },
+        "min_cluster_share": 0.110969,
+        "max_cluster_share": 0.317602,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.48969,
+        "davies_bouldin_index": 1.347074,
+        "calinski_harabasz_index": 831.2313
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.289139,
+        "random_baseline": 0.196474,
+        "coherence_lift": 1.4716,
+        "neighbor_pairs": 5506
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.970244,
+      "composite_score": 0.320858,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 3,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0062,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 784,
+        "n_clusters": 6,
+        "n_noise": 69,
+        "noise_ratio": 0.080891,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 110,
+          "4": 135,
+          "5": 113
+        },
+        "min_cluster_share": 0.110969,
+        "max_cluster_share": 0.317602,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.48969,
+        "davies_bouldin_index": 1.347074,
+        "calinski_harabasz_index": 831.2313
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.289139,
+        "random_baseline": 0.196474,
+        "coherence_lift": 1.4716,
+        "neighbor_pairs": 5506
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.970244,
+      "composite_score": 0.320858,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 3,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0062,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 784,
+        "n_clusters": 6,
+        "n_noise": 69,
+        "noise_ratio": 0.080891,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 87,
+          "2": 90,
+          "3": 110,
+          "4": 135,
+          "5": 113
+        },
+        "min_cluster_share": 0.110969,
+        "max_cluster_share": 0.317602,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.48969,
+        "davies_bouldin_index": 1.347074,
+        "calinski_harabasz_index": 831.2313
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.289139,
+        "random_baseline": 0.196474,
+        "coherence_lift": 1.4716,
+        "neighbor_pairs": 5506
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.970244,
+      "composite_score": 0.320858,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 5,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0064,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 760,
+        "n_clusters": 6,
+        "n_noise": 93,
+        "noise_ratio": 0.109027,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 132,
+          "5": 109
+        },
+        "min_cluster_share": 0.103947,
+        "max_cluster_share": 0.327632,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.520434,
+        "davies_bouldin_index": 1.24812,
+        "calinski_harabasz_index": 983.6535
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.295088,
+        "random_baseline": 0.200776,
+        "coherence_lift": 1.4697,
+        "neighbor_pairs": 5212
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.954638,
+      "composite_score": 0.392728,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 5,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0064,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 760,
+        "n_clusters": 6,
+        "n_noise": 93,
+        "noise_ratio": 0.109027,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 132,
+          "5": 109
+        },
+        "min_cluster_share": 0.103947,
+        "max_cluster_share": 0.327632,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.520434,
+        "davies_bouldin_index": 1.24812,
+        "calinski_harabasz_index": 983.6535
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.295088,
+        "random_baseline": 0.200776,
+        "coherence_lift": 1.4697,
+        "neighbor_pairs": 5212
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.954638,
+      "composite_score": 0.392728,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 5,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0063,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 760,
+        "n_clusters": 6,
+        "n_noise": 93,
+        "noise_ratio": 0.109027,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 132,
+          "5": 109
+        },
+        "min_cluster_share": 0.103947,
+        "max_cluster_share": 0.327632,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.520434,
+        "davies_bouldin_index": 1.24812,
+        "calinski_harabasz_index": 983.6535
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.295088,
+        "random_baseline": 0.200776,
+        "coherence_lift": 1.4697,
+        "neighbor_pairs": 5212
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.954638,
+      "composite_score": 0.392728,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 5,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0061,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 760,
+        "n_clusters": 6,
+        "n_noise": 93,
+        "noise_ratio": 0.109027,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 132,
+          "5": 109
+        },
+        "min_cluster_share": 0.103947,
+        "max_cluster_share": 0.327632,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.520434,
+        "davies_bouldin_index": 1.24812,
+        "calinski_harabasz_index": 983.6535
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.295088,
+        "random_baseline": 0.200776,
+        "coherence_lift": 1.4697,
+        "neighbor_pairs": 5212
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.954638,
+      "composite_score": 0.392728,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 5,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0062,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 760,
+        "n_clusters": 6,
+        "n_noise": 93,
+        "noise_ratio": 0.109027,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 132,
+          "5": 109
+        },
+        "min_cluster_share": 0.103947,
+        "max_cluster_share": 0.327632,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.520434,
+        "davies_bouldin_index": 1.24812,
+        "calinski_harabasz_index": 983.6535
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.295088,
+        "random_baseline": 0.200776,
+        "coherence_lift": 1.4697,
+        "neighbor_pairs": 5212
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.954638,
+      "composite_score": 0.392728,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 5,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0062,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 760,
+        "n_clusters": 6,
+        "n_noise": 93,
+        "noise_ratio": 0.109027,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 79,
+          "2": 86,
+          "3": 105,
+          "4": 132,
+          "5": 109
+        },
+        "min_cluster_share": 0.103947,
+        "max_cluster_share": 0.327632,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.520434,
+        "davies_bouldin_index": 1.24812,
+        "calinski_harabasz_index": 983.6535
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.295088,
+        "random_baseline": 0.200776,
+        "coherence_lift": 1.4697,
+        "neighbor_pairs": 5212
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.954638,
+      "composite_score": 0.392728,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 10,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0068,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 694,
+        "n_clusters": 6,
+        "n_noise": 159,
+        "noise_ratio": 0.186401,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 127,
+          "5": 103
+        },
+        "min_cluster_share": 0.066282,
+        "max_cluster_share": 0.35879,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.608491,
+        "davies_bouldin_index": 1.054102,
+        "calinski_harabasz_index": 1833.0077
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.310817,
+        "random_baseline": 0.218522,
+        "coherence_lift": 1.4224,
+        "neighbor_pairs": 4382
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.901229,
+      "composite_score": 0.521455,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 10,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0066,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 694,
+        "n_clusters": 6,
+        "n_noise": 159,
+        "noise_ratio": 0.186401,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 127,
+          "5": 103
+        },
+        "min_cluster_share": 0.066282,
+        "max_cluster_share": 0.35879,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.608491,
+        "davies_bouldin_index": 1.054102,
+        "calinski_harabasz_index": 1833.0077
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.310817,
+        "random_baseline": 0.218522,
+        "coherence_lift": 1.4224,
+        "neighbor_pairs": 4382
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.901229,
+      "composite_score": 0.521455,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 10,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0066,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 694,
+        "n_clusters": 6,
+        "n_noise": 159,
+        "noise_ratio": 0.186401,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 127,
+          "5": 103
+        },
+        "min_cluster_share": 0.066282,
+        "max_cluster_share": 0.35879,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.608491,
+        "davies_bouldin_index": 1.054102,
+        "calinski_harabasz_index": 1833.0077
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.310817,
+        "random_baseline": 0.218522,
+        "coherence_lift": 1.4224,
+        "neighbor_pairs": 4382
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.901229,
+      "composite_score": 0.521455,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 10,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0066,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 694,
+        "n_clusters": 6,
+        "n_noise": 159,
+        "noise_ratio": 0.186401,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 127,
+          "5": 103
+        },
+        "min_cluster_share": 0.066282,
+        "max_cluster_share": 0.35879,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.608491,
+        "davies_bouldin_index": 1.054102,
+        "calinski_harabasz_index": 1833.0077
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.310817,
+        "random_baseline": 0.218522,
+        "coherence_lift": 1.4224,
+        "neighbor_pairs": 4382
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.901229,
+      "composite_score": 0.521455,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 10,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0066,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 694,
+        "n_clusters": 6,
+        "n_noise": 159,
+        "noise_ratio": 0.186401,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 127,
+          "5": 103
+        },
+        "min_cluster_share": 0.066282,
+        "max_cluster_share": 0.35879,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.608491,
+        "davies_bouldin_index": 1.054102,
+        "calinski_harabasz_index": 1833.0077
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.310817,
+        "random_baseline": 0.218522,
+        "coherence_lift": 1.4224,
+        "neighbor_pairs": 4382
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.901229,
+      "composite_score": 0.521455,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 10,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0066,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 694,
+        "n_clusters": 6,
+        "n_noise": 159,
+        "noise_ratio": 0.186401,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 46,
+          "2": 77,
+          "3": 92,
+          "4": 127,
+          "5": 103
+        },
+        "min_cluster_share": 0.066282,
+        "max_cluster_share": 0.35879,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.608491,
+        "davies_bouldin_index": 1.054102,
+        "calinski_harabasz_index": 1833.0077
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.310817,
+        "random_baseline": 0.218522,
+        "coherence_lift": 1.4224,
+        "neighbor_pairs": 4382
+      },
+      "eligible": true,
+      "spatial_fold_mean_ari": 0.901229,
+      "composite_score": 0.521455,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 15,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.007,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 629,
+        "n_clusters": 5,
+        "n_noise": 224,
+        "noise_ratio": 0.262603,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 65,
+          "2": 87,
+          "3": 126,
+          "4": 102
+        },
+        "min_cluster_share": 0.103339,
+        "max_cluster_share": 0.395866,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.671601,
+        "davies_bouldin_index": 0.805713,
+        "calinski_harabasz_index": 2118.0244
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.348039,
+        "random_baseline": 0.252944,
+        "coherence_lift": 1.376,
+        "neighbor_pairs": 3672
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 15,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0069,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 629,
+        "n_clusters": 5,
+        "n_noise": 224,
+        "noise_ratio": 0.262603,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 65,
+          "2": 87,
+          "3": 126,
+          "4": 102
+        },
+        "min_cluster_share": 0.103339,
+        "max_cluster_share": 0.395866,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.671601,
+        "davies_bouldin_index": 0.805713,
+        "calinski_harabasz_index": 2118.0244
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.348039,
+        "random_baseline": 0.252944,
+        "coherence_lift": 1.376,
+        "neighbor_pairs": 3672
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 15,
+        "cluster_selection_method": "eom",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0069,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 629,
+        "n_clusters": 5,
+        "n_noise": 224,
+        "noise_ratio": 0.262603,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 65,
+          "2": 87,
+          "3": 126,
+          "4": 102
+        },
+        "min_cluster_share": 0.103339,
+        "max_cluster_share": 0.395866,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.671601,
+        "davies_bouldin_index": 0.805713,
+        "calinski_harabasz_index": 2118.0244
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.348039,
+        "random_baseline": 0.252944,
+        "coherence_lift": 1.376,
+        "neighbor_pairs": 3672
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 15,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.0,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.007,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 629,
+        "n_clusters": 5,
+        "n_noise": 224,
+        "noise_ratio": 0.262603,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 65,
+          "2": 87,
+          "3": 126,
+          "4": 102
+        },
+        "min_cluster_share": 0.103339,
+        "max_cluster_share": 0.395866,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.671601,
+        "davies_bouldin_index": 0.805713,
+        "calinski_harabasz_index": 2118.0244
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.348039,
+        "random_baseline": 0.252944,
+        "coherence_lift": 1.376,
+        "neighbor_pairs": 3672
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 15,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.25,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0068,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 629,
+        "n_clusters": 5,
+        "n_noise": 224,
+        "noise_ratio": 0.262603,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 65,
+          "2": 87,
+          "3": 126,
+          "4": 102
+        },
+        "min_cluster_share": 0.103339,
+        "max_cluster_share": 0.395866,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.671601,
+        "davies_bouldin_index": 0.805713,
+        "calinski_harabasz_index": 2118.0244
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.348039,
+        "random_baseline": 0.252944,
+        "coherence_lift": 1.376,
+        "neighbor_pairs": 3672
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    },
+    {
+      "params": {
+        "min_cluster_size": 40,
+        "min_samples": 15,
+        "cluster_selection_method": "leaf",
+        "cluster_selection_epsilon": 0.5,
+        "metric": "euclidean"
+      },
+      "runtime_seconds": 0.0069,
+      "metrics": {
+        "n_total": 853,
+        "n_valid_clustered": 629,
+        "n_clusters": 5,
+        "n_noise": 224,
+        "noise_ratio": 0.262603,
+        "cluster_sizes": {
+          "0": 249,
+          "1": 65,
+          "2": 87,
+          "3": 126,
+          "4": 102
+        },
+        "min_cluster_share": 0.103339,
+        "max_cluster_share": 0.395866,
+        "valid_for_internal_metrics": true,
+        "reason": "ok",
+        "silhouette_score": 0.671601,
+        "davies_bouldin_index": 0.805713,
+        "calinski_harabasz_index": 2118.0244
+      },
+      "spatial_coherence": {
+        "neighbor_concordance": 0.348039,
+        "random_baseline": 0.252944,
+        "coherence_lift": 1.376,
+        "neighbor_pairs": 3672
+      },
+      "eligible": false,
+      "spatial_fold_mean_ari": null,
+      "composite_score": null,
+      "selected": false
+    }
+  ]
+}

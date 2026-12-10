@@ -1,0 +1,28 @@
+{
+  "input_dim": 4,
+  "hidden_dims": [
+    32,
+    16
+  ],
+  "latent_dim": 4,
+  "encoder_layers": [
+    4,
+    32,
+    16,
+    4
+  ],
+  "decoder_layers": [
+    4,
+    16,
+    32,
+    4
+  ],
+  "hidden_activation": "ReLU",
+  "latent_activation": "Linear",
+  "output_activation": "Linear",
+  "total_params": 1524,
+  "trainable_params": 1524,
+  "encoder_params": 756,
+  "decoder_params": 756,
+  "cluster_centers_params": 12
+}

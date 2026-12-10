@@ -1,0 +1,288 @@
+{
+  "manifest_version": "3.0.0-colab",
+  "status": "READY",
+  "generated_at_utc": "2026-12-10T02:55:41.304767+00:00",
+  "experiment_meta": {
+    "project_name": "FIREGUARD-ID",
+    "pipeline_version": "3.0.0-colab-research",
+    "baseline_feature_schema": "2.0.0-baseline",
+    "dataset_version": "riau_viirs_noaa20_2021_2025_gadm41",
+    "experiment_id": "COLAB-FG-20261210T025202Z",
+    "execution_timestamp_utc": "2026-12-10T02:52:02.464336+00:00",
+    "global_seed": 42,
+    "python_version": "3.10.11",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch_version": "2.5.1+cu121",
+    "gpu_available": true,
+    "active_device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "config_snapshot": {
+    "execution_mode": "offline_cached",
+    "random_seed": 42,
+    "features": {
+      "schema_version": "2.0.0-baseline",
+      "clustering_features": [
+        "hotspot_density_km2",
+        "fire_days",
+        "active_years_count",
+        "frp_total_density_mw_km2"
+      ],
+      "log1p_features": [
+        "hotspot_density_km2",
+        "fire_days",
+        "frp_total_density_mw_km2"
+      ],
+      "forbidden_features": [
+        "grid_id",
+        "center_lon",
+        "center_lat",
+        "high_conf_count",
+        "nominal_conf_count",
+        "low_conf_count",
+        "high_conf_share",
+        "has_zero_detections",
+        "raw_cluster",
+        "risk_level",
+        "cluster_kmeans",
+        "cluster_hdbscan",
+        "cluster_dec",
+        "vulnerability_score",
+        "priority_score",
+        "facility_id",
+        "capital_cost",
+        "fleet_count"
+      ]
+    },
+    "models": {
+      "seeds_stability": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "kmeans": {
+        "k_candidates": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "default_k": 4,
+        "n_init": 30,
+        "max_iter": 500
+      },
+      "hdbscan": {
+        "min_cluster_size_candidates": [
+          10,
+          15,
+          20,
+          30,
+          40
+        ],
+        "min_samples_candidates": [
+          3,
+          5,
+          10,
+          15
+        ],
+        "cluster_selection_methods": [
+          "eom",
+          "leaf"
+        ],
+        "cluster_selection_epsilon_candidates": [
+          0.0,
+          0.25,
+          0.5
+        ],
+        "metric": "euclidean"
+      },
+      "dec": {
+        "latent_dim": 4,
+        "hidden_dims": [
+          32,
+          16
+        ],
+        "n_clusters_candidates": [
+          3,
+          4,
+          5
+        ],
+        "pretrain_epochs": 120,
+        "pretrain_lr": 0.001,
+        "finetune_max_iter": 300,
+        "finetune_lr": 0.0005,
+        "batch_size": 64,
+        "update_interval": 10,
+        "tol": 0.001,
+        "alpha": 1.0,
+        "gamma_recon": 0.1
+      }
+    }
+  },
+  "dataset_fingerprint": {
+    "n_rows": 853,
+    "n_features": 4,
+    "feature_schema_version": "2.0.0-baseline",
+    "X_scaled_parquet_sha256": "f8d84dc8938539163f7f9a1a8c0765575b2e7731e546b1184a298fad8083b27d",
+    "grid_analytical_sha256": "624636534ef293003958dcbd606fcb0ee97523cc8d1f422af4741128a6f0b054"
+  },
+  "dependency_versions": {
+    "torch": "2.5.1+cu121",
+    "pandas": "2.2.3",
+    "numpy": "2.2.5",
+    "scipy": "1.15.1",
+    "sklearn": "1.7.2",
+    "shapely": "2.1.2",
+    "pyarrow": "19.0.1",
+    "yaml": "6.0.3",
+    "joblib": "1.3.2",
+    "matplotlib": "3.10.9",
+    "seaborn": "0.13.0",
+    "requests": "2.34.2"
+  },
+  "spatial_folds": {
+    "NE": {
+      "train_parquet": "data/features/spatial_fold_NE_train.parquet",
+      "test_parquet": "data/features/spatial_fold_NE_test.parquet"
+    },
+    "NW": {
+      "train_parquet": "data/features/spatial_fold_NW_train.parquet",
+      "test_parquet": "data/features/spatial_fold_NW_test.parquet"
+    },
+    "SE": {
+      "train_parquet": "data/features/spatial_fold_SE_train.parquet",
+      "test_parquet": "data/features/spatial_fold_SE_test.parquet"
+    },
+    "SW": {
+      "train_parquet": "data/features/spatial_fold_SW_train.parquet",
+      "test_parquet": "data/features/spatial_fold_SW_test.parquet"
+    }
+  },
+  "artifacts": {
+    "grid_analytical_parquet": {
+      "path": "data/processed/riau_grid_analytical.parquet",
+      "sha256": "624636534ef293003958dcbd606fcb0ee97523cc8d1f422af4741128a6f0b054",
+      "bytes": 81428
+    },
+    "clipped_hotspots_parquet": {
+      "path": "data/processed/firms_viirs_riau_polygon_clipped.parquet",
+      "sha256": "8c5012fa42e9fcd33ffdc0a240e779401c0c0b73c4ace1ec2c4b56e6c8588bcc",
+      "bytes": 438521
+    },
+    "riau_boundary_geojson": {
+      "path": "data/processed/riau_boundary.geojson",
+      "sha256": "f3a51290aa1b333faaea033dda9e47ce2dfb9bbca3f6583f42fff979ede31fd9",
+      "bytes": 52868
+    },
+    "X_raw_parquet": {
+      "path": "data/features/X_raw.parquet",
+      "sha256": "b671890966b360dddb01cab3f1db3a090400b7817246c2559de4f60b0f49f8a4",
+      "bytes": 20732
+    },
+    "X_transformed_parquet": {
+      "path": "data/features/X_transformed.parquet",
+      "sha256": "67853c8bf63ff6fb66f19beb8f1ce60b9bb08a48b62bc64a741149a6f375fc3c",
+      "bytes": 20935
+    },
+    "X_scaled_parquet": {
+      "path": "data/features/X_scaled.parquet",
+      "sha256": "f8d84dc8938539163f7f9a1a8c0765575b2e7731e546b1184a298fad8083b27d",
+      "bytes": 21194
+    },
+    "scaler_joblib": {
+      "path": "preprocessing/clustering_scaler.joblib",
+      "sha256": "dd852d4444ab957326de114fff953718789393c3d9e424321810400f93913f82",
+      "bytes": 711
+    },
+    "scaler_params_json": {
+      "path": "preprocessing/scaler_params.json",
+      "sha256": "453ab83a247c92f641f0d656f627e29ccec3664f9048caa778ebd8920fca1b61",
+      "bytes": 672
+    },
+    "kmeans_model_joblib": {
+      "path": "models/kmeans/kmeans_model.joblib",
+      "sha256": "3e33715266d17aafc16da977705ed29fa700e50a292c8cb3aa383f8abc7aa8e0",
+      "bytes": 4235
+    },
+    "kmeans_centroids_csv": {
+      "path": "models/kmeans/kmeans_centroids.csv",
+      "sha256": "2ed298a9dfb0ff98ce036aa8a4f8d6e7a52ebab1e038b1752962b5a6160e356e",
+      "bytes": 1281
+    },
+    "kmeans_assignments_parquet": {
+      "path": "predictions/kmeans_assignments.parquet",
+      "sha256": "03d4e19709ba56b7e82d1e5645ba56c4bce83dbc260425f04d19d91dbda43ae2",
+      "bytes": 31226
+    },
+    "hdbscan_model_joblib": {
+      "path": "models/hdbscan/hdbscan_model.joblib",
+      "sha256": "d4d04377020fdc4b4330868c29ea175dedd7e20011a50fe8d44754818f70135b",
+      "bytes": 69580
+    },
+    "hdbscan_assignments_parquet": {
+      "path": "predictions/hdbscan_assignments.parquet",
+      "sha256": "1569145b8e5ec42a890fb9ff1ce24d3363afa4c27b45c29a47b7e66e0be10a9d",
+      "bytes": 15890
+    },
+    "dec_model_pt": {
+      "path": "models/idec/dec_model.pt",
+      "sha256": "61658dbe0eabbd95db693d96b5055dd15e83fd4e9c48b0ba0a62176e543738ad",
+      "bytes": 30993
+    },
+    "dec_assignments_parquet": {
+      "path": "predictions/dec_assignments.parquet",
+      "sha256": "0b2678dbf0fb0472383e15892aabd471dc89dcbd5b8f1ec1a113f8ce0af7f1e7",
+      "bytes": 39353
+    },
+    "dec_latent_embeddings_parquet": {
+      "path": "predictions/dec_latent_embeddings.parquet",
+      "sha256": "69bb6ea215a8b675a2f33204adc5ce7a72b87f2ded04ad12f1cecfa7558100b5",
+      "bytes": 23405
+    },
+    "kmeans_experiments_json": {
+      "path": "metrics/kmeans_experiments.json",
+      "sha256": "d8078f876af881792f04922dd2b5f4169a2f516472d20d3339be120953c625cb",
+      "bytes": 9605
+    },
+    "hdbscan_experiments_json": {
+      "path": "metrics/hdbscan_experiments.json",
+      "sha256": "935ddfa03b3e39b8c63b94e3d43c26ba3f04f13fb0a93eedd43474f8521eb2fe",
+      "bytes": 146607
+    },
+    "dec_experiments_json": {
+      "path": "metrics/dec_experiments.json",
+      "sha256": "89a20380f0652605422820d10093025393de370aa169c1e9d64801500a17585d",
+      "bytes": 9218
+    },
+    "experiment_ledger_csv": {
+      "path": "metrics/experiment_ledger.csv",
+      "sha256": "5f974ad925a94bcd8a3e7cf40b208e4dd911300dba3f743dfc8ce1055aba8c5b",
+      "bytes": 31395
+    },
+    "preliminary_scores_csv": {
+      "path": "metrics/preliminary_training_scores.csv",
+      "sha256": "8ffde87f1406d84e6182dcc15d486a9460ffc0fee316011aab015471279f712b",
+      "bytes": 846
+    },
+    "streamlit_cluster_profiles_csv": {
+      "path": "streamlit_adapter/cluster_profiles.csv",
+      "sha256": "9f67c784e169aeee32031d53d1f23be5e9a9c464277466d21cf60a2d0c75f037",
+      "bytes": 1945
+    },
+    "streamlit_comparison_json": {
+      "path": "streamlit_adapter/model_comparison_v2.json",
+      "sha256": "3167e14d1172aac07b3f7dc7f607224307e09cfebf235f1c34e1e94eadcb5daf",
+      "bytes": 2212
+    },
+    "streamlit_adapter_report_json": {
+      "path": "streamlit_adapter/adapter_verification_report.json",
+      "sha256": "bc9bf538047c84bd28ee54640db9e8e6cf3744ee348525a09f2f5bcc46759b76",
+      "bytes": 309
+    }
+  }
+}

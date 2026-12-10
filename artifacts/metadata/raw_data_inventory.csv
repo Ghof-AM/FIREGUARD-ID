@@ -1,0 +1,6 @@
+file,rows,columns,date_min,date_max,null_count,duplicate_rows
+viirs-jpss1_2021_Indonesia.csv,71063,16,2021-01-01,2021-12-31,0,0
+viirs-jpss1_2022_Indonesia.csv,63803,16,2022-01-01,2022-12-31,0,0
+viirs-jpss1_2023_Indonesia.csv,250312,16,2023-01-01,2023-12-31,0,0
+viirs-jpss1_2024_Indonesia.csv,116040,16,2024-01-01,2024-12-31,0,0
+viirs-jpss1_2025_Indonesia.csv,94458,16,2025-01-01,2025-12-31,0,0

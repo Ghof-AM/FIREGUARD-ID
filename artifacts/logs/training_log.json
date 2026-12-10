@@ -1,0 +1,28 @@
+[
+  {
+    "model": "K-Means",
+    "status": "TRAINED",
+    "runtime_s": 0.2095,
+    "converged": true,
+    "n_clusters": 3,
+    "device": "CPU"
+  },
+  {
+    "model": "HDBSCAN",
+    "status": "TRAINED",
+    "runtime_s": 0.0094,
+    "converged": true,
+    "n_clusters": 8,
+    "n_noise": 191,
+    "device": "CPU"
+  },
+  {
+    "model": "IDEC",
+    "status": "TRAINED",
+    "runtime_s": 8.7594,
+    "converged": true,
+    "stop_reason": "delta_label (0.000000) < tol (0.001)",
+    "epochs_run": 200,
+    "device": "cuda"
+  }
+]

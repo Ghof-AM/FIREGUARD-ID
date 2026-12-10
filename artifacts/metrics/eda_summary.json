@@ -1,0 +1,23 @@
+{
+  "n_riau_hotspots": 15510,
+  "annual_counts": {
+    "2021": 3081,
+    "2022": 1715,
+    "2023": 3308,
+    "2024": 3402,
+    "2025": 4004
+  },
+  "qa_confidence_counts": {
+    "n": 14740,
+    "l": 409,
+    "h": 361
+  },
+  "zero_detection_cells": 249,
+  "zero_detection_pct": 29.19,
+  "moran_log1p_density": {
+    "global_morans_i": 0.2108,
+    "expected_under_randomness": -0.001174,
+    "n_cells": 853,
+    "n_queen_links": 6388
+  }
+}
