@@ -8,7 +8,7 @@ FIREGUARD ID — *Forest & Land Fire Intelligence, Response, and Resource Optimi
 
 **Nama Mahasiswa:** Ghofur Akbar M. / Moch. Arrizal Syach Putra  
 **NIM:** 244311042 / 244311047  
-**Program Studi:** Teknologi Informasi  
+**Program Studi:** Teknologi Rekayasa Perangkat Lunak
 **Mata Kuliah / Dosen / Semester:** Data Science / Bpk. Gus Nanang / 2026-2027  
 **Link GitHub Repository:** https://github.com/Ghof-AM/FIREGUARD-ID/tree/prototype-v2  
 **Link Video Pembahasan:** `[Tambahkan URL Video Pembahasan (YouTube/Drive) sebelum pengumpulan final]` *(later after record)*  
