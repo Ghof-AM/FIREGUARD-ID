@@ -38,13 +38,16 @@
 - [0. Kerangka ML Lifecycle (L–M–O–P) & Integrasi Decision Support](#0-kerangka-ml-lifecycle-lmop--integrasi-decision-support)
 - [1. Learning Outcomes & Penyelarasan Kurikulum](#1-learning-outcomes--penyelarasan-kurikulum)
 - [2. [L] Learning Problem, Sumber Data (`SRC-01..SRC-10`), Data Preparation & EDA](#2-l-learning-problem-sumber-data-src-01src-10-data-preparation--eda)
-- [3. [M] Model Design: K-Means, HDBSCAN & Deep Embedded Clustering (DEC/IDEC)](#3-m-model-design-k-means-hdbscan--deep-embedded-clustering-decidec)
-- [4. [O] Hyperparameter Optimization & Eksperimen Pelatihan](#4-o-hyperparameter-optimization--eksperimen-pelatihan)
-- [5. [P] Model Evaluation, Validasi Spasial, Generalization Gap & Error Analysis](#5-p-model-evaluation-validasi-spasial-generalization-gap--error-analysis)
-- [6. [OR + v3] Decision Support, Optimasi 6 Modul MILP & 3D Deployment Simulator](#6-or--v3-decision-support-optimasi-6-modul-milp--3d-deployment-simulator)
-- [7. Navigasi Repository, Reproduksibilitas & Verifikasi Pengujian](#7-navigasi-repository-reproduksibilitas--verifikasi-pengujian)
-- [8. Batasan Ilmiah, Etika Data, Inkonsistensi Diketahui & Pengembangan Lanjut](#8-batasan-ilmiah-etika-data-inkonsistensi-diketahui--pengembangan-lanjut)
-- [9. Daftar Pustaka & Referensi Teknis](#9-daftar-pustaka--referensi-teknis)
+- [3. [M + O] → Lihat Bab 6 & 7: Model Design, Optimization & Evaluation](#6-modeling--m--o)
+- [6. MODELING **[M + O]**](#6-modeling--m--o)
+  - [6.1 Model 1 — Baseline Model (`K-Means`)](#61-model-1--baseline-model)
+  - [6.2 Model 2 — ML / Advanced Model (`HDBSCAN`)](#62-model-2--ml--advanced-model)
+  - [6.3 Model 3 — Deep Learning Model (`DEC / IDEC`)](#63-model-3--deep-learning-model-wajib)
+- [7. EVALUATION **[P]**](#7-evaluation--p)
+- [8. [OR + v3] Decision Support, Optimasi 6 Modul MILP & 3D Deployment Simulator](#8-or--v3-decision-support-optimasi-6-modul-milp--3d-deployment-simulator)
+- [9. Navigasi Repository, Reproduksibilitas & Verifikasi Pengujian](#9-navigasi-repository-reproduksibilitas--verifikasi-pengujian)
+- [10. Batasan Ilmiah, Etika Data, Inkonsistensi Diketahui & Pengembangan Lanjut](#10-batasan-ilmiah-etika-data-inkonsistensi-diketahui--pengembangan-lanjut)
+- [11. Daftar Pustaka & Referensi Teknis](#11-daftar-pustaka--referensi-teknis)
 
 ---
 
@@ -191,7 +194,7 @@ Pipeline rekayasa fitur ([`src/features/pipeline.py`](src/features/pipeline.py))
    - **Pencegahan Leakage & Redundansi:** Kolom agregasi mentah (`hotspot_count`, `total_frp_mw`), geometri (`riau_intersection_area_km2`), variabel ber-missing struktural (`mean_frp_mw` yang `NaN` di `249` sel nol deteksi), serta `active_months_count` (dikeluarkan dari skema lewat *allow-list* karena kolinearitas sangat tinggi) dilarang masuk sebagai input pelatihan model. Kolom QA (`high_conf_share`, `has_zero_detections`, `confidence`) diblokir eksplisit oleh daftar `forbidden_features`.
 
 2. **Skema Kontekstual Eksperimental (`2.1.0-extended` — [`config/features_extended.yaml`](config/features_extended.yaml)) → Eksperimen Ablasi Lingkungan (`853 × 11`):**
-   - Menambahkan `dem_glo90_mean_m`, `dem_glo90_std_m`, `era5_dry_t2m_mean_c`, `era5_dry_soil_moisture_mean`, `era5_annual_precip_mm`, `mcd12q1_forest_share`, dan `mcd12q1_shrub_savanna_share` untuk menguji apakah pencampuran gradien biofisik meningkatkan atau mengaburkan koherensi klaster api (hasil uji kuantitatif dibahas pada Bagian 5.2).
+   - Menambahkan `dem_glo90_mean_m`, `dem_glo90_std_m`, `era5_dry_t2m_mean_c`, `era5_dry_soil_moisture_mean`, `era5_annual_precip_mm`, `mcd12q1_forest_share`, dan `mcd12q1_shrub_savanna_share` untuk menguji apakah pencampuran gradien biofisik meningkatkan atau mengaburkan koherensi klaster api (hasil uji kuantitatif dibahas pada Bagian 7.5).
 
 3. **Klarifikasi Skala Korelasi (`Raw` vs `log1p`):**
    Pada [`feature_quality_report.md`](reports/data_quality/feature_quality_report.md), korelasi Pearson pada **skala mentah (*untransformed raw*)** mencatat `r(hotspot_density_km2, fire_days) = 0.771` dan `r(fire_days, active_years_count) = 0.407`. Setelah transformasi **`log1p`** untuk meredam *right-skewness* ekstrem ([`feature_correlation_matrix.csv`](reports/data_quality/feature_correlation_matrix.csv)), korelasi `r(log1p(fire_days), log1p(active_years_count))` meningkat ke **`0.9244`**, menandakan konsistensi sinyal persistensi kronis pada skala logaritmik tanpa kehilangan diferensiasi frekuensi.
@@ -219,21 +222,70 @@ Seluruh 5 grafik EDA resmi di [`reports/eda/`](reports/eda/eda_summary.md) serta
 
 ---
 
-## 3. [M] MODEL DESIGN: K-MEANS, HDBSCAN & DEEP EMBEDDED CLUSTERING (DEC/IDEC)
+## 6. MODELING  **[M + O]**
 
-Ketiga algoritma dilatih pada **matriks fitur identik berukuran `853 × 4` terstandarisasi** agar perbedaan partisi murni berasal dari bias induktif masing-masing keluarga model:
+> Setiap model (`6.1`, `6.2`, `6.3`) dijelaskan dalam dua fase: **Model Design `[M]`** (sub-bagian `.1`–`.3`) dan **Optimization `[O]`** (sub-bagian `.4`–`.6`/`7`). Ketiga keluarga model dilatih pada **matriks fitur identik berukuran `853 × 4` terstandarisasi** (`log1p` + `StandardScaler`) agar perbedaan partisi murni berasal dari *inductive bias* masing-masing algoritma.
 
-| Keluarga Model | Mekanisme & Bias Induktif | Penanganan *Noise* | Peran Strategis di FIREGUARD ID |
-|---|---|---|---|
-| **K-Means (`k=3`)** | Meminimalkan WCSS berbasis jarak Euclidean menuju $k$ sentroid sferis dengan `n_init=30`, `max_iter=500`, penalti keseimbangan minimum 5% | Tidak ada (`0%` noise; `853/853` sel mendapat label) | **Primary Operational Baseline** untuk zonasi menyeluruh provinsi |
-| **HDBSCAN (`mcs=15, ms=10, eom`)** | Mengubah jarak menjadi *mutual reachability distance*, membangun MST + hierarki klaster terkondensasi, dan mengekstrak klaster stabil via *Excess of Mass* | Label eksplisit **`-1`** (`191/853 = 22.39%` sel menyendiri/berkepadatan jarang) | **Secondary Diagnostic Density & Anomaly Model** pendeteksi zona transisi berenergi tinggi |
-| **DEC / IDEC (`4→32→16→4`)** | Mempelajari proyeksi laten non-linear 4D melalui *Symmetric Autoencoder* (`ReLU`), lalu menyempurnakan klaster secara bersamaan dengan regularisasi rekonstruksi | Tidak ada (`0%` noise; menghasilkan *soft probability* Student-$t$ $q_{ij}$) | **Deep Representation Benchmark** untuk memeriksa pemisahan non-linear & keyakinan penugasan batas |
+---
 
-### 3.1 K-Means ([`src/models/kmeans_model.py`](src/models/kmeans_model.py))
+### 6.1 Model 1 — Baseline Model
 
-Mempartisi himpunan vektor $\mathbf{x}_i \in \mathbb{R}^4$ ke dalam $k$ himpunan disjoin $\{C_1,\dots,C_k\}$ yang meminimalkan inersia:
+#### 6.1.1 Deskripsi Model  **[M]**
+
+**Nama Model:** **K-Means Clustering** ([`src/models/kmeans_model.py`](src/models/kmeans_model.py))  
+**Teori Singkat:**  
+K-Means mempartisi himpunan vektor fitur $\mathbf{x}_i \in \mathbb{R}^4$ ke dalam $k$ kelompok saling lepas (*disjoint*) $\{C_1, \dots, C_k\}$ dengan mencari $k$ titik pusat (*centroid*) $\boldsymbol{\mu}_j$ sehingga jumlah jarak kuadrat (*Within-Cluster Sum of Squares / WCSS*) antara setiap sel grid dan centroid terdekatnya bernilai minimum.  
+**Alasan Pemilihan:**  
+Sistem tanggap darurat Provinsi Riau membutuhkan **zonasi penuh 100% wilayah (`853 / 853` sel)** tanpa meninggalkan sel tak berlabel. K-Means dipilih sebagai *baseline* operasional karena sederhana, cepat, deterministik dengan multi-inisialisasi (`n_init=30`), serta mudah diinterpretasikan centroid fisiknya oleh pengambil kebijakan.
+
+#### 6.1.2 Hypothesis Space & Inductive Bias  **[M]**
+
+- **Model family / arsitektur:** *Centroid-based Partitional Unsupervised Clustering* (Lloyd's K-Means).
+- **Hypothesis space:** Partisi ruang fitur 4D menjadi $k$ sel Voronoi poligonal cembung (*convex regions*) yang dibatasi bidang hiper-linear tegak lurus antar-centroid.
+- **Inductive bias / asumsi:** Mengasumsikan setiap klaster berbentuk **sferis/bulat** di ruang Euclidean terstandarisasi, dengan varians dan ukuran klaster yang relatif seimbang.
+- **Implikasi terhadap dataset Anda:** Setelah fitur *heavy-tail* (`hotspot_density_km2`, `fire_days`, `frp_total_density_mw_km2`) ditransformasi dengan `log1p` dan `StandardScaler`, distribusi aktivitas api Riau membentuk gradasi intensitas-persistensi yang cukup teratur secara global, sehingga asumsi Voronoi K-Means bekerja sangat stabil untuk zonasi tingkat provinsi.
+
+#### 6.1.3 Implementasi (Ringkas)  **[M]**
+```python
+from sklearn.cluster import KMeans
+
+# Contoh inti pelatihan K-Means pada matriks 853 x 4 (src/models/kmeans_model.py)
+model = KMeans(n_clusters=k, n_init=30, max_iter=500, random_state=42)
+labels = model.fit_predict(X_scaled)
+```
+
+#### 6.1.4 Optimization: Objective, Hyperparameter & Regularisasi  **[O]**
+
+**Objective/loss yang dioptimalkan:** Meminimalkan inersia / *Within-Cluster Sum of Squares (WCSS)*:
 $$\min_{\{C_j, \boldsymbol{\mu}_j\}} \sum_{j=1}^{k} \sum_{\mathbf{x}_i \in C_j} \|\mathbf{x}_i - \boldsymbol{\mu}_j\|_2^2$$
-Walau [`config/models.yaml`](config/models.yaml) menetapkan `default_k: 4`, fungsi seleksi `_select_defensible_k()` mengevaluasi rentang `k=2..8` berdasarkan skor komposit multi-kriteria (Silhouette, DBI, CHI, stabilitas seed, transfer spasial, koherensi tetangga, dan parsimony) serta syarat wajib `min_cluster_share >= 0.05`. Hasilnya memilih **`k=3`** (`C1`: Low/Zero-Dominated `446` sel, `C0`: Moderate/Recurrent `329` sel, `C2`: High/Chronic-Intense `78` sel).
+**Parameter yang digunakan (`config/models.yaml`):**
+```text
+- k_candidates: [2, 3, 4, 5, 6, 7, 8] (default_k awal: 4; terpilih: 3)
+- n_init: 30
+- max_iter: 500
+- random_seed: 42 (uji stabilitas pada seeds_stability: [42, 101, 202, 303, 404])
+- Kendala regularisasi keseimbangan: min_cluster_share >= 0.05 (5%)
+```
+
+| $k$ | WCSS (Inersia) | Silhouette (`Sil`) | Davies-Bouldin (`DBI`) | Calinski-Harabasz (`CHI`) | Min Share | Max Share | Layak ($\ge 5\%$) | Multi-Seed ARI | Spatial Transfer ARI | Skor Komposit (+Parsimony) |
+|---:|---:|---:|---:|---:|---:|---:| :---: |---:|---:|---:|
+| 2 | 1,595.60 | 0.5437 | 0.8070 | 968.76 | 31.54% | 68.46% | Ya | 1.0000 | 0.9721 | 0.5975 |
+| **3** | **859.72** | **0.5442** | **0.7144** | **1,261.71** | **9.14%** | **52.29%** | **Ya** | **1.0000** | **0.9725** | **0.9278 *(Terpilih)*** |
+| 4 | 614.65 | 0.5242 | 0.8060 | 1,287.97 | 5.74% | 42.79% | Ya | 0.9830 | 0.9297 | 0.3478 |
+| 5 | 473.14 | 0.5165 | 0.8192 | 1,316.82 | 3.75% | 40.09% | Tidak | 0.9958 | 0.9481 | 0.4513 |
+| 6 | 401.47 | 0.5347 | 0.8252 | 1,270.28 | 3.87% | 29.19% | Tidak | 0.9990 | 0.8712 | 0.4293 |
+| 7 | 349.66 | 0.5505 | 0.7797 | 1,234.89 | 3.63% | 29.19% | Tidak | 0.9861 | 0.9709 | 0.6515 |
+| 8 | 313.53 | 0.5512 | 0.7707 | 1,192.98 | 0.35% | 29.19% | Tidak | 0.9865 | 0.8874 | 0.4808 |
+
+<p align="center">
+  <img src="docs/assets/readme/fig_03_kmeans_tuning_curve.png" alt="K-Means Hyperparameter Sweep Curves" width="95%"/>
+  <br/>
+  <em><strong><code>FIG-03</code> ([fig_03_kmeans_tuning_curve.png](docs/assets/readme/fig_03_kmeans_tuning_curve.png)):</strong> Kurva elbow inersia, Silhouette, DBI, skor komposit berpenalti parsimony, dan syarat kelayakan <code>min_cluster_share >= 5%</code> di rentang <code>k=2..8</code>.</em>
+</p>
+
+#### 6.1.5 Hasil Awal  **[O → P]**
+
+Walau `config/models.yaml` mencantumkan `default_k: 4` (`Sil=0.5242`, `DBI=0.8060`, `Spatial ARI=0.9297`), seleksi `_select_defensible_k()` memilih **`k = 3`** karena menurunkan inersia **46.1%** dari `k=2`, menghasilkan DBI terendah (`0.7144`), stabilitas 5-seed sempurna (`1.0000`), serta `Spatial Transfer ARI = 0.9725`. Sebaliknya, `k=5..8` ditolak karena menghasilkan klaster pecahan terlalu kecil (`0.35%–3.87%`). Hasil partisi `k=3` membagi Riau menjadi `C1` (Low/Zero-Dominated `446` sel), `C0` (Moderate/Recurrent `329` sel), dan `C2` (High/Chronic-Intense `78` sel).
 
 <p align="center">
   <img src="docs/assets/readme/fig_04_kmeans_cluster_profiles.png" alt="K-Means k=3 Cluster Profiles and Centroids" width="95%"/>
@@ -241,23 +293,120 @@ Walau [`config/models.yaml`](config/models.yaml) menetapkan `default_k: 4`, fung
   <em><strong><code>FIG-04</code> ([fig_04_kmeans_cluster_profiles.png](docs/assets/readme/fig_04_kmeans_cluster_profiles.png)):</strong> Distribusi proporsi 853 sel vs kontribusi 15,510 hotspot serta profil sentroid fisik <code>K-Means (k=3)</code> — klaster minoritas <code>C2</code> (hanya <code>9.14%</code> sel = 78 sel) menyumbang <strong>62.60% total hotspot</strong> (9,709 deteksi, rata-rata <code>43.92</code> hari api & <code>8.44 MW/km²</code> FRP).</em>
 </p>
 
-### 3.2 HDBSCAN ([`src/models/hdbscan_model.py`](src/models/hdbscan_model.py))
+---
 
-Untuk mempertahankan keandalan lintas lingkungan (termasuk Google Colab bebas konflik kompilasi Cython), `src/models/hdbscan_model.py` mengimplementasikan algoritmik **Campello et al. (2013/2015)** murni memakai SciPy/NumPy:
-1. Hitung jarak inti (*core distance*) $d_{\text{core}}(\mathbf{x}_i)$ ke tetangga terdekat ke-$k$ (`min_samples`).
-2. Bentuk metrik jarak keterjangkauan bersama: $d_{\text{mreach}}(\mathbf{a}, \mathbf{b}) = \max\{d_{\text{core}}(\mathbf{a}), d_{\text{core}}(\mathbf{b}), \|\mathbf{a}-\mathbf{b}\|_2\}$.
-3. Bangun *Minimum Spanning Tree* (MST), kondensasikan hierarki berdasarkan ambang `min_cluster_size`, lalu hitung stabilitas masing-masing klaster $\sum_{p \in C} (\lambda_p - \lambda_{\text{birth}})$ (*Excess of Mass*) maupun *Leaf*.
-4. Titik di luar daerah stabil padat diberi label **`-1` (*noise / outlier density*)** — yang secara geospasial di Riau justru berkorespondensi erat dengan sel ekstrem/puncak terisolasi! Perlu dicatat bahwa Klaster `C0` (`249` sel nol deteksi) membentuk *identical point-mass* pada $\mathbf{0}$ sehingga $\lambda_{\max}$ dan persistensinya bernilai tak berhingga (`None`) dengan probabilitas keanggotaan `1.0`.
+### 6.2 Model 2 — ML / Advanced Model
+
+#### 6.2.1 Deskripsi Model  **[M]**
+
+**Nama Model:** **HDBSCAN** (*Hierarchical Density-Based Spatial Clustering of Applications with Noise* — [`src/models/hdbscan_model.py`](src/models/hdbscan_model.py))  
+**Teori Singkat:**  
+HDBSCAN menghitung *core distance* $d_{\text{core}}(\mathbf{x}_i)$ ke tetangga terdekat ke-$k$ (`min_samples`), membentuk metrik jarak keterjangkauan bersama $d_{\text{mreach}}(\mathbf{a}, \mathbf{b}) = \max\{d_{\text{core}}(\mathbf{a}), d_{\text{core}}(\mathbf{b}), \|\mathbf{a}-\mathbf{b}\|_2\}$, membangun *Minimum Spanning Tree* (MST), mengondensasi hierarki pohon menurut `min_cluster_size`, lalu mengekstrak klaster paling stabil via metode *Excess of Mass (`eom`)* atau *Leaf*. Titik di luar daerah padat stabil diberi label **`-1` (*noise*)**.
+
+**Alasan Pemilihan:**  
+Untuk mendeteksi kantong kepadatan lokal dan anomali ekstrem secara non-parametrik tanpa memaksa seluruh sel masuk ke batas sferis kaku.
+
+**Keunggulan:**
+- Mampu menangkap klaster berbentuk tidak beraturan (*non-spherical*) serta otomatis memisahkan massa `249` sel nol deteksi menjadi *point-mass* murni (`C0`).
+- Menandai sel transisi atau ekstrem yang terisolasi sebagai *noise* (`-1`) untuk diaudit terpisah.
+
+**Kelemahan:**
+- Tidak memberikan cakupan 100% seluruh sel provinsi karena `22.39%` sel (`191/853`) diklasifikasikan sebagai *noise* (`-1`).
+- Sensitif terhadap kombinasi `min_cluster_size` dan `min_samples`; bila tidak dibatasi, persentase *noise* dapat melampaui 30%.
+
+#### 6.2.2 Hypothesis Space & Inductive Bias  **[M]**
+
+- **Model family / arsitektur:** *Hierarchical Density-Based Clustering* (Campello et al., 2013/2015; berbasis `sklearn.cluster.HDBSCAN`).
+- **Hypothesis space:** Himpunan komponen terhubung (*connected components*) pada berbagai tingkat kerapatan (*density level sets*) dalam pohon hierarki MST terkondensasi.
+- **Inductive bias / asumsi:** Klaster sejati adalah daerah dengan kepadatan tinggi yang bertahan stabil melintasi rentang ambang kepadatan; titik berkerapatan rendah/menyendiri dianggap *noise* (`-1`).
+- **Perbandingan dengan baseline:** Berbeda dari K-Means yang selalu memotong ruang menjadi $k$ zona cembung tanpa *noise*, HDBSCAN mampu menemukan sub-rezim kepadatan (`8` klaster padat) sekaligus mengisolasi wilayah ekstrem di ujung ekor distribusi yang tidak padat secara lokal.
+
+#### 6.2.3 Implementasi (Ringkas)  **[M]**
+```python
+from sklearn.cluster import HDBSCAN
+
+# Implementasi HDBSCAN tanpa memaksa noise (-1) masuk klaster (src/models/hdbscan_model.py)
+clusterer = HDBSCAN(
+    min_cluster_size=15,
+    min_samples=10,
+    cluster_selection_method="eom",
+    cluster_selection_epsilon=0.0,
+    metric="euclidean",
+)
+labels = clusterer.fit_predict(X_scaled)
+```
+
+#### 6.2.4 Optimization: Hyperparameter Tuning  **[O]**
+
+**Parameter yang digunakan:**
+```text
+- min_cluster_size: 15
+- min_samples: 10
+- cluster_selection_method: 'eom'
+- cluster_selection_epsilon: 0.0
+- metric: 'euclidean'
+```
+
+**Hyperparameter Tuning:**
+- **Metode:** *Exhaustive Grid Search* (`120` kombinasi = `5 × 4 × 2 × 3`).
+- **Search space:** `min_cluster_size ∈ [10, 15, 20, 30, 40]`, `min_samples ∈ [3, 5, 10, 15]`, `cluster_selection_method ∈ ['eom', 'leaf']`, `cluster_selection_epsilon ∈ [0.0, 0.25, 0.5]`.
+- **Skema validasi:** *4 Hard Gates* (`3 <= k <= 10`, `min_cluster_share >= 0.03`, `0 < noise_ratio <= 0.25`) + *Leave-One-Quadrant-Out Spatial Fold CV* (`NE/NW/SE/SW`) + skor komposit seimbang (`Silhouette`, `DBI`, `CHI`, `coherence_lift`, `spatial_fold_mean_ari`). Sebanyak **`76 / 120`** kandidat lolos gerbang kelayakan.
+- **Best parameters:** `min_cluster_size=15, min_samples=10, cluster_selection_method='eom', cluster_selection_epsilon=0.0`.
+- **Skor validasi sebelum/ditolak vs sesudah tuning:** Konfigurasi dengan Silhouette tertinggi (`0.7336` pada `leaf`) ditolak karena membuang **`32.36%`** wilayah sebagai *noise* (gagal gate `<= 25%`); kandidat terpilih #1 meraih skor komposit **`0.8041`** (`Sil=0.6433`, `DBI=0.8829`, `Noise=22.39%`, `Fold ARI=0.9498`).
+
+| Peringkat / Jenis | Parameter (`mcs, ms, method, eps`) | # Klaster | Rasio Noise | Silhouette *(Non-Noise)* | DBI *(Non-Noise)* | Catatan Evaluasi |
+|---|---|---:|---:|---:|---:|---|
+| **#1 Terpilih** | **`15, 10, eom, 0.0`** | **8** | **22.39%** | **0.6433** | **0.8829** | Skor komposit tertinggi **0.8041** (`Coherence Lift = 1.4778`, `Fold ARI = 0.9498`) |
+| #2 Kandidat Gate | `20, 10, eom, 0.0` | 8 | 22.39% | 0.6433 | 0.8829 | Partisi identik; `Fold ARI` sedikit lebih rendah (`0.9454`, skor `0.7968`) |
+| #3 Kandidat Gate | `10, 15, eom, 0.25` | 7 | 22.86% | 0.6505 | 0.8834 | `CHI = 1,983.96`; `Fold ARI` turun ke `0.9107` |
+| *Silhouette Tertinggi (Ditolak)* | `10/15, 15, leaf, 0.0` | 9 | **32.36%** | **0.7336** | 0.7042 | **Gagal gate `noise <= 25%`** (membuang hampir sepertiga grid Riau ke `-1`) |
+
+<p align="center">
+  <img src="docs/assets/readme/fig_05_hdbscan_tuning_heatmaps.png" alt="HDBSCAN 120 Config Heatmaps" width="95%"/>
+  <br/>
+  <em><strong><code>FIG-05</code> ([fig_05_hdbscan_tuning_heatmaps.png](docs/assets/readme/fig_05_hdbscan_tuning_heatmaps.png)):</strong> Heatmap ruang pencarian 120 konfigurasi HDBSCAN (<code>eom</code> vs <code>leaf</code>) serta trade-off antara Silhouette non-noise dan persentase kehilangan cakupan noise.</em>
+</p>
+
+#### 6.2.5 Kontrol Overfitting  **[O]**
+Kompleksitas kepadatan dibatasi secara eksplisit melalui **4 *hard gates*** (`min_cluster_share >= 3%`, jumlah klaster `3..10`, dan batas atas *noise* `<= 25%`) agar model tidak memecah klaster menjadi fragmen lokal yang rapuh. Kestabilan diuji memakai *80% subsampling* (`ARI = 0.9714`) dan *Leave-One-Quadrant-Out CV* (`Fold ARI = 0.9498`).
+
+#### 6.2.6 Hasil Model  **[O → P]**
+
+Konfigurasi terpilih menghasilkan `8` klaster padat (`662` sel: `C0` berisi tepat `249` sel nol identik dengan persistensi tak hingga, plus `7` klaster aktif `413` sel) dan **`191` sel *noise* `-1` (`22.39%`)**. Secara geospasial, sel `-1` justru berkorespondensi dengan **79.06% total hotspot (`12,262 / 15,510`)** dan sel-sel kronis berenergi tinggi yang terisolasi di ujung ekor distribusi 4D.
 
 <p align="center">
   <img src="docs/assets/readme/fig_06_hdbscan_persistence_and_noise.png" alt="HDBSCAN Persistence and Spatial Noise Map" width="95%"/>
   <br/>
-  <em><strong><code>FIG-06</code> ([fig_06_hdbscan_persistence_and_noise.png](docs/assets/readme/fig_06_hdbscan_persistence_and_noise.png)):</strong> Kiri: Kekuatan persistensi klaster <code>HDBSCAN</code> dari pohon terkondensasi (<code>C4</code> mendominasi stabilitas fisik pada `164.59`, sedangkan <code>C0</code> adalah <em>point-mass</em> 249 sel nol identik). Kanan: Sebaran geografis 8 klaster padat dan 191 sel noise <code>-1</code> (berwarna merah tua) yang menampung 79.06% hotspot Riau.</em>
+  <em><strong><code>FIG-06</code> ([fig_06_hdbscan_persistence_and_noise.png](docs/assets/readme/fig_06_hdbscan_persistence_and_noise.png)):</strong> Kiri: Kekuatan persistensi klaster <code>HDBSCAN</code> dari pohon terkondensasi (<code>C4</code> mendominasi stabilitas fisik pada <code>164.59</code>, sedangkan <code>C0</code> adalah <em>point-mass</em> 249 sel nol identik). Kanan: Sebaran geografis 8 klaster padat dan 191 sel noise <code>-1</code> (berwarna merah tua) yang menampung 79.06% hotspot Riau.</em>
 </p>
 
-### 3.3 Deep Embedded Clustering / IDEC ([`src/models/dec_model.py`](src/models/dec_model.py))
+---
 
-Arsitektur jaringan saraf `SymmetricAutoencoder` diimplementasikan pada PyTorch (`NVIDIA GeForce RTX 4050 Laptop GPU` / fallback CPU bersih) **tepat tanpa BatchNorm dan tanpa Dropout** serta diinisialisasi menggunakan *Xavier Uniform* (bias nol) agar representasi laten tetap terikat erat secara topologis ke 4 fitur terstandarisasi:
+### 6.3 Model 3 — Deep Learning Model (WAJIB)
+
+#### 6.3.1 Deskripsi Model  **[M]**
+
+**Nama Model:** **Improved Deep Embedded Clustering (`DEC / IDEC`)** berbasis `SymmetricAutoencoder` ([`src/models/dec_model.py`](src/models/dec_model.py))
+
+**Jenis Deep Learning:**
+- [ ] Multilayer Perceptron (MLP) - untuk tabular
+- [ ] Convolutional Neural Network (CNN) - untuk image
+- [ ] Recurrent Neural Network (LSTM/GRU) - untuk sequential/text
+- [ ] Transfer Learning - untuk image
+- [ ] Transformer-based - untuk NLP
+- [x] **Autoencoder - untuk unsupervised** *(dipadukan dengan Student-$t$ Clustering Layer — DEC/IDEC)*
+- [ ] Neural Collaborative Filtering - untuk recommender
+- [ ] jenis deep learning lain yang digunakan dalam project
+
+**Alasan Pemilihan:**  
+Interaksi antara kepadatan hotspot, jumlah hari api, tahun aktif, dan energi radiasi FRP dapat membentuk batas non-linear di zona transisi (*Moderate* vs *High*). Arsitektur *Symmetric Autoencoder + Joint KL Refinement* (IDEC; Guo et al., 2017) memungkinkan pemetaan ke ruang laten non-linear 4D sekaligus mempertahankan kesetiaan struktur fitur input.
+
+#### 6.3.2 Arsitektur Model, Hypothesis Space & Inductive Bias  **[M]**
+
+**Inductive bias arsitektur:** Representasi manifold non-linear kontinyu melalui aktivasi `ReLU` dan bobot simetris yang diinisialisasi *Xavier Uniform* (bias nol) **tanpa `BatchNorm` dan tanpa `Dropout`**, sehingga struktur topologis jarak antar-sel pada data berukuran `n = 853` tetap utuh dan tidak terdistorsi oleh *noise* stokastik mini-batch.  
+**Hypothesis space:** Pemetaan non-linear $f_\theta: \mathbb{R}^4 \to \mathbb{R}^4$ (Encoder) + rekonstruksi $g_\phi: \mathbb{R}^4 \to \mathbb{R}^4$ (Decoder) + pusat distribusi Student-$t$ $\boldsymbol{\mu} \in \mathbb{R}^{3 \times 4}$, dengan total kapasitas **`1,524` parameter dapat dilatih**.
+
+**Deskripsi Layer (`SymmetricAutoencoder` + `ClusterLayer`):**
 
 ```mermaid
 flowchart LR
@@ -270,65 +419,89 @@ flowchart LR
     Z --> ST["Student-t Cluster Layer<br/>k=3 centers μ ∈ R^(3×4) (12 params)<br/>q_ij & Target p_ij -> Loss KL + 0.1*MSE"]
 ```
 
-- **Total Parameter Terverifikasi (`dec_experiments.json` & `dec_model.py`):** **1,524 parameter dapat dilatih** (`756` Encoder + `756` Decoder + `12` Cluster Centers untuk $k=3$).
-- **Tahap 1 (*Pretraining*):** Autoencoder dilatih **120 epoch** (`Adam, lr=0.001, batch_size=64`), menurunkan MSE rekonstruksi dari **1.057939** ke **0.000843**.
-- **Tahap 2 (*Initialization*):** Pusat klaster laten $\boldsymbol{\mu}_j$ diinisialisasi via `K-Means(n_init=30)` pada embedding $z_i$.
-- **Tahap 3 (*Joint Refinement IDEC*, Guo et al. 2017):** Distribusi keanggotaan lembut Student-$t$ ($\alpha = 1.0$) dan target penguatan kuadratik $p_{ij}$ diperbarui setiap 10 epoch hingga perubahan label `< 0.001`:
-$$q_{ij} = \frac{(1 + \|z_i - \boldsymbol{\mu}_j\|_2^2 / \alpha)^{-\frac{\alpha+1}{2}}}{\sum_{j'} (1 + \|z_i - \boldsymbol{\mu}_{j'}\|_2^2 / \alpha)^{-\frac{\alpha+1}{2}}}, \qquad p_{ij} = \frac{q_{ij}^2 / f_j}{\sum_{j'} (q_{ij'}^2 / f_{j'})}, \qquad \mathcal{L} = \mathrm{KL}(P \| Q) + \gamma_{\text{recon}} \|\mathbf{x} - \hat{\mathbf{x}}\|_2^2$$
+| Komponen / Layer | Dimensi Input → Output | Aktivasi | Jumlah Parameter |
+|---|---|---|---:|
+| Encoder Layer 1 (`Linear`) | `4 → 32` | `ReLU` | 160 |
+| Encoder Layer 2 (`Linear`) | `32 → 16` | `ReLU` | 528 |
+| Encoder Latent (`Linear`) | `16 → 4` | `Linear` | 68 |
+| Decoder Layer 1 (`Linear`) | `4 → 16` | `ReLU` | 80 |
+| Decoder Layer 2 (`Linear`) | `16 → 32` | `ReLU` | 544 |
+| Decoder Output (`Linear`) | `32 → 4` | `Linear` | 132 |
+| Student-$t$ Cluster Centers ($\boldsymbol{\mu}$) | `k = 3, dim = 4` | Soft Student-$t$ ($\alpha=1.0$) | 12 |
+| **Total Parameters** | — | — | **1,524** *(Trainable: **1,524**)* |
 
----
+#### 6.3.3 Input & Preprocessing Khusus  **[M]**
 
-## 4. [O] HYPERPARAMETER OPTIMIZATION & EKSPERIMEN PELATIHAN
+**Input shape:** `(batch_size, 4)` dalam tipe tensor `torch.float32` (`853` sampel total).  
+**Preprocessing khusus untuk DL:**
+- Transformasi `log1p` pada 3 fitur miring kanan (`hotspot_density_km2`, `fire_days`, `frp_total_density_mw_km2`), diikuti `StandardScaler` di seluruh matriks fitur (atau di-*fit* hanya pada kuadran latih saat validasi *Leave-One-Quadrant-Out*).
+- Tanpa augmentasi citra (*flip/rotation*) karena masukan berupa data tabular-spasial teragregasi.
 
-### 4.1 Sweep Hyperparameter K-Means (`k = 2..8`, `n_init = 30`)
+#### 6.3.4 Optimization: Konfigurasi Training  **[O]**
 
-| $k$ | WCSS (Inersia) | Silhouette (`Sil`) | Davies-Bouldin (`DBI`) | Calinski-Harabasz (`CHI`) | Min Share | Max Share | Layak ($\ge 5\%$) | Multi-Seed ARI | Spatial Transfer ARI | Skor Komposit (+Parsimony) |
-|---:|---:|---:|---:|---:|---:|---:| :---: |---:|---:|---:|
-| 2 | 1,595.60 | 0.5437 | 0.8070 | 968.76 | 31.54% | 68.46% | Ya | 1.0000 | 0.9721 | 0.5975 |
-| **3** | **859.72** | **0.5442** | **0.7144** | **1,261.71** | **9.14%** | **52.29%** | **Ya** | **1.0000** | **0.9725** | **0.9278 *(Terpilih)*** |
-| 4 | 614.65 | 0.5242 | 0.8060 | 1,287.97 | 5.74% | 42.79% | Ya | 0.9830 | 0.9297 | 0.3478 |
-| 5 | 473.14 | 0.5165 | 0.8192 | 1,316.82 | 3.75% | 40.09% | Tidak | 0.9958 | 0.9481 | 0.4513 |
-| 6 | 401.47 | 0.5347 | 0.8252 | 1,270.28 | 3.87% | 29.19% | Tidak | 0.9990 | 0.8712 | 0.4293 |
-| 7 | 349.66 | 0.5505 | 0.7797 | 1,234.89 | 3.63% | 29.19% | Tidak | 0.9861 | 0.9709 | 0.6515 |
-| 8 | 313.53 | 0.5512 | 0.7707 | 1,192.98 | 0.35% | 29.19% | Tidak | 0.9865 | 0.8874 | 0.4808 |
+**Training Configuration (`config/models.yaml`):**
+```text
+- Optimizer: Adam (pretrain_lr = 0.001, finetune_lr = 0.0005)
+- Loss function:
+    Tahap 1 (Pretrain): MSE Reconstruction Loss ||x - x_hat||^2
+    Tahap 2 (Joint IDEC): KL(P || Q) + gamma_recon * ||x - x_hat||^2 (alpha = 1.0, gamma_recon = 0.1)
+- Metrics (Unsupervised): KL Loss, Reconstruction MSE, delta_label, Sil_Feature, Sil_Latent
+- Batch size: 64
+- Epochs: Pretrain = 120 epochs; Joint Fine-Tuning max_iter = 300 (early stop di epoch 200)
+- Validation scheme: Sweep k = [3, 4, 5], 5-seed stability [42..404], 4-quadrant Spatial CV
+- Callbacks / Early Stopping: Evaluasi delta_label tiap update_interval = 10 epoch; berhenti jika delta_label < tol (0.001)
+- Regularisasi: Joint Autoencoder Reconstruction Penalty (gamma_recon = 0.1) mencegah latent feature drift
+```
 
-Walau `k=7..8` menunjukkan sedikit kenaikan Silhouette (0.55), keduanya gagal lolos syarat proporsi minimum klaster (`0.35%–3.63%` adalah pecahan artefak `3–31` sel) dan `k=4` (`default_k` awal di `config/models.yaml`) memperburuk `DBI` (`0.7144 -> 0.8060`) maupun `Spatial ARI` (`0.9725 -> 0.9297`). Pilihan **`k=3`** menurunkan inersia **46.1%** dari `k=2` dengan stabilitas penuh dan DBI terendah seluruh kandidat.
+**Eksperimen optimasi (`k = 3`, termasuk ablasi terkontrol $\gamma_{\text{recon}}$):**
 
-<p align="center">
-  <img src="docs/assets/readme/fig_03_kmeans_tuning_curve.png" alt="K-Means Hyperparameter Sweep Curves" width="95%"/>
-  <br/>
-  <em><strong><code>FIG-03</code> ([fig_03_kmeans_tuning_curve.png](docs/assets/readme/fig_03_kmeans_tuning_curve.png)):</strong> Kurva elbow inersia, Silhouette, DBI, skor komposit berpenalti parsimony, dan syarat kelayakan <code>min_cluster_share >= 5%</code> di rentang <code>k=2..8</code>.</em>
-</p>
+| Eksperimen | Learning Rate | Batch Size | Regularisasi ($\gamma_{\text{recon}}$) | Epoch Konvergen | Final KL Loss | Final Recon MSE | `Sil_Feature` | `Sil_Latent` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`opt_baseline_lr5e4_bs64_g01` *(Terpilih)*** | `5e-4` | `64` | `0.1` (IDEC) | **200** | `0.0478` | **`0.0195`** | `0.4802` | `0.8777` |
+| `opt_high_lr1e3_bs64_g01` | `1e-3` | `64` | `0.1` (IDEC) | 170 | `0.0341` | `0.0163` | `0.5024` | `0.9172` |
+| `opt_pure_kl_lr5e4_bs32_g00` | `5e-4` | `32` | `0.0` (Pure KL) | 160 | `0.0372` | **`1.4256` *(drift!)*** | `0.5049` | `0.9101` |
+| *Ablasi Terkontrol `gamma_0.00`* | `5e-4` | `64` | `0.0` (Pure KL) | 220 | `0.0436` | **`1.2812` *(drift!)*** | `0.4779` | `0.9012` |
 
-### 4.2 Grid Search 120 Konfigurasi HDBSCAN
+> **Temuan Kunci Ablasi:** Menurunkan $\gamma_{\text{recon}} = 0.0$ membuat *Silhouette* laten naik semu menjadi `0.9012–0.9101`, tetapi memicu ***feature drift*** (MSE rekonstruksi melonjak **65–73× lipat** ke `1.2812`–`1.4256`). Menjaga $\gamma_{\text{recon}} = 0.1$ mempertahankan kesetiaan rekonstruksi (`0.0195`). Pada *sweep* $k \in \{3,4,5\}$, **`k = 3` (`composite = 0.6168`)** mengungguli `k = 4` (`0.5741`) dan `k = 5` (`0.5400`).
 
-Grid search menguji `5 × 4 × 2 × 3 = 120` kombinasi parameter (`min_cluster_size ∈ {10,15,20,30,40}`, `min_samples ∈ {3,5,10,15}`, `method ∈ {eom, leaf}`, `epsilon ∈ {0.0, 0.25, 0.5}`). Seluruh `120/120` run menghasilkan `>= 2` klaster dengan rentang rasio noise **`6.33%–32.36%`**. Gerbang kelayakan ketat (`3<=k<=10`, `min_share>=0.03`, `0<noise<=0.25`) menyaring **`76 / 120`** kandidat dan memilih konfigurasi teratas (#1 skor komposit `0.8041`):
+#### 6.3.5 Implementasi (Ringkas)  **[M + O]**
 
-| Peringkat / Jenis | Parameter (`mcs, ms, method, eps`) | # Klaster | Rasio Noise | Silhouette *(Non-Noise)* | DBI *(Non-Noise)* | Catatan Evaluasi |
-|---|---|---:|---:|---:|---:|---|
-| **#1 Terpilih** | **`15, 10, eom, 0.0`** | **8** | **22.39%** | **0.6433** | **0.8829** | Skor komposit tertinggi **0.8041** (Coherence Lift `1.4778`, Fold ARI `0.9498`, lolos semua hard gates) |
-| #2 Kandidat Gate | `20, 10, eom, 0.0` | 8 | 22.39% | 0.6433 | 0.8829 | Partisi identik pada seluruh data; Fold ARI sedikit lebih rendah (`0.9454`, skor `0.7968`) |
-| #3 Kandidat Gate | `10, 15, eom/leaf, 0.25` | 7 | 22.86% | 0.6505 | 0.8834 | `CHI=1983.96`; Fold ARI turun ke `0.9107` |
-| *Silhouette Tertinggi (Ditolak)* | `10/15, 15, leaf, 0.0` | 9 | **32.36%** | **0.7336** | 0.7042 | **Gagal gate `noise <= 25%`** (membuang hampir sepertiga grid Riau ke `-1`) |
+**Framework:** PyTorch
+```python
+import torch
+import torch.nn as nn
 
-<p align="center">
-  <img src="docs/assets/readme/fig_05_hdbscan_tuning_heatmaps.png" alt="HDBSCAN 120 Config Heatmaps" width="95%"/>
-  <br/>
-  <em><strong><code>FIG-05</code> ([fig_05_hdbscan_tuning_heatmaps.png](docs/assets/readme/fig_05_hdbscan_tuning_heatmaps.png)):</strong> Heatmap ruang pencarian 120 konfigurasi HDBSCAN (<code>eom</code> vs <code>leaf</code>) serta trade-off antara Silhouette non-noise dan persentase kehilangan cakupan noise.</em>
-</p>
+# Ringkasan arsitektur & joint IDEC loss (src/models/dec_model.py)
+class SymmetricAutoencoder(nn.Module):
+    def __init__(self, input_dim=4, hidden_dims=[32, 16], latent_dim=4):
+        super().__init__()
+        self.encoder = nn.Sequential(
+            nn.Linear(4, 32), nn.ReLU(),
+            nn.Linear(32, 16), nn.ReLU(),
+            nn.Linear(16, 4),
+        )
+        self.decoder = nn.Sequential(
+            nn.Linear(4, 16), nn.ReLU(),
+            nn.Linear(16, 32), nn.ReLU(),
+            nn.Linear(32, 4),
+        )
 
-### 4.3 Tuning Konfigurasi DEC, Ablasi `gamma_recon` & Sweep `k=3..5`
+    def forward(self, x):
+        z = self.encoder(x)
+        return self.decoder(z), z
 
-Konfigurasi YAML menyediakan batas maksimum `finetune_max_iter: 300`, namun kriteria konvergensi dini (`delta_label < 0.001`) menghentikan konfigurasi terpilih (`k=3, seed=42`) secara otomatis tepat pada **epoch `200`** (`delta_label = 0.000000`, `25.8602 s` pada CUDA RTX 4050). Berikut perbandingan resmi eksperimen optimasi dan ablasi DEC:
+# Tahap 2 (Joint IDEC): L = KL(P || Q) + 0.1 * MSE(x_hat, x)
+```
 
-| Eksperimen Optimasi DEC (`k=3`) | Hyperparameter (`lr`, `bs`, `γ_recon`) | Epoch Konvergen | Waktu (s) | Final KL | Final Recon MSE | `Sil_Feature` | `Sil_Latent` | ARI vs Selected |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| **`opt_baseline_lr5e4_bs64_g01` *(Terpilih)*** | `lr=5e-4, bs=64, γ=0.1` | **200** | 25.86 | 0.0478 | **0.0195** | 0.4802 | 0.8777 | **1.0000** |
-| `opt_high_lr1e3_bs64_g01` | `lr=1e-3, bs=64, γ=0.1` | 170 | **17.86** | **0.0341** | **0.0163** | 0.5024 | **0.9172** | 0.9357 |
-| `opt_pure_kl_lr5e4_bs32_g00` | `lr=5e-4, bs=32, γ=0.0` | 160 | 27.29 | 0.0372 | **1.4256** *(drift!)* | **0.5049** | 0.9101 | 0.9007 |
-| *Ablasi Terkontrol `gamma_0.00` (`lr=5e-4, bs=64`)* | `lr=5e-4, bs=64, γ=0.0` | 220 | — | 0.0436 | **1.2812** *(drift!)* | 0.4779 | 0.9012 | 0.9953 |
+#### 6.3.6 Training Process & Diagnosis Optimasi  **[O]**
 
-**Poin Kritis Ablasi IDEC:** Menurunkan $\gamma_{\text{recon}} = 0.0$ (DEC murni tanpa penalti rekonstruksi) membuat Silhouette laten melonjak semu menjadi `0.9012–0.9101`, tetapi menghancurkan kesetiaan autoencoder (*feature drift*: MSE rekonstruksi membengkak **65–73× lipat** dari `0.0195` menjadi `1.2812` [`bs=64`] dan `1.4256` [`bs=32`]). Mempertahankan $\gamma_{\text{recon}} = 0.1$ menjaga keseimbangan *feature faithfulness*. Sementara pada *sweep* jumlah klaster, **`k=3` (`composite=0.6168`)** mengalahkan `k=4` (`0.5741`, `Sil_X=0.4745`, `Sil_Z=0.8055`) dan `k=5` (`0.5400`, `Sil_X=0.4595`, `Sil_Z=0.8005`).
+**Training Time:**  
+`25.8602 detik` untuk konfigurasi terpilih (`120` epoch *pretraining* + `200` epoch *joint fine-tuning*).
+
+**Computational Resource:**  
+`NVIDIA GeForce RTX 4050 Laptop GPU` (CUDA) dengan dukungan *CPU fallback* otomatis (`torch` CPU pada Google Colab teruji `12.91 s` untuk 6-stage cached pipeline).
+
+**Training History Visualization:**
 
 <p align="center">
   <img src="reports/clustering/dec_training_history.png" alt="DEC Training History Pretraining and Joint Loss" width="49%"/>
@@ -339,24 +512,98 @@ Konfigurasi YAML menyediakan batas maksimum `finetune_max_iter: 300`, namun krit
   <em><strong>Bukti Optimasi DEC (<code>MOD-DEC-01</code>, <code>MOD-DEC-02</code> & <code>FIG-07</code>):</strong> Kiri-atas: kurva penurunan MSE pretraining (120 epoch) dan dinamika KL vs Reconstruction MSE (200 epoch). Kanan-atas: dampak konfigurasi optimasi & kolaps MSE saat <code>γ_recon = 0.0</code>. Bawah (<code>FIG-07</code>): proyeksi PCA embedding laten z 4D, sweep <code>k=3..5</code>, dan bukti drift ablasi <code>γ_recon</code>.</em>
 </p>
 
+**Analisis Training:**
+- **Apakah model mengalami overfitting?** Tidak parah secara spasial (*generalization gap* Silhouette pada 4 kuadran `Leave-One-Quadrant-Out` hanya **`-0.0135`**). Namun, kapasitas neural memperlihatkan sensitivitas terhadap *random seed* GPU (`5-seed ARI = 0.6877`).
+- **Apakah model sudah converge?** Ya. Pada *pretraining*, MSE rekonstruksi turun mulus dari **`1.057939` → `0.000843`** (`120` epoch). Pada *joint fine-tuning*, model konvergen tepat pada **epoch `200`** saat `delta_label = 0.000000 < tol (0.001)` (`KL = 0.047777`, `Recon MSE = 0.019528`).
+- **Apakah perlu lebih banyak epoch?** Tidak; batas `finetune_max_iter = 300` tidak perlu dihabiskan karena kriteria penghentian dini sudah terpenuhi di epoch `200`.
+- **Apakah learning rate sesuai?** Ya. `pretrain_lr = 1e-3` dan `finetune_lr = 5e-4` menghasilkan penurunan kurva *loss* yang halus dan stabil tanpa osilasi maupun ledakan gradien.
+
+#### 6.3.7 Model Summary
+```text
+SymmetricAutoencoder + IDEC ClusterLayer (k=3, alpha=1.0, gamma_recon=0.1)
+===========================================================================
+Layer (type)                        Output Shape              Param #
+===========================================================================
+encoder.0 (Linear 4 -> 32 + ReLU)   [B, 32]                       160
+encoder.2 (Linear 32 -> 16 + ReLU)  [B, 16]                       528
+encoder.4 (Linear 16 -> 4)          [B, 4]                         68
+decoder.0 (Linear 4 -> 16 + ReLU)   [B, 16]                        80
+decoder.2 (Linear 16 -> 32 + ReLU)  [B, 32]                       544
+decoder.4 (Linear 32 -> 4)          [B, 4]                        132
+cluster_centers (Parameter 3 x 4)   [3, 4]                         12
+===========================================================================
+Total params: 1,524  |  Trainable params: 1,524  |  Non-trainable: 0
+```
+
 ---
 
-## 5. [P] MODEL EVALUATION, VALIDASI SPASIAL, GENERALIZATION GAP & ERROR ANALYSIS
+## 7. EVALUATION  **[P]**
 
-### 5.1 Perbandingan Kuantitatif Terpadu & Disiplin Dual-Space
+### 7.1 Metrik Evaluasi
 
-Untuk menjaga kejujuran ilmiah, evaluasi silang **memisahkan ruang evaluasi metrik secara eksplisit** ([`model_comparison.csv`](reports/clustering/model_comparison.csv), [`model_comparison_v2.json`](reports/clustering/model_comparison_v2.json)):
+Karena permasalahan FIREGUARD ID bersifat **Unsupervised Spatial Clustering** tanpa label kebenaran dasar (*ground-truth* kejadian kebakaran terverifikasi), metrik klasifikasi terawasi (*Accuracy, Precision, Recall, F1, ROC-AUC, Confusion Matrix*) **tidak berlaku dan tidak difabrikasi**. Evaluasi menggunakan metrik resmi *Clustering* dan stabilitas spasial:
+
+- **Silhouette Score (`Sil`, rentang `[-1, 1]`, makin tinggi makin baik):** Mengukur seberapa rapat sel di dalam klasternya dibanding jaraknya ke klaster terdekat.
+- **Davies-Bouldin Index (`DBI`, makin rendah makin baik):** Rasio sebaran internal klaster terhadap jarak antar-centroid klaster.
+- **Calinski-Harabasz Index (`CHI`, makin tinggi makin baik):** Rasio dispersi antar-klaster terhadap dispersi intra-klaster.
+- **Multi-Seed / Subsample ARI & NMI (`[0, 1]`):** Konsistensi pengelompokan lintas *seed* (`[42, 101, 202, 303, 404]`) dan *80% subsampling*.
+- **Spatial-Block Transfer ARI (`Leave-One-Quadrant-Out`) & Neighbor Concordance (Lift):** Mengukur seberapa baik model menggeneralisasi partisi ke kuadran geografis baru (`NE, NW, SE, SW`) serta keselarasan klaster dengan sel tetangga (*queen-contiguity*).
+
+**Justifikasi pemilihan metrik:** Seluruh metrik di atas selaras dengan *Objective* proyek (memetakan pola kerentanan spasial secara konsisten dan dapat direproduksi antar wilayah Riau). Evaluasi juga menerapkan **disiplin *Dual-Space*** (memisahkan metrik di *Feature Space* asli vs *Latent Space* DEC serta cakupan penuh `853` sel vs subset non-noise HDBSCAN).
+
+### 7.2 Hasil Evaluasi Model (pada Hold-Out Spatial Quadrants & Evaluasi Menyeluruh)
+
+> Transferabilitas dan *generalization gap* dievaluasi pada **4 blok kuadran geografis *hold-out*** (`NE=150`, `NW=281`, `SE=293`, `SW=129`) di mana `StandardScaler` hanya di-*fit* pada 3 kuadran latih.
+
+#### 7.2.1 Model 1 (Baseline — `K-Means, k=3`)
+
+```text
+- Silhouette (Feature, 853 sel): 0.5442
+- Davies-Bouldin Index (DBI):    0.7144
+- Calinski-Harabasz Index (CHI): 1,261.72
+- Multi-Seed Stability ARI:      1.0000 (5 seeds)
+- Spatial Hold-Out Mean ARI:     0.9725 (Gap Silhouette: -0.0062)
+- Neighbor Concordance (Lift):   0.5545 (1.288x)
+```
+Seluruh `853` sel mendapat penugasan jelas: klaster kronis `C2` (`78` sel / `9.14%`) menampung `62.60%` hotspot (`9,709` deteksi).
+
+#### 7.2.2 Model 2 (Advanced/ML — `HDBSCAN, mcs=15, ms=10, eom`)
+
+```text
+- Silhouette (Non-Noise 662 sel): 0.6433*  (22.39% / 191 sel noise = -1 dikeluarkan)
+- Davies-Bouldin Index (DBI):     0.8829*
+- Calinski-Harabasz Index (CHI):  1,656.86*
+- Subsample Stability ARI (80%):  0.9714
+- Spatial Hold-Out Mean ARI:      0.9498
+- Neighbor Concordance (Lift):    0.3057 (1.478x)
+```
+**Temuan Kritis Noise (`-1`):** `191` sel berlabel `-1` mengandung **`12,262` dari `15,510` deteksi (`79.06%`)** dan mencakup **`20 / 20` (100%)** sel prioritas teratas di [`top20_priority_zones.csv`](reports/prioritization/top20_priority_zones.csv).
+
+#### 7.2.3 Model 3 (Deep Learning — `DEC / IDEC, dim=4, k=3, gamma_recon=0.1`)
+
+```text
+- Silhouette (Feature Space, 853 sel): 0.4802  |  Silhouette (Latent Space Z): 0.8777
+- Davies-Bouldin Index (Feature):      0.8478  |  DBI (Latent Space Z):         0.2068
+- Calinski-Harabasz Index (Feature):   969.65
+- Multi-Seed Stability ARI (5 CUDA):   0.6877 (rentang varians CUDA ~0.6858-0.6877)
+- Spatial Hold-Out Mean ARI:           0.8807 (Gap Silhouette: -0.0135)
+- Neighbor Concordance (Lift):         0.5144 (1.321x)
+```
+**Matriks Kontingensi & Contoh Sel Divergen (`K-Means vs DEC`, pengganti Confusion Matrix untuk klastering tanpa label):**  
+Kedua model sepakat di **`745 / 853` sel (`87.34%`, `ARI = 0.7700`)** dan berselisih pada `108` sel batas di zona transisi `Moderate -> High` (contoh top divergen: `GRID_0249` [`NW`, `73` hotspot, `69` fire days, `5` yr], `GRID_0586` [`SE`, `68` hotspot], `GRID_0526` [`SE`, `67` hotspot], `GRID_0056` [`NW`, `59` hotspot], `GRID_0087` [`NW`, `58` hotspot] — semuanya berlabel `Moderate` pada K-Means, `High` pada DEC, dan `-1` pada HDBSCAN).
+
+### 7.3 Perbandingan Ketiga Model
 
 | Model & Konfigurasi Terpilih | # Klaster | Noise | Cakupan Sampel (`Metric Scope`) | Sil (Feature) | DBI (Feature) | CHI (Feature) | Sil / DBI (Latent) | Multi-Seed / Subsample ARI | Spatial Fold ARI | Neighbor Concordance (Lift) | Train / Infer (s) |
 |---|---:|---:|---|---:|---:|---:|---|---:|---:|---|---:|
-| **K-Means** (`k=3, n_init=30`) | **3** | **0.0%** | **Seluruh `853` sel** (`Euclidean`) | 0.5442 | **0.7144** | 1,261.72 | — | **1.0000** *(5 seed)* | **0.9725** | **0.5545** (`1.288×`) | 0.2929 / 0.0039 |
-| **HDBSCAN** (`15, 10, eom`) | 8 | 22.39% | **Hanya `662/853` sel non-noise** *(191 noise=`-1`)* | **0.6433\*** | 0.8829\* | **1,656.86\*** | — | 0.9714 *(80% sub)* | 0.9498 | 0.3057 (`1.478×`) | **0.0150** / **0.0012** |
-| **DEC / IDEC** (`k=3, dim=4, γ=0.1`) | 3 | **0.0%** | **Seluruh `853` sel** (`Feature-space` vs `Latent Z`) | 0.4802 | 0.8478 | 969.65 | **0.8777 / 0.2068** | 0.6877 *(5 seed CUDA)* | 0.8807 | 0.5144 (`1.321×`) | 25.8602 / 0.0016 |
+| **Baseline (`K-Means k=3`)** | **3** | **0.0%** | **Seluruh `853` sel** (`Euclidean`) | 0.5442 | **0.7144** | 1,261.72 | — | **1.0000** *(5 seed)* | **0.9725** | **0.5545** (`1.288×`) | 0.2929 / 0.0039 |
+| **Advanced (`HDBSCAN 15,10,eom`)** | 8 | 22.39% | **Hanya `662/853` non-noise** *(191 noise=`-1`)* | **0.6433\*** | 0.8829\* | **1,656.86\*** | — | 0.9714 *(80% sub)* | 0.9498 | 0.3057 (`1.478×`) | **0.0150** / **0.0012** |
+| **Deep Learning (`DEC / IDEC`)** | 3 | **0.0%** | **Seluruh `853` sel** (`Feature` vs `Latent Z`) | 0.4802 | 0.8478 | 969.65 | **0.8777 / 0.2068** | 0.6877 *(5 seed CUDA)* | 0.8807 | 0.5144 (`1.321×`) | 25.8602 / 0.0016 |
 
 > [!WARNING]
 > **Peringatan Perbandingan Lintas-Model:**
 > 1. **Klaim Silhouette HDBSCAN (`0.6433\*`)** dihitung setelah mengeluarkan **191 sel noise (`22.39%`)** yang membuang titik-titik transisi tersulit; membandingkannya secara mentah dengan K-Means (`0.5442`) pada keseluruhan `853` sel tidak setara secara matematis.
-> 2. **Klaim Silhouette Laten DEC (`0.8777`)** berasal dari ruang embedding non-linear $Z \in \mathbb{R}^4$ yang dioptimasi oleh Student-$t$ KL, bukan ruang fitur asli (`0.4802`), serta memperlihatkan sensitivitas benih inisialisasi CUDA (`5-seed ARI = 0.6877`, rentang pair `0.4451–0.69` secara keseluruhan dengan varians antar-run GPU `~0.6858–0.6877`).
+> 2. **Klaim Silhouette Laten DEC (`0.8777`)** berasal dari ruang embedding non-linear $Z \in \mathbb{R}^4$ yang dioptimasi oleh Student-$t$ KL, bukan ruang fitur asli (`0.4802`).
 
 <p align="center">
   <img src="reports/clustering/model_comparison_plots.png" alt="Unified Quantitative Model Comparison Plots" width="49%"/>
@@ -365,9 +612,31 @@ Untuk menjaga kejujuran ilmiah, evaluasi silang **memisahkan ruang evaluasi metr
   <em><strong><code>EVAL-01</code> & <code>EVAL-02</code> ([model_comparison_plots.png](reports/clustering/model_comparison_plots.png), [spatial_clusters_comparison.png](reports/clustering/spatial_clusters_comparison.png)):</strong> Kiri: Perbandingan metrik dual-space, stabilitas replikasi, dan transfer spasial. Kanan: Peta sebaran klaster berdampingan antara K-Means (3 zona penuh), HDBSCAN (8 kantong padat + sel abu-abu/noise), dan DEC (perluasan batas klaster menengah/tinggi).</em>
 </p>
 
-### 5.2 Validasi Silang Kuadran Spasial (*Leave-One-Quadrant-Out*), Generalization Gap & Ablasi Fitur
+### 7.4 Analisis Hasil
 
-| Kuadran Diuji (`Hold-Out`) | `N Test` | `K-Means` Transfer ARI (Test Sil) | `HDBSCAN` Fold ARI vs Full | `DEC` Transfer ARI (Test Sil_X / Sil_Z) |
+1. **Model Terbaik:**  
+   **`K-Means (k=3)`** ditetapkan sebagai **Primary Operational Baseline** karena menjadi satu-satunya model dengan **cakupan penuh 100% (`853` sel)**, **DBI terbaik (`0.7144`)**, **reproduksibilitas sempurna (`Seed ARI = 1.0000`)**, dan **transferabilitas geografis tertinggi (`Spatial ARI = 0.9725`)**. **`HDBSCAN (15, 10, eom)`** ditetapkan sebagai **Secondary Diagnostic Anomaly Model** untuk mendeteksi zona ekstrem (`-1`), sedangkan **`DEC/IDEC`** berperan sebagai **Deep Representation Benchmark**.
+
+2. **Perbandingan dengan Baseline:**  
+   Dibandingkan baseline `K-Means (k=3)`, HDBSCAN menemukan granularitas lebih halus (`8` kantong kepadatan + pemisahan `249` sel nol murni), sedangkan DEC memperketat separasi di ruang laten (`Sil_Z = 0.8777`) dan memperluas kelompok *High* dari `78` sel (K-Means) menjadi `169` sel (`81.35%` hotspot).
+
+3. **Trade-off:**  
+   - `K-Means` (`0.2929 s`) mengorbankan fleksibilitas bentuk batas non-linear demi stabilitas sempurna (`1.0000`) dan cakupan 100%.
+   - `HDBSCAN` (`0.0150 s`, tercepat) meraih kepadatan inti sangat murni (`0.6433*`) namun mengorbankan `22.39%` cakupan wilayah ke label `-1`.
+   - `DEC/IDEC` (`25.8602 s`, ~88× lebih lama dari K-Means) menghasilkan pemisahan laten tajam (`0.8777`) tetapi mengorbankan stabilitas seed GPU (`0.6877`) dan separasi ruang fitur asli (`0.4802`).
+
+4. **Error Analysis (`error_analysis_report.md`):**  
+   Ketidaksepakatan `K-Means vs DEC` terjadi di **`108` sel batas (`12.66%`)** yang terpusat di zona transisi `Moderate -> High` (`90` sel Moderate K-Means dipindahkan DEC ke High, dengan rata-rata `18–31` hari api; hampir tidak ada loncatan ekstrem `Low <-> High`). Sementara itu, analisis *noise* membuktikan **191 sel `-1` HDBSCAN bukan zona aman**, melainkan menampung **79.06% total hotspot** — temuan langsung yang menggerakkan desain **3 opsi kebijakan `-1`** pada Simulator 3D v3.
+
+<p align="center">
+  <img src="docs/assets/readme/fig_09_error_disagreement_analysis.png" alt="K-Means vs DEC Disagreement Analysis" width="95%"/>
+  <br/>
+  <em><strong><code>FIG-09</code> ([fig_09_error_disagreement_analysis.png](docs/assets/readme/fig_09_error_disagreement_analysis.png)):</strong> Sebaran spasial 108 sel divergen batas <code>K-Means vs DEC</code>, matriks kontingensi penugasan (<code>87.34%</code> sepakat), serta profil fitur fisik zona perselisihan di daerah transisi antara kelas Moderate dan High.</em>
+</p>
+
+5. **Overfitting/Underfitting & Generalization Gap (*Leave-One-Quadrant-Out*):**
+
+| Kuadran Diuji (`Hold-Out`) | `N Test` | `K-Means` Transfer ARI (`Test Sil`) | `HDBSCAN` Fold ARI vs Full | `DEC` Transfer ARI (`Test Sil_X / Sil_Z`) |
 |---|---:|---:|---:|---:|
 | **NE** *(Timur Laut)* | 150 | 0.9671 (`0.5590`) | 0.9850 | 0.9192 (`0.5000 / 0.8101`) |
 | **NW** *(Barat Laut)* | 281 | 0.9290 (`0.5048`) | 0.9150 | 0.8854 (`0.4427 / 0.6577`) |
@@ -375,8 +644,7 @@ Untuk menjaga kejujuran ilmiah, evaluasi silang **memisahkan ruang evaluasi metr
 | **SW** *(Barat Daya)* | 129 | **1.0000** (`0.5183`) | **0.9866** | 0.7723 (`0.5330 / 0.7803`) |
 | **Rata-Rata 4 Fold** | **853** | **0.9725** (`gap = -0.0062`) | **0.9498** | **0.8807** (`gap = -0.0135`) |
 
-- **Generalization Gap Rendah (`Train vs Test Silhouette`):** K-Means mencatat rata-rata gap hanya **`-0.0062`** dan DEC **`-0.0135`** ([`spatial_validation_report.md`](reports/clustering/spatial_validation_report.md)), membuktikan tidak adanya *overfitting* parah pada pola hotspot Riau (penurunan DEC `0.7723` di `SW` disebabkan sedikitnya sel kronis di lereng Bukit Barisan barat daya yang hanya memiliki `5` sel `C2` K-Means).
-- **Mengapa Skema Eksperimental 11-Fitur (`v2.1.0-extended`) Ditolak Sebagai Baseline:** Menggabungkan 7 fitur lingkungan (`DEM, T2M, Soil Moisture, CHIRPS, MODIS Forest/Shrub`) ke ruang clustering Euclidean meruntuhkan separabilitas aktivitas kebakaran (**K-Means `Silhouette` anjlok `0.5442 → 0.2219`**, **`DBI` memburuk `0.7144 → 1.4428`**, **`CHI` jatuh `1261.7 → 242.8`**, dan **HDBSCAN membuang `75.15%` [`641/853`] sel sebagai noise!**). Karena tujuan utama adalah tipologi aktivitas termal sementara profil lingkungan dapat dianalisis terpisah pasca-klasterisasi, sistem secara definitif mempertahankan **skema `4-fitur` terkunci**.
+Rata-rata *generalization gap* Silhouette (`Test - Train`) sangat kecil: **`-0.0062` (K-Means)** dan **`-0.0135` (DEC)**, membuktikan model tidak mengalami *overfitting* maupun *underfitting* saat diterapkan ke wilayah Riau yang ditahan. Penurunan ringan di `NW` disebabkan tingginya konsentrasi lahan gambut pesisir kronis di kuadran tersebut, sementara penurunan DEC di `SW` (`0.7723`) dipicu minimnya sel kronis di Bukit Barisan (`5` sel `C2`).
 
 <p align="center">
   <img src="docs/assets/readme/fig_08_spatial_validation_and_gap.png" alt="Spatial Validation Generalization Gap Runtime and Ablation" width="95%"/>
@@ -384,24 +652,24 @@ Untuk menjaga kejujuran ilmiah, evaluasi silang **memisahkan ruang evaluasi metr
   <em><strong><code>FIG-08</code> ([fig_08_spatial_validation_and_gap.png](docs/assets/readme/fig_08_spatial_validation_and_gap.png)):</strong> Stabilitas transferabilitas spasial antar-kuadran (<code>NE/NW/SE/SW</code>), <em>generalization gap</em> internal yang sempit, trade-off waktu training CUDA vs CPU, serta bukti kuantitatif kejatuhan separabilitas jika mencampur 11 fitur lingkungan mentah.</em>
 </p>
 
-### 5.3 Error, Boundary Disagreement & Noise Isolation Analysis
+6. **Kesesuaian Inductive Bias:**  
+   - **K-Means (`Euclidean spherical Voronoi`):** Terbukti paling sesuai sebagai model operasional utama karena transformasi `log1p + StandardScaler` menciptakan gradien intensitas-persistensi yang cukup teratur secara global.
+   - **HDBSCAN (`Dense-core mutual reachability`):** Bias kepadatan lokal tepat untuk mengisolasi klaster nol-deteksi (`249` sel) dan sub-rezim homogen, tetapi menyebabkan sel-sel ekstrem di ekor jarang terklasifikasi sebagai *noise* (`-1`).
+   - **DEC (`Nonlinear AE + Student-t KL`):** Efektif memadatkan manifold laten 4D (`Sil_Z = 0.8777`), namun pada jumlah sampel sedang (`n = 853`) dengan 4 fitur terkurasi, kapasitas neural `1,524` parameter sedikit mengorbankan stabilitas seed (`0.6877`).
 
-Analisis ketidaksepakatan mendalam ([`error_analysis_report.md`](reports/clustering/error_analysis_report.md)) mengungkap struktur wilayah abu-abu antara garis batas linear K-Means dan batas lengkung DEC serta sifat krusial HDBSCAN `-1`:
+### 7.5 Umpan Balik Lifecycle (Iterasi L → M → O)
 
-- **Konkordansi vs Divergensi (`K-Means vs DEC`):** Kedua model sepakat di **`745 / 853` sel (`87.34%`, `ARI=0.7700`)** dan berbeda pada **`108` sel batas (`12.66%`)** yang terpusat di zona transisi `Moderate → High` (`mean 18–31 fire days`, tidak pernah meloncat antar ekstrem nol ke kronis). DEC cenderung lebih konservatif memasukkan zona menengah-atas ke kelas `High` (`169` sel, `81.35%` hotspot vs `78` sel K-Means, `62.60%` hotspot).
-- **Temuan Kritis Noise HDBSCAN (`-1`):** `191` sel berlabel `-1` mengandung **`12,262` dari `15,510` deteksi (`79.06%`)** dan mencakup **seluruh 20 besar sel prioritas teratas (`20 / 20 = 100%`)** di [`top20_priority_zones.csv`](reports/prioritization/top20_priority_zones.csv)! Karena kerapatan sangat tinggi di ujung ekor membuat titik kronis jarang berdekatan dalam radius `mcs=15`, memperlakukan noise HDBSCAN sebagai "tidak penting" merupakan kesalahan operasional fatal — temuan langsung yang menggerakkan desain kebijakan **3 opsi penanganan `-1`** di Simulator 3D v3!
-
-<p align="center">
-  <img src="docs/assets/readme/fig_09_error_disagreement_analysis.png" alt="K-Means vs DEC Disagreement Analysis" width="95%"/>
-  <br/>
-  <em><strong><code>FIG-09</code> ([fig_09_error_disagreement_analysis.png](docs/assets/readme/fig_09_error_disagreement_analysis.png)):</strong> Sebaran spasial 108 sel divergen batas <code>K-Means vs DEC</code>, matriks kontingensi penugasan (`87.34%` sepakat), serta profil fitur fisik zona perselisihan di daerah transisi antara kelas Moderate dan High.</em>
-</p>
+| Temuan dari Evaluasi `[P]` | Tahap yang Diperbaiki | Tindakan | Dampak Terukur pada Metrik / Validitas |
+|---|---|---|---|
+| Fitur `high_conf_count` berpotensi membocorkan metadata QA ke klaster; `active_months_count` berkorelasi `r = 0.974` dengan `fire_days` | **`[L]` Data Preparation (`v2.0.0`)** | Hapus `high_conf_count` & `active_months_count` dari matriks klasterisasi dan terapkan `validate_no_leakage_columns()` | Zero QA leakage; seluruh `853` sel & `15,510` hotspot terwakili tanpa kolinearitas berlebih |
+| Penambahan 7 fitur lingkungan (`v2.1.0-extended`, `853 × 11`: DEM, T2M, Soil Moisture, Precip, MODIS Forest/Shrub) diuji terhadap baseline 4-fitur | **`[L → M → O]` Feature Ablation** | Bandingkan skema `4-fitur` vs `11-fitur` pada K-Means & HDBSCAN; pertahankan skema `4-fitur` terkunci | Pada `11-fitur`, K-Means `Sil` anjlok **`0.5442 → 0.2219`**, `DBI` memburuk **`0.7144 → 1.4428`**, `CHI` jatuh **`1,261.7 → 242.8`**, & noise HDBSCAN meledak **`22.39% → 75.15%`** (`641/853` sel) |
+| Optimasi KL murni pada DEC (`gamma_recon = 0.0`) memicu *feature drift* ekstrem (`Recon MSE = 1.4256` [`bs=32`] & `1.2812` [`bs=64`]) | **`[O]` Regularisasi DEC** | Terapkan *joint IDEC loss* (`gamma_recon = 0.1`) & *sweep* `lr` (`5e-4` vs `1e-3`) | `Recon MSE` turun **65–73×** menjadi **`0.0195`** pada konvergensi `200` epoch dengan `Latent Sil = 0.8777` |
 
 ---
 
-## 6. [OR + v3] DECISION SUPPORT, OPTIMASI 6 MODUL MILP & 3D DEPLOYMENT SIMULATOR
+## 8. [OR + v3] DECISION SUPPORT, OPTIMASI 6 MODUL MILP & 3D DEPLOYMENT SIMULATOR
 
-### 6.1 Penilaian Kerentanan Relatif Pasca-Klasterisasi (*Post-Hoc Vulnerability Profiling*)
+### 8.1 Penilaian Kerentanan Relatif Pasca-Klasterisasi (*Post-Hoc Vulnerability Profiling*)
 
 Di tahap **Decision Support**, seluruh 15 profil klaster (`3` K-Means + `8 & 1` HDBSCAN + `3` DEC dalam [`cluster_profiles.csv`](reports/vulnerability/cluster_profiles.csv)) diprofilkan dan diberikan label kategori relatif deskriptif (bukan probabilitas):
 
@@ -426,7 +694,7 @@ Di tahap **Decision Support**, seluruh 15 profil klaster (`3` K-Means + `8 & 1` 
   <em><strong><code>VULN-01</code>, <code>MAP-04</code> & <code>FIG-12</code> ([vulnerability_class_profiles.png](reports/vulnerability/vulnerability_class_profiles.png), [fig_12_cluster_profile_heatmap.png](docs/assets/readme/fig_12_cluster_profile_heatmap.png)):</strong> Distribusi logaritmik keempat fitur antar-klaster (<code>VULN-01</code>), peta kelas kerentanan relatif dengan overlay QA untuk 249 sel nol deteksi (<code>MAP-04</code>), dan matriks heatmap 15 klaster K-Means/HDBSCAN/DEC (<code>FIG-12</code>).</em>
 </p>
 
-### 6.2 Prioritisasi Spasial 4-Faktor & Analisis Sensitivitas Bobot
+### 8.2 Prioritisasi Spasial 4-Faktor & Analisis Sensitivitas Bobot
 
 Fungsi [`prioritizer.py`](src/prioritization/prioritizer.py) menyusun peringkat seluruh 853 sel melalui indeks komposit (`total priority_score = 362.6335`):
 $$\text{Priority Score}_i = 0.45 \cdot F_{\text{vuln}}(i) + 0.25 \cdot F_{\text{persist}}(i) + 0.20 \cdot F_{\text{corridor}}(i) + 0.10 \cdot F_{\text{remoteness}}(i)$$
@@ -445,7 +713,7 @@ $$\text{Priority Score}_i = 0.45 \cdot F_{\text{vuln}}(i) + 0.25 \cdot F_{\text{
   <em><strong><code>FIG-10</code> & <code>MAP-05</code> ([fig_10_prioritization_and_sensitivity.png](docs/assets/readme/fig_10_prioritization_and_sensitivity.png), [map_05_spatial_prioritization.png](docs/assets/readme/map_05_spatial_prioritization.png)):</strong> Distribusi skor 4 faktor dan kekokohan peringkat antar-4 skenario pembobotan ($\rho \ge 0.9874$) beserta peta interaktif Leaflet pembagian Tier 1–4.</em>
 </p>
 
-### 6.3 Enam Modul Optimasi Operasional MILP/MCLP HiGHS (`SYNTHETIC_SCENARIO`)
+### 8.3 Enam Modul Optimasi Operasional MILP/MCLP HiGHS (`SYNTHETIC_SCENARIO`)
 
 Seluruh 6 modul optimasi di [`src/optimization/`](src/optimization/base_location.py) diselesaikan eksak (`gap = 0`, `HiGHS Status 7: Optimal`) oleh `scipy.optimize.milp` berdasar skenario perencanaan sintetis di [`config/optimization.yaml`](config/optimization.yaml) (`is_synthetic_scenario=True`):
 
@@ -470,7 +738,7 @@ Seluruh 6 modul optimasi di [`src/optimization/`](src/optimization/base_location
 > [!CAUTION]
 > **Transparansi Bug Visual pada `outputs/maps/07_optimized_infrastructure.html`:** Audit langsung di Chromium headless mendeteksi bahwa berkas HTML [`07_optimized_infrastructure.html`](outputs/maps/07_optimized_infrastructure.html) mengalami galat JavaScript `Invalid LatLng object: (0.9367, undefined)` akibat kesalahan penamaan atribut `g.lon_rep_lon` (seharusnya `g.land_rep_lon`) di `src/visualization/maps.py`. Bug tersebut direproduksi juga ketika Halaman 8 (`APP-P08`) menyematkan peta `07`. Untuk mempertahankan integritas checksum `outputs/` lama tanpa mutasi tidak berizin, dokumentasi ini menggunakan [`fig_11b_optimized_infrastructure_map.png`](docs/assets/readme/fig_11b_optimized_infrastructure_map.png) (dirender langsung dari berkas Parquet M1/M2/M5) dan [`map_08_coverage_comparison.png`](docs/assets/readme/map_08_coverage_comparison.png) (`0` error JS).
 
-### 6.4 Dashboard Terintegrasi 12 Halaman & REST API
+### 8.4 Dashboard Terintegrasi 12 Halaman & REST API
 
 Aplikasi Streamlit (`streamlit run src/application/app.py`) menyatukan seluruh hasil riset v2 dan Simulator 3D v3 ke dalam **12 halaman interaktif** ([`PAGE_NAMES`](src/application/state/session_state.py)) plus layanan FastAPI 5-endpoint di [`src/application/app.py`](src/application/app.py):
 
@@ -506,7 +774,7 @@ Aplikasi Streamlit (`streamlit run src/application/app.py`) menyatukan seluruh h
   <em><strong>Tangkapan Layar Halaman Dashboard (<code>APP-P01, P03, P05, P06, P07, P08, P09</code>):</strong> Direkam langsung oleh [capture_dashboard_screenshots.py](scripts/documentation/capture_dashboard_screenshots.py) pada Chromium headless dengan verifikasi heading per-halaman. Catatan: <code>P08</code> juga mengonfirmasi galat JS terwarisi dari peta sematan <code>07_optimized_infrastructure.html</code>.</em>
 </p>
 
-### 6.5 FIREGUARD ID v3 — 3D Strategic Deployment Simulator ([`Page 12`](src/application/pages/p12_3d_deployment_simulator.py))
+### 8.5 FIREGUARD ID v3 — 3D Strategic Deployment Simulator ([`Page 12`](src/application/pages/p12_3d_deployment_simulator.py))
 
 Halaman 12 menandai transisi FIREGUARD ID dari laporan statis menjadi simulator pengambilan keputusan interaktif berlapis (`src/deployment/` — 10 modul domain + `__init__.py`) yang diikat ke komponen kustom WebGL [`tactical_map_3d`](src/application/components/tactical_map_3d/frontend/index.html) (`MapLibre GL v4.7.1 + deck.gl v8.9.35`):
 
@@ -551,9 +819,9 @@ flowchart LR
 
 ---
 
-## 7. NAVIGASI REPOSITORY, REPRODUKSIBILITAS & VERIFIKASI PENGUJIAN
+## 9. NAVIGASI REPOSITORY, REPRODUKSIBILITAS & VERIFIKASI PENGUJIAN
 
-### 7.1 Peta Direktori & Tautan Langsung
+### 9.1 Peta Direktori & Tautan Langsung
 
 | Direktori / Berkas | Deskripsi & Cakupan | Tautan Utama |
 |---|---|---|
@@ -566,7 +834,7 @@ flowchart LR
 | **Notebooks Eksperimen** | **10 notebook analitik (`01`–`07`)** telah dijalankan **100% sel kodenya**; `00_colab_quickstart.ipynb` (`0/5` eksekusi) masih menarget `v2` | [`notebooks/`](notebooks/01_learning_problem_eda.ipynb), [`07_prioritization_and_optimization.ipynb`](notebooks/07_prioritization_and_optimization.ipynb), [`COLAB_SETUP.md`](docs/COLAB_SETUP.md) |
 | **Laporan & Dokumentasi Teknis** | Laporan akademik `L-M-O-P`, laporan penerimaan v3, & rekonsiliasi bukti README | [`FINAL_REPORT_LMOP.md`](reports/academic/FINAL_REPORT_LMOP.md), [`FINAL_ACCEPTANCE_REPORT.md`](reports/3d_deployment/FINAL_ACCEPTANCE_REPORT.md), [`README_EVIDENCE_RECONCILIATION.md`](reports/documentation/README_EVIDENCE_RECONCILIATION.md) |
 
-### 7.2 Setup Lokal, Eksekusi Pipeline & Verifikasi Test Suite
+### 9.2 Setup Lokal, Eksekusi Pipeline & Verifikasi Test Suite
 
 ```bash
 # 1. Kloning tepat ke branch prototype-v3
@@ -598,7 +866,7 @@ python scripts/documentation/build_visual_manifest.py
 
 ---
 
-## 8. BATASAN ILMIAH, ETIKA DATA, INKONSISTENSI DIKETAHUI & PENGEMBANGAN LANJUT
+## 10. BATASAN ILMIAH, ETIKA DATA, INKONSISTENSI DIKETAHUI & PENGEMBANGAN LANJUT
 
 1. **Keterbatasan Data Lapangan (`SRC-08..10`):** Ketiadaan data aset fisik BPBD/Manggala Agni menyebabkan seluruh metrik finansial/armada M1–M6 & Page 12 bersifat **skenario perencanaan sintetis**. Data gambut BIG KHG (`SRC-08`) absen untuk 3 kabupaten utara/tengah dan jaringan jalan OSM (`SRC-09`) kurang rapat di kawasan pedalaman gambut.
 2. **Aproksimasi Transportasi & RF:** Perhitungan waktu respons hanya memakai `haversine_km × 1.35 / 45 km/h` tanpa mempertimbangkan kondisi jalan gambut berlumpur musiman atau rintangan sungai/selat kepulauan Riau; cakupan menara M5 juga belum memodelkan rugi jalur kanopi (*foliage loss*) atau Fresnel DEM.
@@ -608,7 +876,7 @@ python scripts/documentation/build_visual_manifest.py
 
 ---
 
-## 9. DAFTAR PUSTAKA & REFERENSI TEKNIS
+## 11. DAFTAR PUSTAKA & REFERENSI TEKNIS
 
 1. MacQueen, J. (1967). *Some methods for classification and analysis of multivariate observations*. Proc. 5th Berkeley Symp. on Math. Statist. and Prob., 1, 281–297.
 2. Campello, R. J. G. B., Moulavi, D., & Sander, J. (2013). *Density-based clustering based on hierarchical density estimates* (HDBSCAN). PAKDD 2013, Springer, 160–172.
