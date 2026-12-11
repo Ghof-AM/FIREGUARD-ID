@@ -30,9 +30,6 @@
 | **Link Video Pembahasan** | `[Tambahkan URL Video Pembahasan (YouTube/Drive) sebelum pengumpulan final]` *(slot juga tersedia di Halaman 1 Dashboard Streamlit)* |
 | **SDG & Target Relevan** | **UN SDG 13 — Climate Action**, **Target 13.1** (*memperkuat ketahanan dan kapasitas adaptif terhadap bahaya terkait iklim dan bencana alam*) |
 
-> [!NOTE]
-> **Rekonsiliasi Identitas & Versi:** Laporan EAS baseline sebelumnya ([`FINAL_REPORT_LMOP.md`](reports/academic/FINAL_REPORT_LMOP.md)) ditulis pada era `prototype-v2` (dengan penulisan Program Studi `Teknologi Informasi`, `11` halaman dashboard, dan `74` tes). README ini merefleksikan kondisi terverifikasi pada branch **`prototype-v3`** (termasuk pembaruan Program Studi `Teknologi Rekayasa Perangkat Lunak` pada commit `44f9287`, ekspansi Halaman 12 *3D Strategic Deployment Simulator*, dan **`98 passed`** `pytest`). Catatan perbedaan selengkapnya tersimpan di [`README_EVIDENCE_RECONCILIATION.md`](reports/documentation/README_EVIDENCE_RECONCILIATION.md).
-
 ---
 
 ## DAFTAR ISI
