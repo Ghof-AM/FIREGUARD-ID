@@ -2,7 +2,7 @@
 
 > **Sistem Pendukung Keputusan Spasial Berbasis *Unsupervised Machine Learning* (`K-Means`, `HDBSCAN`, `DEC`), Optimasi Riset Operasi (`MCLP / MILP HiGHS`), dan Simulator Penempatan Markas 3D Interaktif (*MapLibre GL + deck.gl*) untuk Karakterisasi serta Mitigasi Kerentanan Kebakaran Hutan dan Lahan (*Karhutla*) di Provinsi Riau, Indonesia.**
 
-[![Branch](https://img.shields.io/badge/branch-prototype--v3-0f766e.svg)](https://github.com/Ghof-AM/FIREGUARD-ID/tree/prototype-v3)
+
 [![Pytest](https://img.shields.io/badge/pytest-98%20passed%20%7C%200%20failed-16a34a.svg)](reports/documentation/README_QA_REPORT.md)
 [![Models](https://img.shields.io/badge/clustering-K--Means%20%7C%20HDBSCAN%20%7C%20DEC-2563eb.svg)](reports/clustering/model_comparison_v2.md)
 [![Dashboard](https://img.shields.io/badge/Streamlit-12%20Pages%20%2B%203D%20WebGL-dc2626.svg)](src/application/app.py)
