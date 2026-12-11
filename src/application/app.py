@@ -27,7 +27,16 @@ def create_api(repo_root: Path | None = None) -> Any:
 
 def run_streamlit_dashboard() -> None:
     """Renders the unified 12-page FIREGUARD ID v3 Streamlit application."""
+    import warnings
     import streamlit as st
+
+    # Guard against third-party plotly.express/pandas 2.2 FutureWarning escalating to an exception
+    warnings.filterwarnings("default", category=FutureWarning)
+    warnings.filterwarnings(
+        "ignore",
+        message=".*length-1 tuple to get_group.*",
+        category=FutureWarning,
+    )
 
     from src.application.pages import (
         p01_overview,

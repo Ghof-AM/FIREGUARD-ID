@@ -449,7 +449,9 @@ def render() -> None:
         if params.evaluation_mode == EVALUATION_MODES[1]:
             with st.expander("Mode B — Model-Aware Demand Weights", expanded=True):
                 st.caption(result.demand_weight_meta.get("formula_description", ""))
-                pcw = pd.DataFrame(result.demand_weight_meta.get("per_cluster_weights", []))
+                pcw_raw = result.demand_weight_meta.get("per_cluster_weights", {})
+                pcw_rows = list(pcw_raw.values()) if isinstance(pcw_raw, dict) else list(pcw_raw)
+                pcw = pd.DataFrame(pcw_rows)
                 if not pcw.empty:
                     st.dataframe(pcw, use_container_width=True, hide_index=True)
 
