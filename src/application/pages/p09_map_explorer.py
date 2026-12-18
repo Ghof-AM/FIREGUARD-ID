@@ -20,7 +20,7 @@ MAP_CATALOG = {
 
 
 def render() -> None:
-    st.header("9. Integrated Geospatial Map Explorer")
+    st.header("3. Integrated Geospatial Map Explorer")
     st.caption("All 8 self-contained EPSG:4326 Leaflet maps embedded directly in the unified FIREGUARD ID app.")
 
     manifest_res = load_json_safe("reports/visualization_manifest.json")

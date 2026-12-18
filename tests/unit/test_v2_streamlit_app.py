@@ -1,4 +1,4 @@
-"""Integration & UI tests for the unified 11-page Streamlit application and safe loaders."""
+"""Integration & UI tests for the streamlined interactive Streamlit app and safe loaders."""
 from __future__ import annotations
 
 import pytest
@@ -11,6 +11,7 @@ from src.application.services.artifact_loader import (
     load_text_safe,
 )
 from src.application.state.session_state import PAGE_NAMES
+from src.utils import get_repo_root
 
 
 def test_missing_artifact_loaders_never_fabricate_data(tmp_path) -> None:
@@ -24,8 +25,14 @@ def test_missing_artifact_loaders_never_fabricate_data(tmp_path) -> None:
         assert "Missing" in res.message
 
 
+def test_sidebar_config_hides_empty_multipage_links() -> None:
+    cfg = get_repo_root() / ".streamlit" / "config.toml"
+    assert cfg.exists(), ".streamlit/config.toml must exist to hide auto multipage sidebar links"
+    assert "showSidebarNavigation = false" in cfg.read_text(encoding="utf-8")
+
+
 @pytest.mark.parametrize("page_name", PAGE_NAMES)
-def test_unified_streamlit_all_11_pages_render_without_exception(page_name: str) -> None:
+def test_unified_streamlit_functional_pages_render_without_exception(page_name: str) -> None:
     at = AppTest.from_file("src/application/app.py", default_timeout=20)
     at.run()
     assert not at.exception, f"Initial load failed: {at.exception}"

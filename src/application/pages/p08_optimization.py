@@ -19,7 +19,7 @@ from src.application.services.artifact_loader import (
 
 
 def render() -> None:
-    st.header("8. Infrastructure & Resource Optimization (MCLP / MILP)")
+    st.header("2. Infrastructure & Resource Optimization (MCLP / MILP)")
     render_synthetic_warning()
 
     opt_cfg_res = load_yaml_safe("config/optimization.yaml")

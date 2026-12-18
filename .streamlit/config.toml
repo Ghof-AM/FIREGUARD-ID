@@ -1,0 +1,4 @@
+[client]
+# Hide Streamlit's auto-detected multipage links from src/application/pages/
+# because page modules are dispatched via app.py's unified sidebar radio menu.
+showSidebarNavigation = false
