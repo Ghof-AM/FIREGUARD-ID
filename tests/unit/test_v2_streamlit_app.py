@@ -31,6 +31,23 @@ def test_sidebar_config_hides_empty_multipage_links() -> None:
     assert "showSidebarNavigation = false" in cfg.read_text(encoding="utf-8")
 
 
+def test_tactical_3d_map_uses_watermark_free_basemap_and_responsive_hud() -> None:
+    html = (
+        get_repo_root()
+        / "src"
+        / "application"
+        / "components"
+        / "tactical_map_3d"
+        / "frontend"
+        / "index.html"
+    ).read_text(encoding="utf-8")
+    assert "World_Dark_Gray_Base" in html
+    assert "cartocdn.com" not in html
+    assert "stadiamaps.com" not in html
+    assert 'class="hud-top-bar"' in html
+    assert "flex-wrap: wrap" in html
+
+
 @pytest.mark.parametrize("page_name", PAGE_NAMES)
 def test_unified_streamlit_functional_pages_render_without_exception(page_name: str) -> None:
     at = AppTest.from_file("src/application/app.py", default_timeout=90)
