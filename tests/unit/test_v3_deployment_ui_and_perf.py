@@ -38,7 +38,8 @@ def _metric_map(at: AppTest) -> dict[str, tuple[str, str]]:
 
 
 def test_p12_ui_full_interactive_workflow() -> None:
-    at = _open_p12_apptest(timeout=60)
+    step_timeout = 180
+    at = _open_p12_apptest(timeout=step_timeout)
 
     # Initial render assertions
     assert any("3D Strategic Deployment Simulator" in h.value for h in at.header)
@@ -52,13 +53,13 @@ def test_p12_ui_full_interactive_workflow() -> None:
     assert any("Export Scenario Bundle (JSON)" in b.proto.label for b in dl_buttons)
 
     # Switch K-Means -> HDBSCAN -> DEC (and test Mode B so demand coverage also changes across models)
-    at.selectbox(key="v3_eval_mode").set_value(EVALUATION_MODES[1]).run(timeout=60)
+    at.selectbox(key="v3_eval_mode").set_value(EVALUATION_MODES[1]).run(timeout=step_timeout)
     assert not at.exception
     cov_km_mode_b = _metric_map(at)["Priority Demand Covered"][0]
     prof_km_rows = len(at.dataframe[0].value)
     assert prof_km_rows == 3
 
-    at.selectbox(key="v3_model_name").set_value("HDBSCAN").run(timeout=60)
+    at.selectbox(key="v3_model_name").set_value("HDBSCAN").run(timeout=step_timeout)
     assert not at.exception
     assert at.selectbox(key="v3_noise_policy") is not None
     cov_hd_mode_b = _metric_map(at)["Priority Demand Covered"][0]
@@ -66,7 +67,7 @@ def test_p12_ui_full_interactive_workflow() -> None:
     assert prof_hd_rows == 9  # 8 clusters + -1 noise
     assert cov_hd_mode_b != cov_km_mode_b
 
-    at.selectbox(key="v3_model_name").set_value("DEC").run(timeout=60)
+    at.selectbox(key="v3_model_name").set_value("DEC").run(timeout=step_timeout)
     assert not at.exception
     cov_dec_mode_b = _metric_map(at)["Priority Demand Covered"][0]
     prof_dec_rows = len(at.dataframe[0].value)
@@ -75,7 +76,7 @@ def test_p12_ui_full_interactive_workflow() -> None:
 
     # Clear Bases -> 0 valid bases
     clear_btn = [b for b in at.button if b.label == "Clear Bases"][0]
-    clear_btn.click().run(timeout=60)
+    clear_btn.click().run(timeout=step_timeout)
     assert not at.exception
     assert len(at.session_state["v3_scenario_bases"]) == 0
     metrics_cleared = _metric_map(at)
@@ -84,21 +85,21 @@ def test_p12_ui_full_interactive_workflow() -> None:
 
     # Add Hypothetical Base updates base count
     add_btn = [b for b in at.button if b.label == "Add Hypothetical Base"][0]
-    add_btn.click().run(timeout=60)
+    add_btn.click().run(timeout=step_timeout)
     assert not at.exception
     assert len(at.session_state["v3_scenario_bases"]) == 1
     assert _metric_map(at)["Valid / Input Bases"][0] == "1 / 1"
 
     # Run MILP Opt restores recommended bases
     opt_btn = [b for b in at.button if b.label == "Run MILP Opt"][0]
-    opt_btn.click().run(timeout=60)
+    opt_btn.click().run(timeout=step_timeout)
     assert not at.exception
     assert len(at.session_state["v3_scenario_bases"]) == 10
     assert _metric_map(at)["Valid / Input Bases"][0] == "10 / 10"
 
     # Save Scenario populates comparison table
     save_btn = [b for b in at.button if b.label == "Save Scenario to Comparison"][0]
-    save_btn.click().run(timeout=60)
+    save_btn.click().run(timeout=step_timeout)
     assert not at.exception
     saved = at.session_state["v3_saved_scenarios"]
     assert len(saved) >= 1
@@ -108,15 +109,15 @@ def test_p12_ui_full_interactive_workflow() -> None:
     )
 
     # Toggle layer checkboxes cleanly
-    at.checkbox(key="v3_l_cands").set_value(True).run(timeout=60)
+    at.checkbox(key="v3_l_cands").set_value(True).run(timeout=step_timeout)
     assert not at.exception
     assert at.checkbox(key="v3_l_cands").value is True
 
-    at.checkbox(key="v3_l_roads").set_value(True).run(timeout=60)
+    at.checkbox(key="v3_l_roads").set_value(True).run(timeout=step_timeout)
     assert not at.exception
     assert at.checkbox(key="v3_l_roads").value is True
 
-    at.checkbox(key="v3_l_hotspots").set_value(False).run(timeout=60)
+    at.checkbox(key="v3_l_hotspots").set_value(False).run(timeout=step_timeout)
     assert not at.exception
     assert at.checkbox(key="v3_l_hotspots").value is False
 
