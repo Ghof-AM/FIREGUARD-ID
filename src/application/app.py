@@ -1,7 +1,7 @@
 """
 FIREGUARD ID v3 Unified Streamlit Entry Point.
 
-Runs the 12-page Streamlit Decision Support & 3D Strategic Deployment Simulator
+Runs the streamlined interactive Streamlit Decision Support & 3D Strategic Deployment Simulator
 without exposing any top-level/nested FastAPI/ASGI constructor in this file's AST
 (prevents Streamlit >= 1.53 `app_discovery.py` from misrouting `streamlit run` into
 `uvicorn app:api`). FastAPI endpoints live in `src/application/api.py` and remain
@@ -26,7 +26,7 @@ def create_api(repo_root: Path | None = None) -> Any:
 
 
 def run_streamlit_dashboard() -> None:
-    """Renders the unified 12-page FIREGUARD ID v3 Streamlit application."""
+    """Renders the streamlined functional FIREGUARD ID v3 Streamlit application."""
     import warnings
     import streamlit as st
 
@@ -39,16 +39,9 @@ def run_streamlit_dashboard() -> None:
     )
 
     from src.application.pages import (
-        p01_overview,
-        p02_dataset_explorer,
         p03_eda_spatial,
-        p04_model_design,
-        p05_model_optimization,
-        p06_model_evaluation,
-        p07_vulnerability_prioritization,
         p08_optimization,
         p09_map_explorer,
-        p10_reproducibility,
         p11_report_evidence,
         p12_3d_deployment_simulator,
     )
@@ -62,24 +55,17 @@ def run_streamlit_dashboard() -> None:
     init_session_state()
 
     st.sidebar.title("FIREGUARD ID v3")
-    st.sidebar.caption("Riau Province | Unsupervised Clustering, MILP & 3D Simulator")
+    st.sidebar.caption("Riau Province | Interactive Analytics, MILP & 3D Simulator")
     selected_page = st.sidebar.radio("Navigation", PAGE_NAMES, key="active_page")
 
     dispatch = {
-        PAGE_NAMES[0]: p01_overview.render,
-        PAGE_NAMES[1]: p02_dataset_explorer.render,
-        PAGE_NAMES[2]: p03_eda_spatial.render,
-        PAGE_NAMES[3]: p04_model_design.render,
-        PAGE_NAMES[4]: p05_model_optimization.render,
-        PAGE_NAMES[5]: p06_model_evaluation.render,
-        PAGE_NAMES[6]: p07_vulnerability_prioritization.render,
-        PAGE_NAMES[7]: p08_optimization.render,
-        PAGE_NAMES[8]: p09_map_explorer.render,
-        PAGE_NAMES[9]: p10_reproducibility.render,
-        PAGE_NAMES[10]: p11_report_evidence.render,
-        PAGE_NAMES[11]: p12_3d_deployment_simulator.render,
+        PAGE_NAMES[0]: p03_eda_spatial.render,
+        PAGE_NAMES[1]: p08_optimization.render,
+        PAGE_NAMES[2]: p09_map_explorer.render,
+        PAGE_NAMES[3]: p11_report_evidence.render,
+        PAGE_NAMES[4]: p12_3d_deployment_simulator.render,
     }
-    dispatch[selected_page]()
+    dispatch.get(selected_page, p03_eda_spatial.render)()
 
 
 if __name__ == "__main__":

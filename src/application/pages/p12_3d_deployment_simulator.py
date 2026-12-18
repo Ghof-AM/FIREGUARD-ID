@@ -172,7 +172,7 @@ def _handle_map_event(event: dict[str, Any] | None, bases: list[BaseSite]) -> bo
 
 
 def render() -> None:
-    st.header("12. 3D Strategic Deployment Simulator")
+    st.header("5. 3D Strategic Deployment Simulator")
     _inject_command_styles()
 
     try:

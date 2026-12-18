@@ -11,7 +11,7 @@ from src.application.services.artifact_loader import load_csv_safe, load_parquet
 
 
 def render() -> None:
-    st.header("3. Exploratory Data Analysis (EDA) & Spatial Analysis")
+    st.header("1. Exploratory Data Analysis (EDA) & Spatial Analysis")
 
     eda_res = load_text_safe("reports/eda/eda_summary.md")
     grid_res = load_parquet_safe("data/processed/riau_grid_extended.parquet")

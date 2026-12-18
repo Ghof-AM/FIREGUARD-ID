@@ -21,7 +21,7 @@ from src.deployment.scenario_manager import evaluate_scenario, recommend_optimal
 from src.deployment.schemas import EVALUATION_MODES, BaseSite, build_default_parameters
 from src.utils import ensure_dir, get_repo_root
 
-P12_PAGE_NAME = PAGE_NAMES[11]  # "12. 3D Strategic Deployment Simulator"
+P12_PAGE_NAME = next(name for name in PAGE_NAMES if "3D Strategic Deployment Simulator" in name)
 
 
 def _open_p12_apptest(timeout: int = 60) -> AppTest:

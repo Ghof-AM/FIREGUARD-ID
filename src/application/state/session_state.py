@@ -4,18 +4,11 @@ from __future__ import annotations
 import streamlit as st
 
 PAGE_NAMES = [
-    "1. Executive Overview",
-    "2. Dataset Explorer",
-    "3. EDA & Spatial Analysis",
-    "4. Model Design",
-    "5. Model Optimization",
-    "6. Model Evaluation",
-    "7. Vulnerability & Prioritization",
-    "8. Infrastructure Optimization",
-    "9. Geospatial Map Explorer",
-    "10. Reproducibility & Environment",
-    "11. Report Evidence Center",
-    "12. 3D Strategic Deployment Simulator",
+    "1. EDA & Spatial Analysis",
+    "2. Infrastructure Optimization",
+    "3. Geospatial Map Explorer",
+    "4. Report Evidence Center",
+    "5. 3D Strategic Deployment Simulator",
 ]
 
 
@@ -38,3 +31,5 @@ def init_session_state() -> None:
     for key, val in defaults.items():
         if key not in st.session_state:
             st.session_state[key] = val
+    if st.session_state.get("active_page") not in PAGE_NAMES:
+        st.session_state["active_page"] = PAGE_NAMES[0]

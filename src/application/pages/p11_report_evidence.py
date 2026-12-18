@@ -22,7 +22,7 @@ from src.application.services.export_service import (
 
 
 def render() -> None:
-    st.header("11. EAS L-M-O-P Report Evidence Center")
+    st.header("4. EAS L-M-O-P Report Evidence Center")
     st.caption(
         "Direct mapping of verified FIREGUARD ID v2 artifacts to `reports/academic/FINAL_REPORT_LMOP.md` "
         "(main EAS L-M-O-P academic report) with one-click CSV, JSON, PNG, and Markdown downloads."
