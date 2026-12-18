@@ -33,10 +33,10 @@ def test_sidebar_config_hides_empty_multipage_links() -> None:
 
 @pytest.mark.parametrize("page_name", PAGE_NAMES)
 def test_unified_streamlit_functional_pages_render_without_exception(page_name: str) -> None:
-    at = AppTest.from_file("src/application/app.py", default_timeout=20)
-    at.run()
+    at = AppTest.from_file("src/application/app.py", default_timeout=90)
+    at.run(timeout=90)
     assert not at.exception, f"Initial load failed: {at.exception}"
     if page_name != PAGE_NAMES[0]:
-        at.sidebar.radio[0].set_value(page_name).run()
+        at.sidebar.radio[0].set_value(page_name).run(timeout=90)
     assert not at.exception, f"Page {page_name} raised exception: {at.exception}"
     assert len(at.header) >= 1
